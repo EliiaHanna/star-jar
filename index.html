@@ -189,7 +189,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 #cal{position:fixed;inset:0;z-index:52;display:grid;place-items:center;padding:20px;background:rgba(20,22,40,.45)}
 #cal[hidden]{display:none}
 .calCard{position:relative;background:#FFF9EE;color:#2d2a26;border-radius:34px;padding:22px 24px 24px;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:var(--kid)}
-.calHead{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 60px 4px}
+.calHead{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 70px 4px}
 .calHead h2{margin:0;font:700 clamp(24px,3.2vw,34px) var(--kid);min-width:9em;text-align:center}
 .calNav{width:44px;height:44px;border-radius:50%;background:#fff;font-size:28px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 .calNav:disabled{opacity:.25}
@@ -1636,7 +1636,7 @@ function loadSlices(kind){
       e => { diag('buf ' + kind + ' failed ' + e); delete sliceTry[kind]; try { narrAudio(kind + '@0-0').load(); } catch(x){} return null; });
 }
 function voiceState(){ const k = buddyKind(); if (k === 'paw' || !BUDDY_NARR[k]) return ''; return [k, k + 'T'].every(x => sliceBuf[x]) ? 'ready' : 'loading'; }
-function verNote(){ const n = $('verNote'); if (n){ const v = voiceState(); n.textContent = 'Star Jar version 37' + (v ? ` · ${BUDDIES[buddyKind()].name}'s voice: ${v}` : ''); } }
+function verNote(){ const n = $('verNote'); if (n){ const v = voiceState(); n.textContent = 'Star Jar version 38' + (v ? ` · ${BUDDIES[buddyKind()].name}'s voice: ${v}` : ''); } }
 function diag(t){ if (/diag/.test(location.search)){ const d = $('diagOut') || Object.assign(document.body.appendChild(document.createElement('pre')), {id:'diagOut'}); d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;background:#fff;font:12px monospace;padding:6px;max-width:60vw;white-space:pre-wrap'; d.textContent += t + '\n'; } }
 let sliceSrc = null;
 async function playSlice(id, seq){
