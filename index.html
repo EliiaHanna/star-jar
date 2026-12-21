@@ -303,6 +303,31 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 
 @media (prefers-reduced-motion:reduce){.twinkle{animation:none}}
 
+
+/* ===== Paw the horse ===== */
+#buddy .coat,.buddyParty .coat{fill:#fff;stroke:#D3D9E8;stroke-width:2}
+#buddy .coatF,.buddyParty .coatF{fill:#fff}
+#buddy .coat2,.buddyParty .coat2{fill:#E7EBF5}
+#buddy .mane,.buddyParty .mane{fill:var(--bd);transition:fill .6s}
+#buddy .mane2,.buddyParty .mane2{fill:var(--bd2);transition:fill .6s}
+#buddy .armL,#buddy .armR,.buddyParty .armL,.buddyParty .armR{transform-box:fill-box;transform-origin:50% 0}
+#buddy.cheer .armL,#buddy.dance .armL,.buddyParty .armL{transform:rotate(26deg)}
+#buddy.cheer .armR,#buddy.dance .armR,.buddyParty .armR{transform:rotate(-26deg)}
+#buddy.yawn .armL,#buddy.yawn .armR{transform:none}
+#buddy.wave .armR{animation:pawWave .4s ease-in-out 4}
+@keyframes pawWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-60deg)}}
+#buddy .tail{transform-box:fill-box;transform-origin:0 30%;animation:tailSwish 3s ease-in-out infinite}
+@keyframes tailSwish{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+#buddy .dust{opacity:0}
+#buddy.run .bob{animation:pawGallop .4s ease-in-out infinite}
+#buddy.run .armL{animation:pawLegA .2s ease-in-out infinite alternate}
+#buddy.run .armR{animation:pawLegA .2s ease-in-out infinite alternate-reverse}
+#buddy.run .tail{animation:tailSwish .4s ease-in-out infinite}
+#buddy.run .dust{animation:pawDust .4s ease-out infinite}
+@keyframes pawGallop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes pawLegA{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+@keyframes pawDust{0%{opacity:.9;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-14px) scale(1.4)}}
+#buddy .chestStar{transform-box:fill-box}
 /* ===== welcome ===== */
 #welcome{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#FFF6E6,#FFE1CC);overflow:auto}
 .wCard{background:#fff;border-radius:40px;padding:34px 32px 26px;width:min(520px,100%);text-align:center;box-shadow:0 30px 70px rgba(150,90,40,.22);font-family:var(--kid);color:#2d2a26;-webkit-user-select:text;user-select:text}
@@ -443,28 +468,35 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
       <div class="jar" id="jar"><div class="lid"></div><div id="glass"></div></div>
       <div id="pips"></div>
       <div id="buddy" aria-label="Buddy"><svg viewBox="0 0 120 130">
-        <ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".12"/>
+        <ellipse cx="60" cy="125" rx="36" ry="5" fill="#000" opacity=".12"/>
         <g class="bob">
-          <ellipse class="dark" cx="44" cy="118" rx="12" ry="7"/><ellipse class="dark" cx="76" cy="118" rx="12" ry="7"/>
-          <g class="earL"><circle class="body" cx="26" cy="34" r="14"/></g><g class="earR"><circle class="body" cx="94" cy="34" r="14"/></g>
-          <circle cx="26" cy="34" r="7" fill="#FFB3C9" opacity=".8"/><circle cx="94" cy="34" r="7" fill="#FFB3C9" opacity=".8"/>
-          
-          
-          <circle class="body" cx="60" cy="72" r="45"/>
-          <ellipse cx="60" cy="92" rx="27" ry="21" fill="#fff" opacity=".5"/>
-          <g class="armL"><ellipse class="dark" cx="22" cy="88" rx="9" ry="13"/></g><g class="armR"><ellipse class="dark" cx="98" cy="88" rx="9" ry="13"/></g>
-          <ellipse cx="44" cy="40" rx="12" ry="7" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/>
-          <g class="look"><g class="eyes"><ellipse cx="46" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/><ellipse cx="74" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/>
-            <circle cx="48.5" cy="60.5" r="2.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="2.4" fill="#fff"/></g></g>
-          <g class="lids"><path class="body" d="M38 56 h17 v9 q-8.5 3 -17 0z"/><path class="body" d="M66 56 h17 v9 q-8.5 3 -17 0z"/>
-            <path d="M39 65 q7.5 3 15 0 M67 65 q7.5 3 15 0" stroke="#2b2550" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-          <ellipse cx="35" cy="78" rx="7" ry="4.5" fill="#FF8FB1" opacity=".55"/><ellipse cx="85" cy="78" rx="7" ry="4.5" fill="#FF8FB1" opacity=".55"/>
-          <path d="M52 80 q8 7 16 0" stroke="#2b2550" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path class="open" d="M50 79 q10 0 20 0 q-2 12 -10 12 q-8 0 -10 -12z" fill="#7A2343"/>
-          <g class="cap"><path d="M30 38 Q52 8 86 24 L104 6 Q96 30 92 40 Q60 26 30 38Z" fill="#5C6BC0"/>
-            <path d="M30 38 Q60 26 92 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="104" cy="7" r="7" fill="#fff"/></g>
+          <path class="mane tail" d="M86 96 Q110 84 107 110 Q102 101 95 104 Q101 113 92 118 Q90 107 84 104Z"/>
+          <rect class="coat2" x="31" y="103" width="11" height="17" rx="5"/><rect class="mane2" x="31" y="115" width="11" height="6" rx="3"/>
+          <rect class="coat2" x="78" y="103" width="11" height="17" rx="5"/><rect class="mane2" x="78" y="115" width="11" height="6" rx="3"/>
+          <ellipse class="coat" cx="60" cy="99" rx="29" ry="17"/>
+          <ellipse class="coat2" cx="60" cy="106" rx="19" ry="8"/>
+          <g class="armL"><rect class="coat" x="45" y="104" width="12" height="17" rx="6"/><rect class="mane2" x="45" y="116" width="12" height="6" rx="3"/></g>
+          <g class="armR"><rect class="coat" x="63" y="104" width="12" height="17" rx="6"/><rect class="mane2" x="63" y="116" width="12" height="6" rx="3"/></g>
+          <path class="mane2 chestStar" transform="translate(60 97) scale(.15)" d="M0,-48 L13.6,-17.4 46.6,-15.4 21,5.6 29.6,38.4 0,20.4 -29.6,38.4 -21,5.6 -46.6,-15.4 -13.6,-17.4Z"/>
+          <g class="earL"><path class="coat" d="M33 30 Q28 3 47 15 Q43 25 33 30Z"/><path d="M36 25 Q34 12 43 17Z" fill="#FFC6D9"/></g>
+          <g class="earR"><path class="coat" d="M87 30 Q92 3 73 15 Q77 25 87 30Z"/><path d="M84 25 Q86 12 77 17Z" fill="#FFC6D9"/></g>
+          <ellipse class="coat" cx="60" cy="50" rx="33" ry="31"/>
+          <path class="mane" d="M42 24 Q50 6 63 14 Q74 3 86 17 Q93 29 88 44 Q82 32 73 27 Q62 22 52 27 Q45 30 42 24Z"/>
+          <path class="mane2" d="M57 19 Q49 33 57 41 Q59 31 67 24Z"/>
+          <ellipse cx="60" cy="70" rx="19" ry="12" fill="#F7E7EF"/>
+          <ellipse cx="53" cy="67" rx="2.3" ry="1.6" fill="#C99BB4"/><ellipse cx="67" cy="67" rx="2.3" ry="1.6" fill="#C99BB4"/>
+          <g class="look"><g class="eyes"><ellipse cx="46" cy="51" rx="6.5" ry="8.5" fill="#2b2550"/><ellipse cx="74" cy="51" rx="6.5" ry="8.5" fill="#2b2550"/>
+            <circle cx="48.5" cy="47.5" r="2.4" fill="#fff"/><circle cx="76.5" cy="47.5" r="2.4" fill="#fff"/></g></g>
+          <g class="lids"><path class="coatF" d="M38 43 h17 v9 q-8.5 3 -17 0z"/><path class="coatF" d="M66 43 h17 v9 q-8.5 3 -17 0z"/>
+            <path d="M39 52 q7.5 3 15 0 M67 52 q7.5 3 15 0" stroke="#2b2550" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+          <ellipse cx="35" cy="63" rx="6" ry="4" fill="#FF8FB1" opacity=".55"/><ellipse cx="85" cy="63" rx="6" ry="4" fill="#FF8FB1" opacity=".55"/>
+          <path d="M54 75 q6 5 12 0" stroke="#2b2550" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path class="open" d="M54 74 q6 0 12 0 q-1 9 -6 9 q-5 0 -6 -9z" fill="#7A2343"/>
+          <g class="cap"><g transform="translate(0 -10)"><path d="M30 38 Q52 8 86 24 L104 6 Q96 30 92 40 Q60 26 30 38Z" fill="#5C6BC0"/>
+            <path d="M30 38 Q60 26 92 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="104" cy="7" r="7" fill="#fff"/></g></g>
         </g>
         <g class="zz"><path d="M98 52 h9 l-9 10 h9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g class="dust"><circle cx="30" cy="122" r="4" fill="#fff" opacity=".8"/><circle cx="22" cy="118" r="3" fill="#fff" opacity=".6"/></g>
       </svg></div>
 
     </aside>
@@ -572,6 +604,8 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
       <div class="field"><label for="optVoiceAr">Arabic voice</label><select id="optVoiceAr"></select><button class="btn" id="testVoiceAr">Test</button></div>
       <div class="field"><label for="optNext">Say what's next and make it glow</label><span class="switch"><input type="checkbox" id="optNext"><span></span></span></div>
       <div class="field"><label for="optBuddy">Show the buddy</label><span class="switch"><input type="checkbox" id="optBuddy"><span></span></span></div>
+      <div class="field"><label for="optPaw">Buddy's name</label><input type="text" id="optPaw" maxlength="16" autocomplete="off"></div>
+      <div class="field"><label for="optPawAr">Buddy's name in Arabic</label><input type="text" id="optPawAr" dir="rtl" maxlength="16" autocomplete="off"></div>
       <div class="field"><label for="optVoice">Spoken praise</label><span class="switch"><input type="checkbox" id="optVoice"><span></span></span></div>
       <div class="field"><label for="optSound">Celebration sounds</label><span class="switch"><input type="checkbox" id="optSound"><span></span></span></div>
       <div class="field"><label for="optGame">Balloon game after a full jar</label><span class="switch"><input type="checkbox" id="optGame"><span></span></span></div>
@@ -667,7 +701,21 @@ const T = {
     sticker:'A new sticker for your book!', tapBack:'Tap anywhere to go back',
     book:n => `${n}'s stickers`, days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     surprise:'Surprise!', earned:(n, p) => `Surprise, ${n}! You filled your sticker book. You earned ${p}!`,
-    nothing:'Nothing to do right now!', defaultPrize:'a special surprise'
+    nothing:'Nothing to do right now!', defaultPrize:'a special surprise',
+    paw:{
+      intro:(n, b) => `Hi ${n}! I'm ${b}, your running horse! Neigh!`,
+      silly:[`I can run faster than the wind! Wheee!`, `Neigh! That's horse for hello!`, `I had carrots for breakfast. Crunch, crunch!`,
+        `My tail is a little paintbrush. Swish, swish!`, `Let's gallop! Clip clop, clip clop!`, `Can you jump like me? Boing!`,
+        `Did you know horses can sleep standing up? Not me, I love my bed!`, `Shake your head like a horse. Brrrr!`, `I'm a horse, but I can't ride a bike. Can you?`,
+        `If I had a cape, I'd be Super Horse!`, `Let's race! Ready, steady, go!`],
+      warm:n => [`You're my best friend, ${n}.`, `I'm so proud of you, ${n}.`, `Big hug from me!`, `Your family will be so proud of you!`, `I love being your horse.`],
+      tickle:[`Hee hee, that tickles!`, `Stop, stop, I'm giggling!`, `Again? You're so funny!`, `My tummy is all wiggly!`],
+      count:(c, item) => `You have ${c} ${item}${c === 1 ? '' : 's'} in your jar!`,
+      morning:[`Good morning! The sun is up, let's go!`, `I'm ready to run all day!`],
+      noon:[`Lunchtime! I love apples.`, `Phew! I ran all morning. Time for a rest.`],
+      bedtime:n => [`Shhh… the moon is listening.`, `I'm getting sleepy. Yaaawn.`, `Goodnight stars. Goodnight, ${n}.`, `Let's count sheep. One… two… three…`, `I'll dream about running in the clouds.`],
+      allDone:`We did it! Now let's run and play!`
+    }
   },
   ar:{
     hello:{morning:n => `صباح الخير يا ${n}!`, noon:n => `مرحبا يا ${n}!`, bedtime:n => `تصبح على خير يا ${n}!`},
@@ -684,7 +732,21 @@ const T = {
     sticker:'لزقة جديدة لدفترك!', tapBack:'اضغط بأي مكان لترجع',
     book:n => `لزقات ${n}`, days:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],
     surprise:'مفاجأة!', earned:(n, p) => `مفاجأة يا ${n}! عبّيت دفتر اللزقات. ربحت ${p}!`,
-    nothing:'ما في إشي هلأ!', defaultPrize:'مفاجأة حلوة'
+    nothing:'ما في إشي هلأ!', defaultPrize:'مفاجأة حلوة',
+    paw:{
+      intro:(n, b) => `مرحبا يا ${n}! أنا ${b}، الحصان اللي بحب يركض!`,
+      silly:[`بركض أسرع من الهوا! ويييي!`, `هيهيهي! هيك الحصان بيقول مرحبا!`, `أكلت جزر عالفطور. قرمش قرمش!`,
+        `ذيلي فرشاية صغيرة. شوش شوش!`, `يلا نركض! تك توك، تك توك!`, `بتقدر تنط متلي؟ هوب!`,
+        `بتعرف إنه الأحصنة بتقدر تنام واقفة؟ أنا لأ، بحب تختي!`, `هز راسك متل الحصان. برررر!`, `أنا حصان، بس ما بعرف أسوق بسكليت. إنت بتعرف؟`,
+        `لو معي طاقية سحرية، بصير الحصان الخارق!`, `يلا نتسابق! واحد، اتنين، تلاتة، انطلق!`],
+      warm:n => [`إنت أعز صاحب إلي يا ${n}.`, `أنا فخور فيك كتير يا ${n}.`, `حضنة كبيرة مني!`, `أهلك رح يكونوا فخورين فيك!`, `بحب أكون حصانك.`],
+      tickle:[`هههه، بتزغزغني!`, `بس بس، رح أموت من الضحك!`, `كمان؟ إنت كتير مهضوم!`, `بطني صار يرقص!`],
+      count:(c) => `شوف قديش عبّيت المرطبان! ${c}!`,
+      morning:[`صباح الخير! الشمس طلعت، يلا!`, `أنا جاهز أركض طول النهار!`],
+      noon:[`وقت الغدا! بحب التفاح.`, `أوف! ركضت كل الصبح. وقت الراحة.`],
+      bedtime:n => [`ششش… القمر عم يسمع.`, `بلّشت أنعس. آآآه.`, `تصبحوا على خير يا نجوم. تصبح على خير يا ${n}.`, `يلا نعد خواريف. واحد… اتنين… تلاتة…`, `رح أحلم إني بركض بين الغيوم.`],
+      allDone:`خلصنا! يلا نركض ونلعب!`
+    }
   }
 };
 const STARTER = [
@@ -715,7 +777,7 @@ const PRIZES = ['🎁','🍦','🛝','🎈','🧸','🍕','🎡','🚲','🎨','
 const uid = () => Math.random().toString(36).slice(2, 10);
 const starter = () => STARTER.map(([routine, art, emoji, name, say, name_ar, say_ar, color]) => ({id:uid(), routine, art, emoji, name, say, name_ar, say_ar, color, on:true, photo:null}));
 const DEF_SETTINGS = () => ({sound:true, voice:true, voiceURI:'', voiceAr:'', starts:{morning:5, noon:11, bedtime:17},
-  show:'en', speak:'en', guide:true, buddy:true, game:true, goal:15, prize:'', prize_ar:'', prizePic:'🎁'});
+  show:'en', speak:'en', guide:true, buddy:true, buddyName:'Paw', buddyName_ar:'باو', game:true, goal:15, prize:'', prize_ar:'', prizePic:'🎁'});
 
 function fresh(){ return {v:3, child:{name:'', name_ar:'', photo:null}, settings:DEF_SETTINGS(), tasks:starter(), ticks:{day:'', done:[]}, history:{}, prizeWeek:'', welcomed:false}; }
 let S;
@@ -852,6 +914,7 @@ const SFX = {
   magic(){ [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tone(f, i * .09, .5, 'sine', .08)); },
   step(i){ const sc = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98, 1760, 2093, 2349.3], f = sc[Math.max(0, Math.min(sc.length - 1, i))];
     tone(f, 0, .5, 'sine', .15 * soft()); tone(f * 1.5, .08, .45, 'sine', .06 * soft()); tone(f * 2, .08, .3, 'sine', .035 * soft()); },
+  gallop(n = 4){ for (let i = 0; i < n * 2; i++) tone(i % 2 ? 300 : 360, i * .2 + (i % 2 ? .07 : 0), .07, 'triangle', .08 * soft(), 180); },
   chime(i){ const sc = [1046.5, 1174.66, 1318.5, 1567.98, 1760, 2093]; tone(sc[i % sc.length], 0, .35, 'sine', .07 * soft()); },
   balloon(){ const a = ac(); if (!a || !S.settings.sound) return;
     try { const len = Math.floor(a.sampleRate * .09), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
@@ -884,6 +947,7 @@ function utter(p, lang, calm, v, mood){
   const good = v && VOICE_RANK(v) >= 40, u = new SpeechSynthesisUtterance(p);
   u.rate = calm ? .86 : (good ? .98 : .93); u.pitch = calm ? 1 : (good ? 1.04 : 1.08); u.volume = calm ? .9 : 1;
   if (mood === 'up' && !calm){ u.pitch = Math.min(2, u.pitch + .14); u.rate = u.rate + .03; }
+  if (mood === 'paw'){ u.pitch = Math.min(2, u.pitch + (calm ? .15 : .3)); u.rate = u.rate + (calm ? 0 : .04); }
   if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
   return u;
 }
@@ -1000,7 +1064,7 @@ function tick(){
 
 /* ================= buddy ================= */
 const buddy = $('buddy'); let buddyT = 0;
-const BMOVES = ['cheer', 'dance', 'wave', 'hop', 'wiggle', 'yawn', 'squish'];
+const BMOVES = ['cheer', 'dance', 'wave', 'hop', 'wiggle', 'yawn', 'squish', 'run'];
 let busyUntil = 0;
 function buddyDo(cls, ms = 1500){ if (!buddy) return; buddy.classList.remove(...BMOVES); void buddy.offsetWidth; buddy.classList.add(cls); busyUntil = Date.now() + ms; clearTimeout(buddyT); buddyT = setTimeout(() => buddy.classList.remove(cls), ms); }
 const lookEl = buddy && buddy.querySelector('.look');
@@ -1030,17 +1094,33 @@ function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('
 function buddyIdle(){
   setTimeout(buddyIdle, 7000 + Math.random() * 6000);
   if (!buddy || buddy.hidden || document.hidden || overlayOpen() || Date.now() < busyUntil || talkN || reduce) return;
-  const m = R === 'bedtime' ? pick(['yawn', 'look', 'wiggle', 'yawn']) : pick(['wave', 'look', 'hop', 'wiggle', 'look']);
+  const m = R === 'bedtime' ? pick(['yawn', 'look', 'wiggle', 'yawn']) : pick(['wave', 'look', 'hop', 'wiggle', 'run', 'run']);
   if (m === 'look'){ const W = innerWidth, H = innerHeight; buddyLook(W * .15, H * .4); setTimeout(() => buddyLook(W * .7, H * .2), 700); setTimeout(lookNext, 1500); return; }
-  buddyDo(m, m === 'yawn' ? 2100 : m === 'wave' ? 1900 : 1300);
-  if (m === 'wave' || m === 'hop') SFX.chime(Math.floor(Math.random() * 6));
+  buddyDo(m, m === 'yawn' ? 2100 : m === 'wave' ? 1900 : m === 'run' ? 1800 : 1300);
+  if (m === 'run') SFX.gallop(4); else if (m === 'wave' || m === 'hop') SFX.chime(Math.floor(Math.random() * 6));
 }
 setTimeout(buddyIdle, 6000);
+const pawName = (lang = L()) => lang === 'ar' ? (S.settings.buddyName_ar || S.settings.buddyName || 'باو') : (S.settings.buddyName || 'Paw');
+let pawTaps = [];
+function pawLine(){
+  const tt = TT(), P = tt.paw, nm = nameOf(), now = Date.now();
+  pawTaps = pawTaps.filter(x => now - x < 4000); pawTaps.push(now);
+  if (pawTaps.length >= 3) return {line:pickNew(P.tickle), move:'squish', tickle:true};
+  if (S.pawHi !== dayKey()){ S.pawHi = dayKey(); save(); return {line:P.intro(nm, pawName()), move:R === 'bedtime' ? 'wiggle' : 'run'}; }
+  if (R === 'bedtime') return {line:pickNew(P.bedtime(nm)), move:pick(['yawn', 'wiggle'])};
+  const vis = visible(), n = nextTask(), c = doneCount(vis), r = Math.random();
+  if (vis.length && !n) return {line:P.allDone, move:'run'};
+  if (n && r < .3) return {line:tt.nextBuddy(tName(n)), move:'cheer'};
+  if (c && r < .45) return {line:P.count(c, ROUTINES[R].item), move:'hop'};
+  if (r < .58) return {line:pickNew(P[R] || P.morning), move:'wave'};
+  if (r < .75) return {line:pickNew(P.warm(nm)), move:'cheer'};
+  return {line:pickNew(P.silly), move:pick(['run', 'hop', 'wiggle'])};
+}
 buddy && buddy.addEventListener('click', () => {
-  ac(); SFX.giggle(); buddyDo(Math.random() < .5 ? 'squish' : 'cheer', 1400); hearts();
-  const n = nextTask();
-  const line = n ? TT().nextBuddy(tName(n)) : (visible().length ? TT().allDone : pick(TT().buddyHi(nameOf())));
-  bubble(line); speak(line);
+  ac(); const {line, move, tickle} = pawLine();
+  if (tickle) SFX.giggle(); else if (move === 'run') SFX.gallop(3); else SFX.giggle();
+  buddyDo(move, move === 'run' ? 1800 : move === 'yawn' ? 2100 : 1400); hearts();
+  bubble(line); speak(line, {mood:'paw'});
 });
 
 /* ================= board ================= */
@@ -1390,7 +1470,7 @@ function renderParent(){
   $('kidName').value = S.child.name; $('kidNameAr').value = S.child.name_ar || '';
   $('kidPhotoPrev').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
   $('kidPhotoDel').hidden = !S.child.photo;
-  $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy; $('optGame').checked = st.game;
+  $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy; $('optGame').checked = st.game; $('optPaw').value = st.buddyName; $('optPawAr').value = st.buddyName_ar;
   renderMom();
   $('optShow').value = st.show; $('optSpeak').value = st.speak;
   $('optGoal').innerHTML = [3,5,7,10,12,14,15,18,21].map(g => `<option value="${g}" ${g === st.goal ? 'selected' : ''}>${g}</option>`).join('');
@@ -1425,6 +1505,8 @@ $('optVoice').onchange = e => { S.settings.voice = e.target.checked; save(); };
 $('optNext').onchange = e => { S.settings.guide = e.target.checked; save(); };
 $('optBuddy').onchange = e => { S.settings.buddy = e.target.checked; save(); };
 $('optGame').onchange = e => { S.settings.game = e.target.checked; save(); };
+$('optPaw').oninput = e => { S.settings.buddyName = e.target.value.trim(); save(); };
+$('optPawAr').oninput = e => { S.settings.buddyName_ar = e.target.value.trim(); save(); };
 let momRec = null, momKind = '';
 function renderMom(){
   if (!canRec){ $('momBox').innerHTML = `<div class="momrow"><span class="vt"><small>Recording works when Star Jar is opened from the iPad home screen.</small></span></div>`; return; }
