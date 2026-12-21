@@ -1,5 +1,5 @@
 // Star Jar offline cache. Bump VERSION when the app files change.
-const VERSION = 'starjar-v6';
+const VERSION = 'starjar-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

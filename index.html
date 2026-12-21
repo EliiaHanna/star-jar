@@ -296,14 +296,105 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .toast{position:fixed;left:50%;bottom:calc(var(--sab) + 26px);transform:translateX(-50%);background:#1c1c1e;color:#fff;border-radius:14px;padding:12px 18px;z-index:80;font:500 15px var(--ui);text-align:center;max-width:90vw}
 
 @media (prefers-reduced-motion:reduce){.twinkle{animation:none}}
+/* ===== v4: richer scenes ===== */
+body{--sky1:#FFF6E6;--sky2:#FFE7D4;--h1:#FFD9B8;--h2:#FFE6CC;--fill:#FFD54F}
+body[data-r=noon]{--sky1:#D6EEFF;--sky2:#F2FAFF;--h1:#A9DE95;--h2:#C9EDB8;--fill:#FF8FB8}
+body[data-r=bedtime]{--sky1:#141945;--sky2:#2A2F6B;--h1:#262C66;--h2:#30377A;--fill:#FFE08A}
+#scene .sky{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.sk-morning{background:linear-gradient(180deg,#FFF6E6,#FFE3CF)}
+.sk-noon{background:linear-gradient(180deg,#CFEAFF,#F4FBFF 70%)}
+.sk-bedtime{background:radial-gradient(120% 80% at 80% 0%,#3A3F8C 0,#1C2156 45%,#121640 100%)}
+body[data-r=morning] .sk-morning,body[data-r=noon] .sk-noon,body[data-r=bedtime] .sk-bedtime{opacity:1}
+#scene .blob{opacity:.75}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:18vh;min-height:90px}
+.hills .h1{fill:var(--h1);transition:fill .8s}.hills .h2{fill:var(--h2);transition:fill .8s}
+.sun .rays{position:absolute;inset:-60%;border-radius:50%;background:repeating-conic-gradient(#FFE08A55 0 8deg,transparent 8deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 60s linear infinite;z-index:-1}
+.sunSmall{position:absolute;left:6vw;top:18px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#FFF4B8 0 45%,#FFE27A 46%);box-shadow:0 0 50px 10px #FFF1A866}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud.drift{animation:drift linear infinite}
+.c1{animation-duration:95s!important}.c2{animation-duration:120s!important;animation-delay:-40s!important}
+.c3{width:120px;left:30%;top:40px;animation-duration:110s!important;animation-delay:-20s!important;opacity:.85}
+.c4{width:150px;left:10%;top:130px;animation-duration:140s!important;animation-delay:-90s!important;opacity:.8}
+@keyframes drift{from{translate:-70vw 0}to{translate:70vw 0}}
+.moon{box-shadow:inset -22px -6px 0 0 #FFE7A3;filter:drop-shadow(0 0 24px #FFE08Aaa)}
+.shoot{position:absolute;top:12%;left:20%;width:120px;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff0,#fff);opacity:0;transform:rotate(-18deg);animation:shoot 11s ease-in 3s infinite}
+@keyframes shoot{0%,92%{opacity:0;translate:0 0}94%{opacity:1}100%{opacity:0;translate:-340px 110px}}
+
+/* ===== v4: tiles ===== */
+.tile{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 55%,#fff) 0%,var(--bg) 55%,color-mix(in srgb,var(--bg) 85%,var(--c)) 100%);
+  box-shadow:0 14px 28px -10px color-mix(in srgb,var(--c) 50%,transparent),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -7px 0 color-mix(in srgb,var(--c) 18%,transparent);
+  overflow:visible;transition:filter .4s}
+body[data-r=bedtime] .tile{box-shadow:0 14px 30px -8px #000a,inset 0 2px 0 rgba(255,255,255,.5),inset 0 -7px 0 color-mix(in srgb,var(--c) 22%,transparent)}
+.tile .pic{box-shadow:inset 0 -5px 0 rgba(0,0,0,.04),0 8px 16px -8px color-mix(in srgb,var(--c) 55%,transparent)}
+.tile .sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.tile .sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,#fff0,#ffffffb0,#fff0);transform:skewX(-18deg)}
+.tile .sheen.go::before{animation:sheen .9s ease-out forwards}
+@keyframes sheen{to{left:130%}}
+.tile.done .pic{box-shadow:0 0 0 5px color-mix(in srgb,#FFD54F 70%,transparent),0 8px 18px -6px #FFB30066}
+
+/* ===== v4: jar glow ===== */
+#glass .fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 25%,transparent),color-mix(in srgb,var(--fill) 55%,transparent))}
+#glass .fill::before{content:"";position:absolute;left:-50%;right:-50%;top:-10px;height:20px;
+  background:radial-gradient(circle at 10px 10px,color-mix(in srgb,var(--fill) 25%,transparent) 9px,transparent 10px) 0 0/28px 20px repeat-x;animation:wave 3s linear infinite}
+@keyframes wave{to{translate:28px 0}}
+#glass::before{content:"";position:absolute;right:9%;top:20%;width:4%;height:22%;border-radius:20px;background:#fff;opacity:.45;z-index:1}
+.jar{cursor:pointer}
+
+/* ===== v4: buddy life ===== */
+#buddy .look{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#buddy .earL,#buddy .earR{transform-box:fill-box;transform-origin:50% 90%}
+#buddy.wave .armR{animation:bWave .45s ease-in-out 4}
+@keyframes bWave{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-165deg)}}
+#buddy.hop .bob{animation:bJump .65s cubic-bezier(.3,1.4,.5,1) 1}
+#buddy.wiggle .earL{animation:bEarL .4s ease-in-out 3}#buddy.wiggle .earR{animation:bEarR .4s ease-in-out 3}
+@keyframes bEarL{50%{transform:rotate(-18deg)}}@keyframes bEarR{50%{transform:rotate(18deg)}}
+#buddy .open{transform-box:fill-box;transform-origin:50% 0}
+#buddy.yawn .open{opacity:1;animation:bYawn 2s ease-in-out 1}
+#buddy.yawn .armL{transform:rotate(120deg)}#buddy.yawn .armR{transform:rotate(-120deg)}
+@keyframes bYawn{0%,100%{transform:scale(.6,.4)}40%,70%{transform:scale(1.15,1.6)}}
+#buddy.talk .open{animation:bTalk .26s steps(2,jump-none) infinite}
+@keyframes bTalk{0%{opacity:0}100%{opacity:1}}
+#buddy.squish svg{animation:bSquish .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bSquish{0%{transform:scale(1)}30%{transform:scale(1.15,.85)}60%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
+.heart{position:fixed;width:30px;height:30px;z-index:41;pointer-events:none}
+.heart svg{width:100%;height:100%}
+
+/* ===== v4: party champ ===== */
+.champWrap{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:-10px auto -6px}
+.champ{position:relative;width:clamp(96px,13vw,140px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:#FFD8C2;
+  box-shadow:0 10px 26px rgba(0,0,0,.2);display:grid;place-items:center;font:700 clamp(44px,6vw,64px) var(--kid);color:#E5734F}
+.champ img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.champ .crown{position:absolute;left:50%;top:-38%;width:72%;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+#party .buddyParty{width:130px;height:140px;margin:0}
+
+/* ===== v4: balloon game ===== */
+#game{position:fixed;inset:0;z-index:51;overflow:hidden;background:linear-gradient(180deg,#FFF6E6ee,#FFE1CCee)}
+body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
+#gameTitle{position:absolute;left:0;right:0;top:calc(var(--sat) + 22px);text-align:center;margin:0;font:700 clamp(30px,4.6vw,52px) var(--kid);color:#2d2a26;pointer-events:none}
+.balloon{position:absolute;left:0;top:0;width:clamp(96px,11vw,140px);touch-action:manipulation;cursor:pointer}
+.balloon svg{width:100%;height:auto;overflow:visible;display:block}
+.vq{font-weight:600;font-size:15px}
+.vq.good{color:#1f8f55}.vq.meh{color:#C77700}
+.momrow{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 14px;border-bottom:1px solid #e5e5ea;flex-wrap:wrap}
+.momrow:last-child{border-bottom:0}
+.momrow .vt{flex:1;min-width:140px}.momrow .vt b{display:block;font-size:16px}.momrow .vt small{color:#6e6e73}
+@media (prefers-reduced-motion:reduce){.sun .rays,.cloud.drift,.shoot,#glass .fill::before{animation:none}}
+
 </style>
 </head>
 <body data-r="morning">
 <div id="scene">
+  <div class="sky sk-morning"></div><div class="sky sk-noon"></div><div class="sky sk-bedtime"></div>
   <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="deco d-morning"><div class="sun"></div></div>
-  <div class="deco d-noon"><div class="cloud c1"></div><div class="cloud c2"></div><div class="hill"></div></div>
-  <div class="deco d-bedtime" id="night"><div class="moon"></div></div>
+  <div class="deco d-morning"><div class="sun"><i class="rays"></i></div><div class="cloud drift c3"></div></div>
+  <div class="deco d-noon"><div class="sunSmall"></div><div class="cloud drift c1"></div><div class="cloud drift c2"></div><div class="cloud drift c4"></div></div>
+  <div class="deco d-bedtime" id="night"><div class="moon"></div><i class="shoot"></i></div>
+  <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <path class="h2" d="M0 120 C180 60 360 60 520 100 C700 145 860 70 1040 80 C1120 85 1170 100 1200 110 V200 H0Z"/>
+    <path class="h1" d="M0 160 C160 120 320 115 470 140 C640 168 800 120 980 128 C1080 132 1150 150 1200 158 V200 H0Z"/>
+  </svg>
 </div>
 <div id="app">
   <header class="top">
@@ -329,7 +420,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
         <ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".12"/>
         <g class="bob">
           <ellipse class="dark" cx="44" cy="118" rx="12" ry="7"/><ellipse class="dark" cx="76" cy="118" rx="12" ry="7"/>
-          <circle class="body" cx="26" cy="34" r="14"/><circle class="body" cx="94" cy="34" r="14"/>
+          <g class="earL"><circle class="body" cx="26" cy="34" r="14"/></g><g class="earR"><circle class="body" cx="94" cy="34" r="14"/></g>
           <circle cx="26" cy="34" r="7" fill="#FFB3C9" opacity=".8"/><circle cx="94" cy="34" r="7" fill="#FFB3C9" opacity=".8"/>
           
           
@@ -337,8 +428,8 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
           <ellipse cx="60" cy="92" rx="27" ry="21" fill="#fff" opacity=".5"/>
           <g class="armL"><ellipse class="dark" cx="22" cy="88" rx="9" ry="13"/></g><g class="armR"><ellipse class="dark" cx="98" cy="88" rx="9" ry="13"/></g>
           <ellipse cx="44" cy="40" rx="12" ry="7" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/>
-          <g class="eyes"><ellipse cx="46" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/><ellipse cx="74" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/>
-            <circle cx="48.5" cy="60.5" r="2.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="2.4" fill="#fff"/></g>
+          <g class="look"><g class="eyes"><ellipse cx="46" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/><ellipse cx="74" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/>
+            <circle cx="48.5" cy="60.5" r="2.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="2.4" fill="#fff"/></g></g>
           <g class="lids"><path class="body" d="M38 56 h17 v9 q-8.5 3 -17 0z"/><path class="body" d="M66 56 h17 v9 q-8.5 3 -17 0z"/>
             <path d="M39 65 q7.5 3 15 0 M67 65 q7.5 3 15 0" stroke="#2b2550" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
           <ellipse cx="35" cy="78" rx="7" ry="4.5" fill="#FF8FB1" opacity=".55"/><ellipse cx="85" cy="78" rx="7" ry="4.5" fill="#FF8FB1" opacity=".55"/>
@@ -360,11 +451,13 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 <div id="party" hidden>
   <div>
     <div class="bigstar" id="bigstar"></div>
-    <div class="buddyParty" id="buddyParty"></div>
+    <div class="champWrap"><div class="champ" id="champ"></div><div class="buddyParty" id="buddyParty"></div></div>
     <p class="big" id="partyText">You did it!</p>
     <p class="sub">Tap anywhere to go back</p>
   </div>
 </div>
+
+<div id="game" hidden><p id="gameTitle">Pop the balloons!</p><div id="gameField"></div></div>
 
 <div id="book" hidden>
   <div class="bookCard">
@@ -435,13 +528,19 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
     <div class="sec">VOICE AND SOUND</div>
     <div class="group">
       <div class="field"><label for="optVoiceName">English voice</label><select id="optVoiceName"></select><button class="btn" id="testVoice">Test</button></div>
+      <div class="field" id="voiceQRow"><label>Voice quality</label><span id="voiceQ" class="vq"></span></div>
       <div class="field"><label for="optVoiceAr">Arabic voice</label><select id="optVoiceAr"></select><button class="btn" id="testVoiceAr">Test</button></div>
       <div class="field"><label for="optNext">Say what's next and make it glow</label><span class="switch"><input type="checkbox" id="optNext"><span></span></span></div>
       <div class="field"><label for="optBuddy">Show the buddy</label><span class="switch"><input type="checkbox" id="optBuddy"><span></span></span></div>
       <div class="field"><label for="optVoice">Spoken praise</label><span class="switch"><input type="checkbox" id="optVoice"><span></span></span></div>
       <div class="field"><label for="optSound">Celebration sounds</label><span class="switch"><input type="checkbox" id="optSound"><span></span></span></div>
+      <div class="field"><label for="optGame">Balloon game after a full jar</label><span class="switch"><input type="checkbox" id="optGame"><span></span></span></div>
     </div>
     <p class="note">For the most natural voice, download one in the iPad's Settings, under Accessibility, Spoken Content, Voices, English. "Ava (Premium)" or "Zoe (Premium)" sound the warmest. Then close and reopen Star Jar and pick it here. You can also record your own voice for any task.</p>
+
+    <div class="sec">YOUR VOICE</div>
+    <div class="group" id="momBox"></div>
+    <p class="note">Record up to three short cheers, like "Yaaay John, well done habibi!". Star Jar plays one of them each time he ticks a task, unless that task has its own recording. Nothing leaves this iPad.</p>
 
     <div class="sec">TODAY</div>
     <div class="group">
@@ -517,8 +616,9 @@ const T = {
     partyVoice:{morning:n => `You did it, ${n}! Your morning jobs are all done. Have a wonderful day.`,
                 noon:n => `Super job, ${n}! You finished everything. I'm so proud of you.`,
                 bedtime:n => `All ready for bed, ${n}. Well done, sweetheart. Sweet dreams.`},
-    openers:n => [`Yay, ${n}!`, `Great job, ${n}!`, `Well done, ${n}!`, `Woo hoo!`, `High five, ${n}!`, `You did it, ${n}!`],
-    calm:n => [`Well done, ${n}.`, `Good job, ${n}.`, `Lovely, ${n}.`],
+    openers:n => [`Yay, ${n}!`, `Great job, ${n}!`, `Well done, ${n}!`, `Woo hoo!`, `High five, ${n}!`, `You did it, ${n}!`, `Amazing, ${n}!`, `Look at you go!`, `Hooray!`, `Brilliant, ${n}!`, `Wow, ${n}!`, `Super star!`],
+    calm:n => [`Well done, ${n}.`, `Good job, ${n}.`, `Lovely, ${n}.`, `Beautiful, ${n}.`, `That's my clever ${n}.`],
+    jar:'Let\'s fill the jar!', jarFull:n => `Look how full your jar is, ${n}!`, game:'Pop the balloons!', gameDone:'Pop pop pop! What fun!',
     done:t => `${t}, done!`, next:t => `Next, ${t}.`, nextBuddy:t => `Let's do ${t} next!`,
     already:'You already did that one. Good job!', allDone:'We did it! Everything is done.',
     buddyHi:n => [`Hi, ${n}!`, `I love helping you!`, `You're doing great!`],
@@ -533,8 +633,9 @@ const T = {
     partyVoice:{morning:n => `عملتها يا ${n}! خلصت كل شغلات الصبح. نهارك سعيد.`,
                 noon:n => `برافو عليك يا ${n}! خلصت كل إشي. أنا فخورة فيك كتير.`,
                 bedtime:n => `جاهز للنوم يا ${n}. شاطر يا حبيبي. أحلام سعيدة.`},
-    openers:n => [`برافو يا ${n}!`, `شاطر يا ${n}!`, `يا سلام!`, `ممتاز يا ${n}!`, `واو!`, `عملتها يا ${n}!`],
-    calm:n => [`شاطر يا ${n}.`, `برافو يا ${n}.`, `حلو كتير يا ${n}.`],
+    openers:n => [`برافو يا ${n}!`, `شاطر يا ${n}!`, `يا سلام!`, `ممتاز يا ${n}!`, `واو!`, `عملتها يا ${n}!`, `عاش يا ${n}!`, `يا بطل!`, `الله عليك يا ${n}!`, `هيييه!`],
+    calm:n => [`شاطر يا ${n}.`, `برافو يا ${n}.`, `حلو كتير يا ${n}.`, `يا حبيبي يا ${n}.`],
+    jar:'يلا نعبّي المرطبان!', jarFull:n => `شوف المرطبان قديش مليان يا ${n}!`, game:'فقّع البالونات!', gameDone:'بوم بوم! شو حلو!',
     done:t => `${t}، خلصت!`, next:t => `هلأ، ${t}.`, nextBuddy:t => `يلا نعمل ${t}!`,
     already:'عملتها قبل! شاطر.', allDone:'عملناها! كل إشي خلص.',
     buddyHi:n => [`مرحبا يا ${n}!`, `بحب أساعدك!`, `إنت شاطر كتير!`],
@@ -572,7 +673,7 @@ const PRIZES = ['🎁','🍦','🛝','🎈','🧸','🍕','🎡','🚲','🎨','
 const uid = () => Math.random().toString(36).slice(2, 10);
 const starter = () => STARTER.map(([routine, art, emoji, name, say, name_ar, say_ar, color]) => ({id:uid(), routine, art, emoji, name, say, name_ar, say_ar, color, on:true, photo:null}));
 const DEF_SETTINGS = () => ({sound:true, voice:true, voiceURI:'', voiceAr:'', starts:{morning:5, noon:11, bedtime:17},
-  show:'en', speak:'en', guide:true, buddy:true, goal:15, prize:'', prize_ar:'', prizePic:'🎁'});
+  show:'en', speak:'en', guide:true, buddy:true, game:true, goal:15, prize:'', prize_ar:'', prizePic:'🎁'});
 
 function fresh(){ return {v:3, child:{name:'John', name_ar:'جون', photo:null}, settings:DEF_SETTINGS(), tasks:starter(), ticks:{day:'', done:[]}, history:{}, prizeWeek:''}; }
 let S;
@@ -705,7 +806,16 @@ const SFX = {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * .13, .32, 'triangle', .15));
     [523.25, 659.25, 783.99, 1046.5].forEach(f => tone(f, .6, 1.3, 'sine', .07)); tone(2093, .6, 1, 'sine', .03);
   },
-  magic(){ [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tone(f, i * .09, .5, 'sine', .08)); }
+  magic(){ [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tone(f, i * .09, .5, 'sine', .08)); },
+  step(i){ const sc = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98, 1760, 2093, 2349.3], f = sc[Math.max(0, Math.min(sc.length - 1, i))];
+    tone(f, 0, .5, 'sine', .15 * soft()); tone(f * 1.5, .08, .45, 'sine', .06 * soft()); tone(f * 2, .08, .3, 'sine', .035 * soft()); },
+  chime(i){ const sc = [1046.5, 1174.66, 1318.5, 1567.98, 1760, 2093]; tone(sc[i % sc.length], 0, .35, 'sine', .07 * soft()); },
+  balloon(){ const a = ac(); if (!a || !S.settings.sound) return;
+    try { const len = Math.floor(a.sampleRate * .09), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); src.buffer = buf; f.type = 'highpass'; f.frequency.value = 900; g.gain.value = .5;
+      src.connect(f).connect(g).connect(a.destination); src.start(); } catch(e){}
+    tone(700 + Math.random() * 400, .02, .16, 'triangle', .12, 1600); }
 };
 
 /* ================= voice ================= */
@@ -727,22 +837,34 @@ function loadVoices(){
 }
 if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; setTimeout(loadVoices, 800); }
 const currentVoice = lang => { const list = VOICES[lang], want = lang === 'ar' ? S.settings.voiceAr : S.settings.voiceURI; return list.find(v => v.voiceURI === want) || list[0] || null; };
-function utter(p, lang, calm, v){
+function utter(p, lang, calm, v, mood){
   const good = v && VOICE_RANK(v) >= 40, u = new SpeechSynthesisUtterance(p);
   u.rate = calm ? .86 : (good ? .98 : .93); u.pitch = calm ? 1 : (good ? 1.04 : 1.08); u.volume = calm ? .9 : 1;
+  if (mood === 'up' && !calm){ u.pitch = Math.min(2, u.pitch + .14); u.rate = u.rate + .03; }
   if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
   return u;
 }
-function speak(text, {force = false, calm = R === 'bedtime', lang = L(), queue = false} = {}){
+let talkN = 0;
+function talking(on){ talkN = Math.max(0, talkN + (on ? 1 : -1)); if (buddy) buddy.classList.toggle('talk', talkN > 0); }
+function speak(text, {force = false, calm = R === 'bedtime', lang = L(), queue = false, mood = ''} = {}){
   if (!window.speechSynthesis || (!S.settings.voice && !force)) return;
   try {
-    if (!queue) speechSynthesis.cancel();
+    if (!queue){ speechSynthesis.cancel(); talkN = 0; talking(false); }
     const v = currentVoice(lang);
-    String(text).split(/(?<=[.!?؟])\s+/).filter(Boolean).forEach(p => speechSynthesis.speak(utter(p, lang, calm, v)));
+    String(text).split(/(?<=[.!?؟])\s+/).filter(Boolean).forEach(p => { const u = utter(p, lang, calm, v, mood);
+      let ended = false; const end = () => { if (!ended){ ended = true; talking(false); } };
+      u.onstart = () => talking(true); u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 9000); });
   } catch(e){}
 }
 function playBlob(b){ return new Promise(res => { try { const url = URL.createObjectURL(b), a = new Audio(url);
-  a.onended = () => { URL.revokeObjectURL(url); res(true); }; a.play().then(() => {}, () => res(false)); } catch(e){ res(false); } }); }
+  talking(true); let done = false; const fin = ok => { if (!done){ done = true; talking(false); res(ok); } };
+  a.onended = () => { URL.revokeObjectURL(url); fin(true); }; a.onerror = () => fin(false); a.play().then(() => {}, () => fin(false)); setTimeout(() => fin(true), 9000); } catch(e){ res(false); } }); }
+const momKeys = () => ['gen:1', 'gen:2', 'gen:3'].filter(k => clips.has(k));
+let lastMom = '';
+async function playMom(){ const ks = momKeys(); if (!ks.length) return false; let k = pick(ks); if (ks.length > 1 && k === lastMom) k = ks.find(x => x !== lastMom); lastMom = k;
+  const b = await VDB.get(k); if (!b) return false; playBlob(b); return true; }
+let lastPick = '';
+const pickNew = a => { let x = pick(a); if (a.length > 1 && x === lastPick) x = pick(a.filter(y => y !== lastPick)); lastPick = x; return x; };
 async function playClip(key){ if (!clips.has(key)) return false; const b = await VDB.get(key); if (!b) return false; playBlob(b); return true; }
 let bubbleAnim = null;
 function bubble(text){
@@ -775,6 +897,12 @@ function rain(n = 160){
     g:R === 'bedtime' ? .02 : .06, life:0, max:R === 'bedtime' ? 380 : 260, s:7 + Math.random() * 9, r:Math.random() * 6, vr:(Math.random() - .5) * .2, c:pick(COLS[R]), k:R === 'bedtime' ? 2 : Math.random() < .25 ? 2 : Math.random() < .5 ? 1 : 0});
   if (!raf) raf = requestAnimationFrame(tick);
 }
+function trail(x, y){
+  if (reduce) return;
+  for (let i = 0; i < 2; i++) parts.push({x:x + (Math.random() - .5) * 14, y:y + (Math.random() - .5) * 14, vx:(Math.random() - .5) * 1.2, vy:(Math.random() - .5) * 1.2, g:.04, life:0, max:26 + Math.random() * 14,
+    s:3 + Math.random() * 4, r:Math.random() * 6, vr:.1, c:pick(R === 'bedtime' ? ['#FFE08A', '#FFFFFF', '#C9C2FF'] : ['#FFC93C', '#FFFFFF', '#FFE9A8', '#FF8FB1']), k:2});
+  if (!raf) raf = requestAnimationFrame(tick);
+}
 function starShape(s){ ctx.beginPath(); for (let i = 0; i < 10; i++){ const r = i % 2 ? s * .45 : s, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }
 function tick(){
   ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -793,9 +921,44 @@ function tick(){
 
 /* ================= buddy ================= */
 const buddy = $('buddy'); let buddyT = 0;
-function buddyDo(cls, ms = 1500){ if (!buddy) return; buddy.classList.remove('cheer', 'dance', 'talk'); void buddy.offsetWidth; buddy.classList.add(cls); clearTimeout(buddyT); buddyT = setTimeout(() => buddy.classList.remove(cls), ms); }
+const BMOVES = ['cheer', 'dance', 'wave', 'hop', 'wiggle', 'yawn', 'squish'];
+let busyUntil = 0;
+function buddyDo(cls, ms = 1500){ if (!buddy) return; buddy.classList.remove(...BMOVES); void buddy.offsetWidth; buddy.classList.add(cls); busyUntil = Date.now() + ms; clearTimeout(buddyT); buddyT = setTimeout(() => buddy.classList.remove(cls), ms); }
+const lookEl = buddy && buddy.querySelector('.look');
+let lookT = 0;
+function buddyLook(x, y, hold = 0){
+  if (!lookEl) return; const r = buddy.getBoundingClientRect(); if (!r.width) return;
+  const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .5), d = Math.hypot(dx, dy) || 1;
+  lookEl.style.transform = `translate(${(dx / d * 4.5).toFixed(1)}px,${(dy / d * 3.5).toFixed(1)}px)`;
+  clearTimeout(lookT); if (hold) lookT = setTimeout(lookNext, hold);
+}
+function lookCenter(){ if (lookEl) lookEl.style.transform = ''; }
+function lookNext(){
+  const n = S.settings.guide && nextTask(), el = n && [...grid.querySelectorAll('.tile')].find(x => x.dataset.id === n.id);
+  if (el){ const r = el.getBoundingClientRect(); buddyLook(r.left + r.width / 2, r.top + r.height / 2); } else lookCenter();
+}
+function hearts(){
+  if (!buddy || reduce) return; const r = buddy.getBoundingClientRect();
+  for (let i = 0; i < 4; i++){ const h = document.createElement('div'); h.className = 'heart';
+    h.innerHTML = R === 'bedtime' ? `<svg viewBox="-50 -50 100 100"><path d="${STAR_P}" fill="#FFE08A"/></svg>` : '<svg viewBox="0 0 32 30"><path d="M16 29C6 21 0 15 0 8.5 0 3.7 3.8 0 8.5 0c3 0 5.8 1.6 7.5 4 1.7-2.4 4.5-4 7.5-4C28.2 0 32 3.7 32 8.5 32 15 26 21 16 29z" fill="#FF6B9A"/></svg>';
+    document.body.appendChild(h);
+    const x = r.left + r.width / 2 - 15 + (Math.random() - .5) * 50, y = r.top + 10;
+    anim(h, [{transform:`translate(${x}px,${y}px) scale(.3)`, opacity:0},{transform:`translate(${x + (Math.random() - .5) * 30}px,${y - 40}px) scale(1)`, opacity:1, offset:.3},
+      {transform:`translate(${x + (Math.random() - .5) * 70}px,${y - 140}px) scale(.8)`, opacity:0}], {duration:1300 + i * 150, delay:i * 110, easing:'ease-out', fill:'both'}).finished.then(() => h.remove());
+  }
+}
+function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('gate').hidden; }
+function buddyIdle(){
+  setTimeout(buddyIdle, 7000 + Math.random() * 6000);
+  if (!buddy || buddy.hidden || document.hidden || overlayOpen() || Date.now() < busyUntil || talkN || reduce) return;
+  const m = R === 'bedtime' ? pick(['yawn', 'look', 'wiggle', 'yawn']) : pick(['wave', 'look', 'hop', 'wiggle', 'look']);
+  if (m === 'look'){ const W = innerWidth, H = innerHeight; buddyLook(W * .15, H * .4); setTimeout(() => buddyLook(W * .7, H * .2), 700); setTimeout(lookNext, 1500); return; }
+  buddyDo(m, m === 'yawn' ? 2100 : m === 'wave' ? 1900 : 1300);
+  if (m === 'wave' || m === 'hop') SFX.chime(Math.floor(Math.random() * 6));
+}
+setTimeout(buddyIdle, 6000);
 buddy && buddy.addEventListener('click', () => {
-  ac(); SFX.giggle(); buddyDo('cheer', 1400);
+  ac(); SFX.giggle(); buddyDo(Math.random() < .5 ? 'squish' : 'cheer', 1400); hearts();
   const n = nextTask();
   const line = n ? TT().nextBuddy(tName(n)) : (visible().length ? TT().allDone : pick(TT().buddyHi(nameOf())));
   bubble(line); speak(line);
@@ -827,8 +990,8 @@ function renderBoard(){
   grid.innerHTML = vis.map(t => { const p = PALETTE[t.color % PALETTE.length];
     return `<button class="tile${isDone(t.id) ? ' done' : ''}" data-id="${esc(t.id)}" style="--bg:${p.bg};--c:${p.c}" aria-label="${esc(t.name)}">
       <span class="say" data-say="1" aria-label="Hear it">${SPEAK}</span>
-      <span class="pic">${picHTML(t)}</span>${nameHTML(t)}<span class="badge">${CHECK}</span></button>`; }).join('');
-  renderJar(); markNext();
+      <span class="sheen"></span><span class="pic">${picHTML(t)}</span>${nameHTML(t)}<span class="badge">${CHECK}</span></button>`; }).join('');
+  renderJar(); markNext(); setTimeout(lookNext, 400);
 }
 const nextTask = () => visible().find(t => !isDone(t.id));
 function markNext(){
@@ -848,9 +1011,10 @@ function slots(n){
   return out;
 }
 const doneCount = vis => vis.filter(t => isDone(t.id)).length;
+const fillH = (d, n) => n ? Math.round(d / n * 92) : 0;
 function renderJar(){
   const vis = visible(), done = doneCount(vis), sl = slots(Math.max(vis.length, 1));
-  glass.innerHTML = sl.slice(0, done).map(s => `<div class="jstar" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px;transform:rotate(${s.rot}deg)">${ITEM()}</div>`).join('');
+  glass.innerHTML = `<div class="fill" style="height:${fillH(done, vis.length)}%"></div>` + sl.slice(0, done).map(s => `<div class="jstar" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px;transform:rotate(${s.rot}deg)">${ITEM()}</div>`).join('');
   $('pips').innerHTML = vis.map((t, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
   $('jar').classList.toggle('glow', vis.length > 0 && done === vis.length);
 }
@@ -865,6 +1029,17 @@ function setRoutine(r, manual){
 $('routines').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; ac();
   if (b.dataset.r === R){ anim(b, [{transform:'scale(1.08)'},{transform:'scale(1.22)'},{transform:'scale(1.08)'}], {duration:300}); return; }
   setRoutine(b.dataset.r, true); SFX.pop(); buddyDo('cheer', 900); speak(TT().hello[R](nameOf()));
+});
+
+$('jar').addEventListener('click', () => {
+  ac(); const items = [...glass.querySelectorAll('.jstar')];
+  anim($('jar'), [{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(-1.5deg)'},{transform:'rotate(0)'}], {duration:520});
+  if (!items.length){ SFX.boop(); const l = TT().jar; bubble(l); speak(l); buddyDo('wave', 1500); return; }
+  items.forEach((el, i) => { const tr = el.style.transform;
+    anim(el, [{transform:tr},{transform:tr + ' translateY(-18px) scale(1.12)'},{transform:tr}], {duration:420, delay:i * 70, easing:'cubic-bezier(.3,1.5,.5,1)'});
+    setTimeout(() => SFX.chime(i), i * 70); });
+  if (items.length >= 3 && Math.random() < .5){ const l = TT().jarFull(nameOf()); bubble(l); speak(l); }
+  buddyDo('hop', 900);
 });
 
 const busy = new Set();
@@ -888,11 +1063,13 @@ function wiggle(tile){ anim(tile, [{transform:'rotate(0)'},{transform:'rotate(-4
 
 async function cheer(t){
   const nm = nameOf(), tt = TT();
-  const opener = pick(R === 'bedtime' ? tt.calm(nm) : tt.openers(nm));
+  const opener = pickNew(R === 'bedtime' ? tt.calm(nm) : tt.openers(nm));
   const line = tSay(t) || tt.done(tName(t));
   bubble(`${opener} ${line}`);
   if (await playClip(t.id + ':cheer')) return;
-  speak(`${opener} ${line}`);
+  if (S.settings.voice && await playMom()) return;
+  speak(opener, {mood:'up'});
+  speak(line, {queue:true});
   const n = S.settings.guide ? nextTask() : null;
   if (n) speak(tt.next(tName(n)), {queue:true});
 }
@@ -901,6 +1078,8 @@ function tickTask(t, tile){
   if (rollDay()) renderJar();
   S.ticks.done.push(t.id); save();
   SFX.pop(); cheer(t); buddyDo('cheer', 1500);
+  { const r0 = tile.getBoundingClientRect(); buddyLook(r0.left + r0.width / 2, r0.top + r0.height / 2, 2200); }
+  const sh = tile.querySelector('.sheen'); if (sh){ sh.classList.remove('go'); void sh.offsetWidth; sh.classList.add('go'); }
   if (tile._press){ tile._press.cancel(); tile._press = null; }
   anim(tile, [{transform:'scale(.93)'},{transform:'scale(1.09)', offset:.35},{transform:'scale(.98)', offset:.65},{transform:'scale(1.02)', offset:.82},{transform:'scale(1)'}],
     {duration:reduce ? 200 : 700, easing:'ease-out'});
@@ -908,7 +1087,7 @@ function tickTask(t, tile){
   const badge = tile.querySelector('.badge');
   anim(badge, [{transform:'scale(0) rotate(-40deg)', opacity:0},{transform:'scale(1.3) rotate(8deg)', opacity:1, offset:.6},{transform:'scale(1) rotate(0)', opacity:1}],
     {duration:520, delay:90, easing:'cubic-bezier(.3,1.4,.5,1)', fill:'both'});
-  setTimeout(SFX.ding, 140);
+  { const nDone = doneCount(visible()); setTimeout(() => SFX.step(nDone - 1), 140); }
   const r = tile.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, 70, 1);
   const br = badge.getBoundingClientRect(), gr = glass.getBoundingClientRect();
@@ -923,7 +1102,7 @@ function tickTask(t, tile){
     const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * ex, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ey;
     const sc = k < .2 ? .2 + k * 5.5 : 1.3 - (k - .2) * .55;
-    flyer.style.transform = `translate(${x - 35}px,${y - 35}px) rotate(${k * 540}deg) scale(${sc})`;
+    flyer.style.transform = `translate(${x - 35}px,${y - 35}px) rotate(${k * 540}deg) scale(${sc})`; trail(x, y);
     if (k < 1) requestAnimationFrame(step); else { flyer.remove(); dropIntoJar(t); }
   };
   requestAnimationFrame(step);
@@ -945,6 +1124,7 @@ function dropIntoJar(t){
     anim($('jar'), [{transform:'rotate(0)'},{transform:'rotate(-3deg)'},{transform:'rotate(2.5deg)'},{transform:'rotate(-1deg)'},{transform:'rotate(0)'}], {duration:500});
     const g = glass.getBoundingClientRect(); burst(g.left + g.width / 2, g.top + 10, 18, .6, ['#FFC93C','#FFFFFF','#FFE9A8']);
     $('pips').innerHTML = vis.map((x, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
+    const fl = glass.querySelector('.fill'); if (fl) fl.style.height = fillH(done, vis.length) + '%';
     if (done === vis.length && vis.length){ awardSticker(); setTimeout(party, 700); }
   }, reduce ? 150 : 450);
 }
@@ -1000,6 +1180,9 @@ function party(){
   const p = $('party'), nm = nameOf(), tt = TT();
   $('partyText').textContent = tt.party[R](nm); $('partyText').dir = L() === 'ar' ? 'rtl' : 'ltr';
   $('bigstar').innerHTML = ITEM();
+  $('champ').innerHTML = (S.child.photo ? `<img alt="" src="${esc(S.child.photo)}">` : esc(((S.child.name || '')[0] || '★').toUpperCase())) + '<svg class="crown" viewBox="0 0 100 70"><path d="M8 62 L4 16 L28 38 L50 4 L72 38 L96 16 L92 62 Z" fill="#FFC93C" stroke="#E5A100" stroke-width="4" stroke-linejoin="round"/><circle cx="4" cy="16" r="6" fill="#FF6B9A"/><circle cx="50" cy="4" r="6" fill="#4ECDC4"/><circle cx="96" cy="16" r="6" fill="#7B6CF6"/><rect x="8" y="52" width="84" height="10" fill="#FFB300"/></svg>';
+  anim($('champ'), [{transform:'scale(0) rotate(-20deg)'},{transform:'scale(1.15) rotate(6deg)', offset:.7},{transform:'scale(1)'}], {duration:800, delay:300, easing:'cubic-bezier(.3,1.4,.5,1)', fill:'backwards'});
+  const cr = $('champ').querySelector('.crown'); anim(cr, [{transform:'translate(-50%,-80px) rotate(-30deg)', opacity:0},{transform:'translateX(-50%) rotate(-8deg)', opacity:1}], {duration:600, delay:900, easing:'cubic-bezier(.3,1.5,.5,1)', fill:'backwards'});
   $('buddyParty').innerHTML = S.settings.buddy && buddy ? buddy.innerHTML : '';
   $('buddyParty').className = 'buddyParty';
   p.hidden = false; partyAt = Date.now();
@@ -1021,9 +1204,42 @@ $('party').addEventListener('click', () => {
   const p = $('party');
   anim(p, [{opacity:1},{opacity:0}], {duration:300}).finished.then(() => {
     p.hidden = true; $('bigstar').getAnimations?.().forEach(a => a.cancel()); $('buddyParty').getAnimations?.().forEach(a => a.cancel());
-    if (!maybeSurprise()) openBook();
+    const after = () => { if (!maybeSurprise()) openBook(); };
+    if (S.settings.game && R !== 'bedtime' && !reduce) balloonGame(after); else after();
   });
 });
+
+/* ================= balloon game ================= */
+function balloonSVG(c){ return `<svg viewBox="0 0 100 160"><path d="M50 118 q-6 14 4 24 q8 8 -2 18" stroke="#9aa3ad" stroke-width="2" fill="none"/>
+  <path d="M50 4 C22 4 6 28 6 54 C6 84 30 108 50 112 C70 108 94 84 94 54 C94 28 78 4 50 4Z" fill="${c}"/>
+  <path d="M44 112 L56 112 L52 120 L48 120Z" fill="${c}"/><ellipse cx="32" cy="36" rx="9" ry="16" fill="#fff" opacity=".45" transform="rotate(25 32 36)"/></svg>`; }
+function balloonGame(done){
+  const g = $('game'), f = $('gameField'), tt = TT(), cols = COLS[R];
+  $('gameTitle').textContent = tt.game; $('gameTitle').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  f.innerHTML = ''; g.hidden = false; anim(g, [{opacity:0},{opacity:1}], {duration:350});
+  speak(tt.game, {mood:'up'}); buddyDo('dance', 2000);
+  let left = 10, popped = 0, ended = false;
+  const finish = () => { if (ended) return; ended = true;
+    if (popped){ SFX.fanfare(); bubble(tt.gameDone); speak(tt.gameDone); }
+    setTimeout(() => anim(g, [{opacity:1},{opacity:0}], {duration:400}).finished.then(() => { g.hidden = true; f.innerHTML = ''; done(); }), popped ? 1400 : 200); };
+  const W = innerWidth, H = innerHeight;
+  for (let i = 0; i < 10; i++) setTimeout(() => {
+    if (ended) return;
+    const b = document.createElement('button'); b.className = 'balloon'; b.setAttribute('aria-label', 'Balloon');
+    const c = cols[i % cols.length]; b.innerHTML = balloonSVG(c); f.appendChild(b);
+    const bw = Math.min(140, Math.max(96, W * .11)), x = 20 + Math.random() * (W - bw - 40), sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 40);
+    const a = anim(b, [{transform:`translate(${x}px,${H + 20}px) rotate(-4deg)`},{transform:`translate(${x + sway}px,${H * .5}px) rotate(4deg)`},{transform:`translate(${x - sway * .5}px,${-bw * 2}px) rotate(-4deg)`}],
+      {duration:6500 + Math.random() * 2500, easing:'linear', fill:'forwards'});
+    const gone = () => { if (--left <= 0) finish(); };
+    a.finished.then(() => { if (b.isConnected && !b._p){ b.remove(); gone(); } });
+    b.addEventListener('pointerdown', e => { e.preventDefault(); if (b._p) return; b._p = true; popped++; ac(); SFX.balloon();
+      const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.width / 2, 34, .9, [c, '#FFFFFF', '#FFC93C']);
+      a.pause(); anim(b, [{opacity:1, scale:'1'},{opacity:0, scale:'1.5'}], {duration:160, fill:'forwards'}).finished.then(() => { b.remove(); gone(); });
+      if (popped % 3 === 0) buddyDo('cheer', 900);
+    });
+  }, i * 600);
+  setTimeout(finish, 16000);
+}
 
 /* ================= grown-up gate ================= */
 const lock = $('lock'), hint = $('lockHint'); let holdStart = 0, holdRaf = 0, hintT = 0;
@@ -1063,7 +1279,11 @@ function voiceOpts(lang){
   if (!list.length) return `<option value="">${lang === 'ar' ? 'No Arabic voice on this iPad yet' : 'Standard voice'}</option>`;
   return list.slice(0, 40).map(v => `<option value="${esc(v.voiceURI)}" ${cur && v.voiceURI === cur.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})${VOICE_RANK(v) >= 60 ? ' ★' : ''}</option>`).join('');
 }
-function renderVoiceSelects(){ $('optVoiceName').innerHTML = voiceOpts('en'); $('optVoiceAr').innerHTML = voiceOpts('ar'); }
+function renderVoiceSelects(){ $('optVoiceName').innerHTML = voiceOpts('en'); $('optVoiceAr').innerHTML = voiceOpts('ar');
+  const v = currentVoice('en'), q = $('voiceQ'); if (!q) return; const sc = v ? VOICE_RANK(v) : 0;
+  q.className = 'vq ' + (sc >= 40 ? 'good' : 'meh');
+  q.textContent = !v ? 'No voice found' : sc >= 60 ? 'Premium, the warmest' : sc >= 40 ? 'Enhanced, sounds natural' : 'Basic. Download Ava (Premium) for a warmer voice';
+}
 function emHTML(t){ return t.photo ? `<img alt="" src="${esc(t.photo)}">` : (t.art && ART[t.art]) ? artSVG(t.art) : esc(t.emoji); }
 function renderTasks(){
   const list = S.tasks.filter(t => t.routine === PR), n = list.length;
@@ -1089,7 +1309,8 @@ function renderParent(){
   $('kidName').value = S.child.name; $('kidNameAr').value = S.child.name_ar || '';
   $('kidPhotoPrev').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
   $('kidPhotoDel').hidden = !S.child.photo;
-  $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy;
+  $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy; $('optGame').checked = st.game;
+  renderMom();
   $('optShow').value = st.show; $('optSpeak').value = st.speak;
   $('optGoal').innerHTML = [3,5,7,10,12,14,15,18,21].map(g => `<option value="${g}" ${g === st.goal ? 'selected' : ''}>${g}</option>`).join('');
   $('optPrize').value = st.prize; $('optPrizeAr').value = st.prize_ar;
@@ -1122,20 +1343,45 @@ $('optSound').onchange = e => { S.settings.sound = e.target.checked; save(); if 
 $('optVoice').onchange = e => { S.settings.voice = e.target.checked; save(); };
 $('optNext').onchange = e => { S.settings.guide = e.target.checked; save(); };
 $('optBuddy').onchange = e => { S.settings.buddy = e.target.checked; save(); };
+$('optGame').onchange = e => { S.settings.game = e.target.checked; save(); };
+let momRec = null, momKind = '';
+function renderMom(){
+  if (!canRec){ $('momBox').innerHTML = `<div class="momrow"><span class="vt"><small>Recording works when Star Jar is opened from the iPad home screen.</small></span></div>`; return; }
+  $('momBox').innerHTML = ['gen:1', 'gen:2', 'gen:3'].map((k, i) => { const on = momKind === k && momRec && momRec.state === 'recording', has = clips.has(k);
+    return `<div class="momrow"><button class="rec${on ? ' on' : ''}" data-mrec="${k}" aria-label="Record"><i></i></button>
+      <span class="vt"><b>Cheer ${i + 1}</b><small>${on ? 'Recording\u2026 tap to stop' : has ? 'Your voice is saved' : 'Tap the red button and cheer'}</small></span>
+      ${has && !on ? `<button class="btn" data-mplay="${k}">Play</button><button class="btn danger" data-mdel="${k}">Delete</button>` : ''}</div>`; }).join('');
+}
+$('momBox').onclick = async e => {
+  const r = e.target.closest('[data-mrec]'), p = e.target.closest('[data-mplay]'), d = e.target.closest('[data-mdel]');
+  if (p){ const b = await VDB.get(p.dataset.mplay); if (b) playBlob(b); return; }
+  if (d){ await VDB.del(d.dataset.mdel); clips.delete(d.dataset.mdel); renderMom(); return; }
+  if (!r) return;
+  if (momRec && momRec.state === 'recording'){ momRec.stop(); return; }
+  const k = r.dataset.mrec;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true}); const chunks = [];
+    momRec = new MediaRecorder(stream); momKind = k;
+    momRec.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
+    momRec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type:momRec.mimeType || 'audio/mp4'});
+      if (b.size){ await VDB.put(k, b); clips.add(k); } momKind = ''; renderMom(); };
+    momRec.start(); renderMom(); setTimeout(() => { if (momRec && momRec.state === 'recording') momRec.stop(); }, 6000);
+  } catch(err){ toast('The microphone is not available. Allow it for Star Jar in the iPad settings.'); }
+};
 $('optShow').onchange = e => { S.settings.show = e.target.value; save(); };
 $('optSpeak').onchange = e => { S.settings.speak = e.target.value; save(); const l = L(); speak(T[l].hello.morning(nameOf(l)), {force:true, calm:false}); };
 $('optGoal').onchange = e => { S.settings.goal = +e.target.value; save(); };
 $('optPrize').oninput = e => { S.settings.prize = e.target.value.trim(); save(); };
 $('optPrizeAr').oninput = e => { S.settings.prize_ar = e.target.value.trim(); save(); };
 $('prizePics').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; S.settings.prizePic = b.dataset.p; save(); $('prizePics').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
-$('optVoiceName').onchange = e => { S.settings.voiceURI = e.target.value; save(); speak(`Hi ${nameOf('en')}! Great job brushing your teeth.`, {force:true, calm:false, lang:'en'}); };
+$('optVoiceName').onchange = e => { S.settings.voiceURI = e.target.value; save(); renderVoiceSelects(); speak(`Hi ${nameOf('en')}! Great job brushing your teeth.`, {force:true, calm:false, lang:'en'}); };
 $('optVoiceAr').onchange = e => { S.settings.voiceAr = e.target.value; save(); speak(`مرحبا يا ${nameOf('ar')}! شاطر، سنانك بتلمع.`, {force:true, calm:false, lang:'ar'}); };
 $('testVoice').onclick = () => speak(`Yay, ${nameOf('en')}! Look at those shiny teeth! I'm so proud of you.`, {force:true, calm:false, lang:'en'});
 $('testVoiceAr').onclick = () => { if (!VOICES.ar.length){ toast('Download an Arabic voice in the iPad settings first.'); return; } speak(`برافو يا ${nameOf('ar')}! سنانك بتلمع. أنا فخورة فيك كتير.`, {force:true, calm:false, lang:'ar'}); };
 $('clearToday').onclick = () => ask(`Untick the ${ROUTINES[PR].label.toLowerCase()} routine?`, 'Its jar goes back to empty for today.', () => {
   const ids = new Set(S.tasks.filter(t => t.routine === PR).map(t => t.id)); S.ticks.done = S.ticks.done.filter(x => !ids.has(x)); save(); renderTasks(); });
 $('resetAll').onclick = () => ask('Go back to the starter tasks?', 'All tasks, task photos and your recordings are replaced with the starter set. John\u2019s name, photo and stickers stay.', async () => {
-  for (const k of [...clips]) await VDB.del(k); clips.clear();
+  for (const k of [...clips]) if (!k.startsWith('gen:')){ await VDB.del(k); clips.delete(k); }
   S.tasks = starter(); S.ticks = {day:dayKey(), done:[]}; save(); renderParent(); });
 function ask(title, text, yes){ $('cTitle').textContent = title; $('cText').textContent = text; $('confirmBox').hidden = false;
   $('cYes').onclick = () => { $('confirmBox').hidden = true; yes(); }; $('cNo').onclick = () => $('confirmBox').hidden = true; }
@@ -1229,7 +1475,7 @@ function boot(){ rollDay(); sizeFx(); makeNight(); renderHeader(); renderBoard()
 let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeFx(); renderBoard(); }, 120); });
 function heartbeat(){
-  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden) return;
+  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden) return;
   const dayChanged = rollDay(), a = autoRoutine();
   if (a !== lastAuto){ lastAuto = a; if (Date.now() - manualAt > 20 * 60e3){ setRoutine(a); return; } }
   if (dayChanged) renderBoard();
