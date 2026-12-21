@@ -355,6 +355,70 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .dash .bob{animation:pawGallop .36s ease-in-out infinite}
 .dash .open{opacity:1}.dash .tail{transform-box:fill-box;transform-origin:0 30%;animation:tailSwish .36s ease-in-out infinite}
 
+
+/* ===== family jar ===== */
+.famJar{position:relative;display:flex;align-items:flex-end;gap:22px;padding:14px 26px 14px 18px;border-radius:30px;background:#ffffff14;border:1.5px solid #ffffff2a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.famJar svg.fj{width:96px;height:118px;overflow:visible;flex:none}
+.famJar .fjInfo{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.famJar .fjT{font:700 26px/1 var(--kid)}
+.famJar .fjN{font:700 20px var(--kid);opacity:.85}
+.famJar .fjKids{display:flex;gap:12px;flex-wrap:wrap}
+.famJar .fjKids span{display:flex;align-items:center;gap:6px;font:600 16px var(--ui)}
+.famJar .fjKids i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff6}
+.famJar .fjPrize{position:absolute;left:52px;top:-22px;font-size:40px;filter:drop-shadow(0 4px 8px #0006);animation:kidBob 2.6s ease-in-out infinite}
+.goal.fam{margin-top:14px}
+.goal.fam .goalbar{display:flex}
+.goal.fam .goalbar i{border-radius:0;flex:none;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.goal.fam .goalbar i:first-child{border-radius:15px 0 0 15px}
+.famLbl{font:700 18px var(--kid);margin:18px 0 -6px;opacity:.75}
+/* ===== weekly look-back ===== */
+.lookBtn{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 18px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#7B6CF6,#4C9BEF);color:#fff;text-align:start;box-shadow:0 10px 24px -10px #4C9BEFaa}
+.lookBtn b{font:700 20px var(--ui);display:block}.lookBtn small{font:500 15px var(--ui);opacity:.9}
+.lookBtn .lbI{font-size:34px}
+#look{position:fixed;inset:0;z-index:58;background:#F2F2F7;overflow:auto;padding:calc(var(--sat) + 16px) calc(var(--sar) + 20px) calc(var(--sab) + 30px) calc(var(--sal) + 20px);font-family:var(--ui);color:#1c1c1e}
+.lkWrap{max-width:880px;margin:0 auto}
+.lkHead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.lkHead h2{flex:1;margin:0;font:700 30px var(--ui)}
+.lkNav{display:flex;gap:6px}
+.lkNav button{width:44px;height:44px;border-radius:50%;background:#fff;font:700 20px var(--ui);box-shadow:0 1px 3px #0001}
+.lkNav button:disabled{opacity:.3}
+.lkRange{font:500 16px var(--ui);color:#8e8e93;margin:0 0 14px}
+.lkKids{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lkKids button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:30px;background:#fff;font:600 16px var(--ui);border:2px solid transparent}
+.lkKids button.on{border-color:var(--c)}
+.lkKids .kAv{width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--c);color:#fff;font:700 16px var(--kid)}
+.lkKids .kAv img{width:100%;height:100%;object-fit:cover}
+.lkSay{background:#fff;border-radius:20px;padding:16px 18px;font:500 18px/1.45 var(--ui);margin-bottom:14px;box-shadow:0 1px 3px #0001}
+.lkSay b{font-weight:700}
+.lkCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.lkCard{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 1px 3px #0001}
+.lkCard .n{font:800 34px var(--kid);line-height:1.1}
+.lkCard .l{font:500 14px var(--ui);color:#8e8e93}
+.lkCard .d{font:600 14px var(--ui);margin-top:4px}
+.lkCard .d.up{color:#24a148}.lkCard .d.dn{color:#d1453b}
+.lkDays{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
+.lkDay{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:14px}
+.lkDay.today{background:#FFF3E8}
+.lkDay .dn{font:600 14px var(--ui);color:#8e8e93}
+.lkDay .ic{display:flex;flex-direction:column;gap:2px;font-size:20px;line-height:1.1}
+.lkDay .ic span{opacity:.18;filter:grayscale(1)}.lkDay .ic span.on{opacity:1;filter:none}
+.lkDay .ct{font:700 15px var(--ui)}
+.lkDay.off{opacity:.45}
+.lkTasks{background:#fff;border-radius:20px;padding:6px 16px;box-shadow:0 1px 3px #0001}
+.lkTasks h3{font:700 15px var(--ui);color:#8e8e93;margin:12px 0 4px;letter-spacing:.3px}
+.lkRow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #f2f2f7}
+.lkRow:first-of-type{border-top:0}
+.lkRow .em{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:24px;overflow:hidden}
+.lkRow .em svg,.lkRow .em img{width:36px;height:36px;object-fit:cover}
+.lkRow .nm{width:150px;font:600 16px var(--ui);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkRow .bar{flex:1;height:14px;border-radius:7px;background:#f2f2f7;overflow:hidden}
+.lkRow .bar i{display:block;height:100%;border-radius:7px;background:var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.lkRow .ct{width:64px;text-align:end;font:600 15px var(--ui);color:#636366}
+.lkRow .tag{font:700 12px var(--ui);padding:3px 8px;border-radius:10px;flex:none}
+.lkRow .tag.nudge{background:#FFE9E5;color:#C4402F}.lkRow .tag.star{background:#E6F7EC;color:#1E8A40}
+.lkEmpty{padding:20px 0;text-align:center;color:#8e8e93;font:500 16px var(--ui)}
+@media (max-width:700px){.lkCards{grid-template-columns:1fr}.lkRow .nm{width:100px}.lkRow .tag{display:none}}
+
 /* ===== profiles ===== */
 #avWrap{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.multi #avatar{box-shadow:0 0 0 4px var(--kidc,#FF8A3D),0 6px 16px rgba(0,0,0,.18)}
@@ -743,7 +807,17 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
   <button class="whoX" id="whoX" aria-label="Close">✕</button>
   <h2 id="whoTitle"></h2>
   <div class="whoRow" id="whoRow"></div>
+  <div class="famJar" id="famJar" hidden></div>
 </div>
+<section id="look" hidden><div class="lkWrap">
+  <div class="lkHead"><h2 id="lkTitle">This week</h2><div class="lkNav"><button id="lkPrev" aria-label="Last week">‹</button><button id="lkNext" aria-label="Next week">›</button></div><button class="link" id="lkDone">Done</button></div>
+  <p class="lkRange" id="lkRange"></p>
+  <div class="lkKids" id="lkKids"></div>
+  <div class="lkSay" id="lkSay"></div>
+  <div class="lkCards" id="lkCards"></div>
+  <div class="lkDays" id="lkDays"></div>
+  <div class="lkTasks" id="lkTasks"></div>
+</div></section>
 <div id="iris" hidden><div class="irisAv" id="irisAv"></div><div class="irisName" id="irisName"></div></div>
 
 <div id="game" hidden><p id="gameTitle">Pop the balloons!</p><div id="gameField"></div></div>
@@ -754,6 +828,7 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
     <h2 id="bookTitle">Stickers</h2>
     <div class="week" id="week"></div>
     <div class="goal"><div class="goalbar"><i id="goalFill"></i></div><span class="gtext" id="goalText"></span><span class="gift" id="goalGift">🎁</span></div>
+    <div id="famBook" hidden><div class="famLbl" id="famBookLbl"></div><div class="goal fam"><div class="goalbar" id="famBar"></div><span class="gtext" id="famText"></span><span class="gift" id="famGift">🎁</span></div></div>
   </div>
 </div>
 <div id="surprise" hidden>
@@ -773,6 +848,7 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
   <div class="pwrap">
     <div class="phead"><h2>Grown-ups</h2><button class="link" id="pDone">Done</button></div>
     <p class="sub">Only you can see this screen. Everything stays on this iPad.</p>
+    <button class="lookBtn" id="lookOpen"><span class="lbI">📊</span><span><b>This week at a glance</b><small>What got done, what got skipped, and how it compares with last week</small></span></button>
 
     <div class="sec">ROUTINES</div>
     <div class="rtabs" id="pTabs"></div>
@@ -811,6 +887,15 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
       <div class="field"><label for="optSwap">Children can switch by tapping their picture</label><span class="switch"><input type="checkbox" id="optSwap"><span></span></span></div>
     </div>
     <p class="note">Each child gets their own tasks, stickers, buddy, background and recordings. Tap the picture at the top left of the board to switch.</p>
+
+    <div class="sec">FAMILY JAR</div>
+    <div class="group">
+      <div class="field"><label for="famGoal">Finished routines needed this week, all children together</label><select id="famGoal"></select></div>
+      <div class="field"><label for="famPrize">The family surprise</label><input type="text" id="famPrize" maxlength="40" placeholder="Pizza night" autocomplete="off"></div>
+      <div class="field"><label for="famPrizeAr">The family surprise in Arabic</label><input type="text" id="famPrizeAr" dir="rtl" maxlength="40" placeholder="سهرة بيتزا" autocomplete="off"></div>
+      <div class="field"><label>Its picture</label><div class="chips" id="famPics"></div></div>
+    </div>
+    <p class="note">Every routine a child finishes adds a star to the family jar too, in that child's colour. It shows on the "Who's ticking today?" screen and in the sticker book once two or more children use this iPad. When the jar is full, the family surprise opens.</p>
 
     <div class="sec">THIS CHILD</div>
     <div class="group">
@@ -923,6 +1008,7 @@ let PROF = null; try { PROF = JSON.parse(localStorage.getItem(PKEY)); } catch(e)
 if (!PROF || !Array.isArray(PROF.list) || !PROF.list.length) PROF = {active:'main', list:['main'], swap:true};
 if (!PROF.list.includes(PROF.active)) PROF.active = PROF.list[0];
 if (PROF.swap === undefined) PROF.swap = true;
+PROF.fam = Object.assign({goal:30, prize:'', prize_ar:'', pic:'🍕', week:''}, PROF.fam || {});
 KEY = keyFor(PROF.active);
 const saveProf = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch(e){} };
 const KCOLS = ['#FF8A3D','#4C9BEF','#7B6CF6','#2EC4A6','#FF5C8A','#F5B700'];
@@ -955,6 +1041,7 @@ const T = {
     sticker:'A new sticker for your book!', tapBack:'Tap anywhere to go back',
     book:n => `${n}'s stickers`, days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     surprise:'Surprise!', earned:(n, p) => `Surprise, ${n}! You filled your sticker book. You earned ${p}!`,
+    famTitle:'Family jar', famSurprise:'Family surprise!', famEarned:p => `Family surprise! Together you filled the family jar. You all earned ${p}!`, famDefault:'a family treat',
     nothing:'Nothing to do right now!', defaultPrize:'a special surprise',
     pal:{
       intro:(n, b) => `Hi ${n}! I'm ${b}, your buddy!`,
@@ -1003,6 +1090,7 @@ const T = {
     sticker:'لزقة جديدة لدفترك!', tapBack:'اضغط بأي مكان لترجع',
     book:n => `لزقات ${n}`, days:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],
     surprise:'مفاجأة!', earned:(n, p) => `مفاجأة يا ${n}! عبّيت دفتر اللزقات. ربحت ${p}!`,
+    famTitle:'جرّة العيلة', famSurprise:'مفاجأة العيلة!', famEarned:p => `مفاجأة العيلة! عبّيتو جرّة العيلة سوا. ربحتو ${p}!`, famDefault:'مفاجأة للعيلة',
     nothing:'ما في إشي هلأ!', defaultPrize:'مفاجأة حلوة',
     pal:{
       intro:(n, b) => `مرحبا يا ${n}! أنا ${b}، صاحبك!`,
@@ -1163,8 +1251,9 @@ function autoRoutine(){
   return 'bedtime';
 }
 let R = autoRoutine(), manualAt = 0, lastAuto = R;
-function rollDay(){ const k = dayKey(); if (S.ticks.day !== k){ S.ticks = {day:k, done:[]}; pruneHistory(); save(); return true; } return false; }
-function pruneHistory(){ const cut = new Date(); cut.setDate(cut.getDate() - 70); const ck = keyOf(cut); for (const k of Object.keys(S.history)) if (k < ck) delete S.history[k]; }
+function logDay(){ if (!S.ticks.day) return; S.log = S.log || {}; S.log[S.ticks.day] = {d:[...S.ticks.done], s:S.tasks.filter(t => t.on).map(t => t.id)}; }
+function rollDay(){ const k = dayKey(); if (S.ticks.day !== k){ logDay(); S.ticks = {day:k, done:[]}; pruneHistory(); save(); return true; } return false; }
+function pruneHistory(){ const cut = new Date(); cut.setDate(cut.getDate() - 70); const ck = keyOf(cut); for (const k of Object.keys(S.history)) if (k < ck) delete S.history[k]; for (const k of Object.keys(S.log || {})) if (k < ck) delete S.log[k]; }
 const visible = () => S.tasks.filter(t => t.on && t.routine === R);
 const isDone = id => S.ticks.done.includes(id);
 
@@ -1710,6 +1799,7 @@ function renderBook(){
   $('goalFill').style.width = Math.min(100, c / g * 100) + '%';
   $('goalText').textContent = `${Math.min(c, g)} / ${g}`;
   $('goalGift').textContent = c >= g ? S.settings.prizePic : '🎁';
+  renderFamBook();
 }
 function openBook(){
   renderBook(); $('book').hidden = false;
@@ -1767,7 +1857,7 @@ $('party').addEventListener('click', () => {
   const p = $('party');
   anim(p, [{opacity:1},{opacity:0}], {duration:300}).finished.then(() => {
     p.hidden = true; $('bigstar').getAnimations?.().forEach(a => a.cancel()); $('buddyParty').getAnimations?.().forEach(a => a.cancel());
-    const after = () => { if (!maybeSurprise()) openBook(); };
+    const after = () => { if (!maybeSurprise() && !maybeFamily()) openBook(); };
     if (S.settings.game && R !== 'bedtime' && !reduce) balloonGame(after); else after();
   });
 });
@@ -1880,7 +1970,7 @@ function renderParent(){
   $('kidName').value = S.child.name; $('kidNameAr').value = S.child.name_ar || '';
   $('kidPhotoPrev').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
   $('kidPhotoDel').hidden = !S.child.photo;
-  renderKids();
+  renderKids(); renderFamSettings();
   $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy; $('optGame').checked = st.game; $('optFull').checked = st.full; $('optPaw').value = st.buddyName; $('optPawAr').value = st.buddyName_ar; renderPickers();
   renderMom();
   $('optShow').value = st.show; $('optSpeak').value = st.speak;
@@ -2144,6 +2234,132 @@ function welcome(opts = {}){
   };
 }
 
+
+/* ================= family jar ================= */
+const kidData = id => id === PROF.active ? S : readProfile(keyFor(id));
+const weekOf = (d, days) => days.reduce((n, k) => n + RKEYS.filter(r => d && d.history && d.history[k] && d.history[k][r]).length, 0);
+function famCounts(days = weekDays()){
+  return PROF.list.map((id, i) => { const d = kidData(id); if (!d) return null; const c = d.child || {};
+    return {id, color:c.color || KCOLS[i % KCOLS.length], name:(L() === 'ar' ? (c.name_ar || c.name) : (c.name || c.name_ar)) || '★', n:weekOf(d, days)}; }).filter(Boolean);
+}
+const famOn = () => PROF.list.length > 1;
+const famPrize = (lang = L()) => (lang === 'ar' ? PROF.fam.prize_ar : PROF.fam.prize) || (lang === 'ar' ? PROF.fam.prize : '') || T[lang].famDefault;
+function famJarSVG(kids, goal){
+  // a glass jar whose layers are each child's stars, stacked from the bottom
+  const total = kids.reduce((a, k) => a + k.n, 0), H = 84, top = 26, bottom = top + H; let y = bottom, layers = '', stars = '';
+  for (const k of kids){ const h = Math.min(H, goal ? k.n / goal * H : 0); if (h <= 0) continue; const yy = Math.max(top, y - h);
+    layers += `<rect class="fjL" x="10" y="${yy.toFixed(1)}" width="76" height="${(y - yy).toFixed(1)}" fill="${k.color}" opacity=".9"/>`;
+    for (let i = 0; i < Math.min(k.n, 8); i++){ const sx = 18 + ((i * 23 + k.n * 7) % 60), sy = yy + 6 + ((i * 13) % Math.max(4, (y - yy) - 10)); stars += `<path d="M0,-5 L1.5,-1.6 5,-1.5 2.2,.8 3.1,4.5 0,2.3 -3.1,4.5 -2.2,.8 -5,-1.5 -1.5,-1.6Z" transform="translate(${sx} ${sy.toFixed(1)})" fill="#fff" opacity=".85"/>`; }
+    y = yy; }
+  return `<svg class="fj" viewBox="0 0 96 118"><defs><clipPath id="fjc"><path d="M10 30 Q10 22 18 22 H78 Q86 22 86 30 V102 Q86 112 76 112 H20 Q10 112 10 102Z"/></clipPath></defs>
+    <g clip-path="url(#fjc)"><rect x="0" y="0" width="96" height="118" fill="#ffffff22"/><g class="fjFill">${layers}${stars}</g></g>
+    <path d="M10 30 Q10 22 18 22 H78 Q86 22 86 30 V102 Q86 112 76 112 H20 Q10 112 10 102Z" fill="none" stroke="#fff" stroke-width="3.5" opacity=".9"/>
+    <rect x="16" y="10" width="64" height="14" rx="6" fill="#FFC93C" stroke="#fff" stroke-width="2.5"/>
+    <path d="M20 40 V84" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/></svg>`;
+}
+function renderFamJar(){
+  const el = $('famJar'); if (!famOn()){ el.hidden = true; return; }
+  const kids = famCounts(), g = PROF.fam.goal, total = kids.reduce((a, k) => a + k.n, 0);
+  el.innerHTML = `<span class="fjPrize">${esc(PROF.fam.pic || '🎁')}</span>${famJarSVG(kids, g)}<div class="fjInfo" dir="${L() === 'ar' ? 'rtl' : 'ltr'}"><div class="fjT">${esc(TT().famTitle)}</div><div class="fjN">${Math.min(total, g)} / ${g}</div>
+    <div class="fjKids">${kids.map(k => `<span style="--c:${k.color}"><i></i>${esc(k.name)} ${k.n}</span>`).join('')}</div></div>`;
+  el.hidden = false;
+  anim(el, [{transform:'translateY(60px)', opacity:0},{transform:'none', opacity:1}], {duration:700, delay:520, easing:'cubic-bezier(.2,.9,.3,1.1)', fill:'backwards'});
+  const f = el.querySelector('.fjFill'); if (f) anim(f, [{transform:'translateY(90px)'},{transform:'none'}], {duration:1200, delay:900, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards'});
+}
+function renderFamBook(){
+  const box = $('famBook'); if (!famOn()){ box.hidden = true; return; }
+  const kids = famCounts(), g = PROF.fam.goal, total = kids.reduce((a, k) => a + k.n, 0);
+  $('famBookLbl').textContent = TT().famTitle; $('famBookLbl').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  let left = 100; $('famBar').innerHTML = kids.map(k => { const w = Math.min(left, k.n / g * 100); left -= w; return `<i style="width:${w}%;background:${k.color}"></i>`; }).join('');
+  $('famText').textContent = `${Math.min(total, g)} / ${g}`; $('famGift').textContent = total >= g ? (PROF.fam.pic || '🎁') : '🎁';
+  box.hidden = false;
+}
+function maybeFamily(){
+  if (!famOn()) return false;
+  const wk = weekDays()[0], total = famCounts().reduce((a, k) => a + k.n, 0);
+  if (total < PROF.fam.goal || PROF.fam.week === wk) return false;
+  PROF.fam.week = wk; saveProf();
+  const sp = $('surprise'), box = $('sBox'), tt = TT(), p = famPrize();
+  $('sTitle').textContent = tt.famSurprise; $('sText').textContent = ''; $('sText').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  box.className = 'box'; box.textContent = '🎁'; sp.hidden = false;
+  anim(box, [{transform:'rotate(0)'},{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'rotate(0)'}], {duration:900, iterations:2});
+  setTimeout(() => {
+    box.textContent = PROF.fam.pic || '🎁'; box.className = 'prize'; SFX.magic(); SFX.fanfare();
+    anim(box, [{transform:'scale(0)'},{transform:'scale(1.3)'},{transform:'scale(1)'}], {duration:700, easing:'cubic-bezier(.3,1.5,.5,1)'});
+    $('sText').textContent = p; burst(innerWidth / 2, innerHeight / 2, 180, 1.7, famCounts().map(k => k.color).concat(['#FFC93C','#fff'])); rain(140);
+    speak(tt.famEarned(p), {calm:false});
+  }, 1900);
+  setTimeout(() => sp.onclick = () => { sp.hidden = true; sp.onclick = null; }, 3000);
+  return true;
+}
+function renderFamSettings(){
+  $('famGoal').innerHTML = [10,15,20,25,30,35,40,45,50,60].map(g => `<option value="${g}" ${g === PROF.fam.goal ? 'selected' : ''}>${g}</option>`).join('');
+  $('famPrize').value = PROF.fam.prize; $('famPrizeAr').value = PROF.fam.prize_ar;
+  $('famPics').innerHTML = PRIZES.map(e => `<button data-p="${e}" class="${e === PROF.fam.pic ? 'on' : ''}">${e}</button>`).join('');
+}
+$('famGoal').onchange = e => { PROF.fam.goal = +e.target.value; saveProf(); };
+$('famPrize').oninput = e => { PROF.fam.prize = e.target.value.trim(); saveProf(); };
+$('famPrizeAr').oninput = e => { PROF.fam.prize_ar = e.target.value.trim(); saveProf(); };
+$('famPics').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; PROF.fam.pic = b.dataset.p; saveProf(); renderFamSettings(); };
+
+/* ================= weekly look-back ================= */
+let LK = {wk:0, id:null};
+const LK_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function weekKeys(off){ const d = logicalDate(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - d.getDay() - 7 * off); return [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return keyOf(x); }); }
+function dayLog(d, k){ if (d.ticks && d.ticks.day === k) return {d:d.ticks.done || [], s:(d.tasks || []).filter(t => t.on).map(t => t.id)}; return d.log && d.log[k] || null; }
+const fmtDay = k => { const [y, m, dd] = k.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
+function lookStats(d, off){
+  const days = weekKeys(off), today = dayKey(), tasks = d.tasks || [];
+  const per = days.map(k => { const lg = dayLog(d, k); return {k, lg, full:RKEYS.filter(r => d.history && d.history[k] && d.history[k][r]), future:k > today}; });
+  const routines = per.reduce((a, x) => a + x.full.length, 0), ticks = per.reduce((a, x) => a + (x.lg ? x.lg.d.length : 0), 0);
+  const best = per.filter(x => x.lg && x.lg.d.length).sort((a, b) => b.lg.d.length - a.lg.d.length)[0];
+  const rows = tasks.map(t => { let shown = 0, done = 0; for (const x of per){ if (!x.lg) continue; const did = x.lg.d.includes(t.id); if (x.k === today && !did) continue; if (did || x.lg.s.includes(t.id)){ shown++; if (did) done++; } } return {t, shown, done, r:shown ? done / shown : 1}; }).filter(x => x.shown);
+  return {days, per, routines, ticks, best, rows, opened:per.filter(x => x.lg).length};
+}
+function renderLook(){
+  const id = LK.id && PROF.list.includes(LK.id) ? LK.id : PROF.active, d = kidData(id) || S;
+  const c = d.child || {}, nm = c.name || c.name_ar || 'your child', st = lookStats(d, LK.wk), prev = lookStats(d, LK.wk + 1);
+  $('lkTitle').textContent = LK.wk === 0 ? 'This week' : LK.wk === 1 ? 'Last week' : `${LK.wk} weeks ago`;
+  $('lkRange').textContent = `${fmtDay(st.days[0])} to ${fmtDay(st.days[6])}`;
+  $('lkNext').disabled = LK.wk === 0; $('lkPrev').disabled = LK.wk >= 9;
+  $('lkKids').innerHTML = PROF.list.length > 1 ? PROF.list.map((k, i) => { const dd = kidData(k); if (!dd) return ''; const cc = dd.child || {}, col = cc.color || KCOLS[i % KCOLS.length];
+    return `<button data-lk="${k}" class="${k === id ? 'on' : ''}" style="--c:${col}"><span class="kAv">${cc.photo ? `<img alt="" src="${esc(cc.photo)}">` : esc(((cc.name || cc.name_ar || '★')[0]).toUpperCase())}</span>${esc(cc.name || cc.name_ar || '★')}</button>`; }).join('') : '';
+  const goal = (d.settings && d.settings.goal) || 15, diff = st.routines - prev.routines;
+  const sorted = st.rows.slice().sort((a, b) => a.r - b.r || b.shown - a.shown), low = sorted.filter(x => x.r < 1)[0], tops = sorted.filter(x => x.r === 1 && x.shown >= 2);
+  let say;
+  if (!st.opened) say = LK.wk === 0 ? `Nothing ticked yet this week. The look-back fills in day by day as ${esc(nm)} uses Star Jar.` : `Star Jar wasn't used that week, so there's nothing to show.`;
+  else {
+    say = `${esc(nm)} finished <b>${st.routines}</b> routine${st.routines === 1 ? '' : 's'} and ticked <b>${st.ticks}</b> task${st.ticks === 1 ? '' : 's'}.`;
+    if (low) say += ` <b>${esc(low.t.name)}</b> was skipped most, done on ${low.done} of ${low.shown} day${low.shown === 1 ? '' : 's'}.`;
+    if (tops.length) say += ` ${tops.slice(0, 2).map(x => `<b>${esc(x.t.name)}</b>`).join(' and ')} ${tops.length > 1 ? 'were' : 'was'} done every day.`;
+    if (!low && !tops.length && sorted.length) say += ' Every task shown was done.';
+  }
+  $('lkSay').innerHTML = say;
+  $('lkCards').innerHTML = `<div class="lkCard"><div class="n">${st.routines}<span style="font-size:20px;opacity:.5"> / ${goal}</span></div><div class="l">Routines finished</div>${prev.opened ? `<div class="d ${diff > 0 ? 'up' : diff < 0 ? 'dn' : ''}">${diff > 0 ? '▲ ' + diff + ' more' : diff < 0 ? '▼ ' + (-diff) + ' fewer' : 'Same'} than the week before</div>` : ''}</div>
+    <div class="lkCard"><div class="n">${st.ticks}</div><div class="l">Tasks ticked</div></div>
+    <div class="lkCard"><div class="n" style="font-size:28px">${st.best ? LK_DAYS[st.days.indexOf(st.best.k)] : '—'}</div><div class="l">Best day</div>${st.best ? `<div class="d">${st.best.lg.d.length} tasks</div>` : ''}</div>`;
+  const today = dayKey();
+  $('lkDays').innerHTML = st.per.map((x, i) => `<div class="lkDay${x.k === today ? ' today' : ''}${!x.lg && !x.future ? ' off' : ''}"><span class="dn">${LK_DAYS[i]}</span>
+    <span class="ic">${RKEYS.map(r => `<span class="${x.full.includes(r) ? 'on' : ''}">${ROUTINES[r].icon}</span>`).join('')}</span><span class="ct">${x.future ? '' : x.lg ? x.lg.d.length : '—'}</span></div>`).join('');
+  if (!sorted.length){ $('lkTasks').innerHTML = `<div class="lkEmpty">Tasks show here once Star Jar has been used this week.</div>`; return; }
+  let h = '';
+  for (const r of RKEYS){
+    const rows = sorted.filter(x => x.t.routine === r); if (!rows.length) continue;
+    h += `<h3>${ROUTINES[r].icon} ${r.toUpperCase()}</h3>` + rows.map(x => { const pc = PALETTE[x.t.color % PALETTE.length];
+      return `<div class="lkRow"><span class="em" style="background:${pc.bg}">${emHTML(x.t)}</span><span class="nm">${esc(x.t.name)}</span>
+      <span class="bar"><i style="width:0;--c:${x.r === 1 ? '#34C759' : x.r < .5 ? '#FF6B5B' : '#FFB020'}" data-w="${Math.round(x.r * 100)}"></i></span><span class="ct">${x.done} of ${x.shown}</span>
+      ${x.r < .5 ? '<span class="tag nudge">Needs a nudge</span>' : x.r === 1 && x.shown >= 2 ? '<span class="tag star">Every day</span>' : ''}</div>`; }).join('');
+  }
+  $('lkTasks').innerHTML = h;
+  requestAnimationFrame(() => requestAnimationFrame(() => $('lkTasks').querySelectorAll('.bar i').forEach(i => { i.style.width = i.dataset.w + '%'; })));
+}
+$('lookOpen').onclick = () => { save(); LK = {wk:0, id:PROF.active}; renderLook(); $('look').hidden = false; $('look').scrollTop = 0;
+  anim($('look'), [{transform:'translateY(30px)', opacity:0},{transform:'none', opacity:1}], {duration:350, easing:'cubic-bezier(.2,.9,.3,1)'}); };
+$('lkDone').onclick = () => { $('look').hidden = true; };
+$('lkPrev').onclick = () => { LK.wk = Math.min(9, LK.wk + 1); renderLook(); };
+$('lkNext').onclick = () => { LK.wk = Math.max(0, LK.wk - 1); renderLook(); };
+$('lkKids').onclick = e => { const b = e.target.closest('[data-lk]'); if (b){ LK.id = b.dataset.lk; renderLook(); } };
+
 /* ================= children (profiles) ================= */
 const WHO_T = {en:"Who's ticking today?", ar:'مين بدّو يعبّي النجوم اليوم؟'};
 function peek(id){
@@ -2188,7 +2404,7 @@ function openWho(){
   $('whoRow').innerHTML = PROF.list.map(peek).filter(Boolean).map((p, i) => `<button class="kid${p.id === PROF.active ? ' cur' : ''}" data-k="${p.id}" style="--c:${p.color};--d:-${(i * .7).toFixed(1)}s">
     <div class="orb"><div class="glow"></div><div class="halo"></div><div class="face">${faceHTML(p)}</div>${palHTML(p)}${p.id === PROF.active ? `<span class="now">${L() === 'ar' ? 'هلّق' : 'Playing now'}</span>` : ''}</div>
     <div class="nm">${esc(p.name)}</div><div class="prog">${[...Array(p.total)].map((_, j) => `<i class="${j < p.done ? 'f' : ''}"></i>`).join('')}</div></button>`).join('');
-  w.hidden = false; SFX.whoosh();
+  renderFamJar(); w.hidden = false; SFX.whoosh();
   anim(w, [{opacity:0},{opacity:1}], {duration:320, easing:'ease-out'});
   anim($('whoTitle'), [{transform:'translateY(-40px) scale(.8)', opacity:0},{transform:'translateY(0) scale(1)', opacity:1}], {duration:600, delay:120, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'});
   [...$('whoRow').children].forEach((k, i) => {
@@ -2219,6 +2435,7 @@ async function pickKid(id, el){
   orb.style.animation = 'none';
   [...$('whoRow').children].forEach(k => { if (k !== el) anim(k, [{transform:'scale(1)', opacity:1},{transform:'scale(.5) translateY(60px)', opacity:0}], {duration:380, easing:'ease-in', fill:'forwards'}); });
   anim($('whoTitle'), [{opacity:1},{opacity:0, transform:'translateY(-30px)'}], {duration:300, fill:'forwards'});
+  if (!$('famJar').hidden) anim($('famJar'), [{opacity:1},{opacity:0, transform:'translateY(40px)'}], {duration:300, fill:'forwards'});
   sparkle($('who'), x, y, 34, ['#FFD15C','#fff', p.color, '#FF8FB1']);
   await anim(orb, [{transform:'scale(1)'},{transform:'scale(1.22) rotate(-6deg)', offset:.5},{transform:'scale(1.12) rotate(4deg)'}], {duration:520, easing:'cubic-bezier(.3,1.5,.5,1)', fill:'forwards'}).finished;
   const iris = $('iris'); iris.style.setProperty('--c', p.color);
@@ -2226,7 +2443,7 @@ async function pickKid(id, el){
   const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
   $('irisAv').style.opacity = 0;
   await anim(iris, [{clipPath:`circle(${r.width / 2}px at ${x}px ${y}px)`},{clipPath:`circle(${far}px at ${x}px ${y}px)`}], {duration:620, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).finished;
-  $('who').hidden = true; [...$('whoRow').children].forEach(k => k.getAnimations().forEach(a => a.cancel()));
+  $('who').hidden = true; [...$('whoRow').children].forEach(k => k.getAnimations().forEach(a => a.cancel())); $('famJar').getAnimations().forEach(a => a.cancel());
   await switchTo(id);
   $('irisName').textContent = TT().hello[R](nameOf()); $('irisName').dir = L() === 'ar' ? 'rtl' : 'ltr';
   $('irisAv').style.opacity = '';
@@ -2320,7 +2537,7 @@ const blobToData = b => new Promise(res => { const r = new FileReader(); r.onloa
 async function saveBackup(){
   save(); const all = {};
   for (const id of PROF.list){ const d = id === PROF.active ? S : readProfile(keyFor(id)); if (d) all[id] = d; }
-  const out = {app:'star-jar', v:2, at:new Date().toISOString(), data:all.main || S, profiles:{active:PROF.active, list:Object.keys(all), swap:PROF.swap, data:all}, clips:{}};
+  const out = {app:'star-jar', v:2, at:new Date().toISOString(), data:all.main || S, profiles:{active:PROF.active, list:Object.keys(all), swap:PROF.swap, fam:PROF.fam, data:all}, clips:{}};
   for (const k of await VDB.rawKeys()){ const b = await VDB.rawGet(k); if (b instanceof Blob){ const d = await blobToData(b); if (d) out.clips[k] = d; } }
   const name = `star-jar-backup-${dayKey()}.json`;
   const file = new File([JSON.stringify(out)], name, {type:'application/json'});
@@ -2340,7 +2557,7 @@ async function restoreBackup(f){
   for (const k of await VDB.rawKeys()) if (!keep.has(k)) await VDB.rawDel(k);
   for (const id of PROF.list) if (!P.list.includes(id)) { try { localStorage.removeItem(keyFor(id)); } catch(e){} }
   try { for (const id of P.list){ P.data[id].welcomed = true; localStorage.setItem(keyFor(id), JSON.stringify(P.data[id])); } } catch(e){ toast('This iPad is out of space.'); return; }
-  PROF = {active:P.list.includes(P.active) ? P.active : P.list[0], list:P.list, swap:P.swap !== false}; saveProf();
+  PROF = {active:P.list.includes(P.active) ? P.active : P.list[0], list:P.list, swap:P.swap !== false, fam:P.fam || PROF.fam}; saveProf();
   location.reload();
 }
 $('bkSave').onclick = () => saveBackup();
