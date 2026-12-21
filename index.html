@@ -950,6 +950,7 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
       <div class="field"><label>Go back to the starter tasks</label><button class="btn danger" id="resetAll">Reset</button></div>
     </div>
     <p class="note">Tip: to keep him inside the app, turn on Guided Access in the iPad's Settings, under Accessibility.</p>
+    <p class="note" id="verNote"></p>
   </div>
 </section>
 
@@ -1580,13 +1581,13 @@ addBuddyTap('robot', PAW_VOICE_URL + 'e487968d-6008-49cd-9b31-bf9b8b1612e8.mp3',
 addBuddyTap('bunny', PAW_VOICE_URL + 'b63f29ae-c3cc-4e12-ac47-1eaffaf36be3.mp3', {"Hi! I'm Luna, the hoppy bunny!": "0.00-3.00", "You're my best friend.": "4.16-6.08", "I'm so proud of you.": "7.36-9.45", "High five!": "10.40-11.96", "You're a superstar!": "12.40-14.68", "I love being your buddy.": "15.12-17.60", "Hee hee, that tickles!": "19.04-21.04", "Stop, stop, I'm giggling!": "23.16-25.80", "Again? You're so funny!": "27.48-30.16", "My tummy is all wiggly!": "31.56-33.96", "Good morning! Let's have a great day!": "34.40-37.68", "I'm ready for an adventure!": "38.24-40.84", "Lunchtime! I'm hungry.": "41.28-44.12", "Halfway through the day. You're doing great!": "44.64-48.20", "Shhh… the moon is listening.": "49.84-52.12", "I'm getting sleepy. Yaaawn.": "52.64-56.80", "Goodnight stars. Goodnight, friend.": "57.36-60.96", "Let's count sheep. One… two… three…": "61.52-67.70", "Sweet dreams are coming.": "67.68-70.04", "We did it! Everything is done!": "70.56-73.60", "Let's do the next one! Look, it's glowing!": "74.08-78.24", "Wow! Look how full your jar is getting!": "78.72-83.06", "Boing, boing! I hop when I'm happy!": "83.04-87.14", "I love crunchy carrots. Munch, munch!": "87.12-91.46", "My long ears heard you doing great!": "91.44-94.90", "Can you hop like a bunny? Hop, hop!": "94.88-98.50", "My flower crown sparkles just for you!": "98.48-101.64"});
 addBuddyTap('kitty', PAW_VOICE_URL + 'c759729f-1e5c-4240-95be-d419eeff2c88.mp3', {"Hi! I'm Mimi, the sparkly kitty!": "0.00-3.00", "You're my best friend.": "4.12-5.96", "I'm so proud of you.": "7.12-9.04", "High five!": "10.16-11.12", "You're a superstar!": "12.48-14.68", "I love being your buddy.": "15.60-17.24", "Hee hee, that tickles!": "19.12-20.92", "Stop, stop, I'm giggling!": "22.80-25.08", "Again? You're so funny!": "27.04-29.44", "My tummy is all wiggly!": "31.56-33.36", "Good morning! Let's have a great day!": "34.88-37.36", "I'm ready for an adventure!": "38.72-41.56", "Lunchtime! I'm hungry.": "42.00-44.36", "Halfway through the day. You're doing great!": "45.52-48.52", "Shhh… the moon is listening.": "50.00-52.63", "I'm getting sleepy. Yaaawn.": "54.16-57.12", "Goodnight stars. Goodnight, friend.": "58.48-61.36", "Let's count sheep. One… two… three…": "62.72-68.74", "Sweet dreams are coming.": "68.72-70.40", "We did it! Everything is done!": "71.84-74.16", "Let's do the next one! Look, it's glowing!": "75.52-79.88", "Wow! Look how full your jar is getting!": "80.16-84.36", "Purr, purr! That means I'm happy!": "84.37-88.36", "Meow! Did someone say fish snacks?": "88.48-92.36", "I chased my tail. It got away!": "92.40-95.88", "My bow is extra bouncy today!": "95.92-99.56", "Can you stretch like a kitty? Streeetch!": "99.68-103.48"});
 let NARR = PAW_NARR;
-function narrSet(){ if (L() !== 'en') return null; if (S.paw) return PAW_NARR; const k = buddyKind(); return k !== 'paw' && BUDDY_NARR[k] || null; }
+function narrSet(){ if (L() !== 'en') return null; const k = buddyKind(); return k === 'paw' ? PAW_NARR : BUDDY_NARR[k] || null; }
 const narrOn = () => { const v = narrSet(); if (v) NARR = v; return !!v; };
 const NARR_NAMED = {open:{'Yay, {n}!':'0133dac6-a490-4cf9-9ec9-d2586d86306b', 'Great job, {n}!':'acbdd475-e24a-42d5-9803-b2a4354fdaa5', 'High five, {n}!':'bc34af95-0054-477e-865b-7b0039c0863b', 'You did it, {n}!':'8bd42a10-4864-497a-86a7-7efead89dd12'},
   calm:{'Well done, {n}.':'bd438c91-28a6-45a8-9197-17db30bb1390'},
   hello:{morning:'2866c354-b253-4012-9aaa-52cccea2f195', noon:'9e9fdb27-9f91-4c4c-8025-784ff6dafba5', bedtime:'3ca7a58b-250d-45f1-a2ef-4b3dc6bfdb5c'}};
 // recordings that say the child's own name, used now and then, and only while the child's name still matches them
-const namedOn = () => narrOn() && S.paw && isJohn();
+const namedOn = () => narrOn() && buddyKind() === 'paw' && isJohn();
 
 const narrURL = id => PAW_VOICE_URL + id + '.mp3';
 const narrCache = new Map();
@@ -1595,16 +1596,24 @@ function narrAudio(id){ const key = isSlice(id) ? 'src:' + id.split('@')[0] : id
 // Each buddy's recording is fetched once and decoded in memory, so a line starts at once and at the exact spot.
 const sliceBuf = {}, sliceTry = {};
 function loadSlices(kind){
-  if (sliceTry[kind] || !BUDDY_SRC[kind]) return; sliceTry[kind] = 1;
-  const ctx = ac(); if (!ctx || !window.fetch) return;
-  fetch(BUDDY_SRC[kind], {mode:'cors'}).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-    .then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)))
-    .then(buf => { sliceBuf[kind] = buf; diag('buf ' + kind + ' ok'); }, e => { sliceTry[kind] = 2; diag('buf ' + kind + ' failed ' + e); try { narrAudio(kind + '@0-0').load(); } catch(x){} });
+  if (sliceTry[kind] || !BUDDY_SRC[kind]) return sliceTry[kind] || Promise.resolve(null);
+  const ctx = ac(); if (!ctx || !window.fetch) return Promise.resolve(null);
+  return sliceTry[kind] = fetch(BUDDY_SRC[kind], {mode:'cors'}).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+    .then(b => new Promise((res, rej) => { const p = ctx.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); }))
+    .then(buf => { sliceBuf[kind] = buf; diag('buf ' + kind + ' ok'); verNote(); return buf; },
+      e => { diag('buf ' + kind + ' failed ' + e); delete sliceTry[kind]; try { narrAudio(kind + '@0-0').load(); } catch(x){} return null; });
 }
+function voiceState(){ const k = buddyKind(); if (k === 'paw' || !BUDDY_NARR[k]) return ''; return [k, k + 'T'].every(x => sliceBuf[x]) ? 'ready' : 'loading'; }
+function verNote(){ const n = $('verNote'); if (n){ const v = voiceState(); n.textContent = 'Star Jar version 36' + (v ? ` · ${BUDDIES[buddyKind()].name}'s voice: ${v}` : ''); } }
 function diag(t){ if (/diag/.test(location.search)){ const d = $('diagOut') || Object.assign(document.body.appendChild(document.createElement('pre')), {id:'diagOut'}); d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;background:#fff;font:12px monospace;padding:6px;max-width:60vw;white-space:pre-wrap'; d.textContent += t + '\n'; } }
 let sliceSrc = null;
-function playSlice(id, seq){ return new Promise(res => {
-  const [kind, span] = id.split('@'), [st, en] = span.split('-').map(Number), buf = sliceBuf[kind], ctx = AC;
+async function playSlice(id, seq){
+  const kind = id.split('@')[0];
+  if (!sliceBuf[kind]){ await Promise.race([loadSlices(kind), new Promise(r => setTimeout(r, 6000))]); if (seq !== narrSeq) return true; }
+  return playSlice2(id, seq);
+}
+function playSlice2(id, seq){ return new Promise(res => {
+  const [kind, span] = id.split('@'), [st, en] = span.split('-').map(Number), buf = sliceBuf[kind], ctx = ac();
   let done = false, chk = 0; const fin = ok => { if (!done){ done = true; clearInterval(chk); talking(false); res(ok); } };
   if (buf && ctx){
     if (ctx.state === 'suspended') try { ctx.resume(); } catch(e){}
@@ -1615,7 +1624,6 @@ function playSlice(id, seq){ return new Promise(res => {
     chk = setInterval(() => { if (seq !== narrSeq){ try { src.stop(); } catch(e){} fin(true); } }, 50);
     setTimeout(() => fin(true), (en - st) * 1000 + 800); return;
   }
-  loadSlices(kind);
   const a = narrAudio(id); let started = false;
   const stopA = () => { try { a.pause(); } catch(e){} };
   a.onerror = () => fin(false);
@@ -2091,7 +2099,7 @@ function renderParent(){
   $('prizePics').innerHTML = PRIZES.map(e => `<button data-p="${e}" class="${e === st.prizePic ? 'on' : ''}">${e}</button>`).join('');
   renderVoiceSelects();
 }
-function openParent(){ PR = R; loadVoices(); renderParent(); $('parent').hidden = false; $('parent').scrollTop = 0; }
+function openParent(){ PR = R; loadVoices(); renderParent(); verNote(); $('parent').hidden = false; $('parent').scrollTop = 0; }
 $('pDone').onclick = () => { $('parent').hidden = true; rollDay(); renderHeader(); renderBoard(); };
 $('pTabs').onclick = e => { const b = e.target.closest('[data-r]'); if (b){ PR = b.dataset.r; renderTasks(); } };
 function closeRow(r){ if (!r) return; const it = r.querySelector('.item'); it.style.transition = 'transform .28s cubic-bezier(.2,.9,.3,1)'; it.style.transform = ''; setTimeout(() => { if (openRow !== r) r.classList.remove('sw'); }, 300); if (openRow === r) openRow = null; }
@@ -2212,7 +2220,7 @@ $('optPrize').oninput = e => { S.settings.prize = e.target.value.trim(); save();
 $('optPrizeAr').oninput = e => { S.settings.prize_ar = e.target.value.trim(); save(); };
 $('themePick').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.settings.theme = b.dataset.t; save(); renderHeader(); renderPickers(); };
 $('buddyPick').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; const k = b.dataset.b; if (k === 'paw' && !S.paw) return;
-  S.settings.buddyKind = k; S.settings.buddyName = BUDDIES[k].name; S.settings.buddyName_ar = BUDDIES[k].ar; S.pawHi = ''; S.settings.buddy = true; $('optBuddy').checked = true; save(); renderHeader(); renderPickers(); };
+  S.settings.buddyKind = k; S.settings.buddyName = BUDDIES[k].name; S.settings.buddyName_ar = BUDDIES[k].ar; S.pawHi = ''; S.settings.buddy = true; $('optBuddy').checked = true; save(); renderHeader(); renderPickers(); warmNarr(); verNote(); };
 $('prizePics').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; S.settings.prizePic = b.dataset.p; save(); $('prizePics').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
 $('optVoiceName').onchange = e => { S.settings.voiceURI = e.target.value; save(); renderVoiceSelects(); speak(`Hi ${nameOf('en')}! Great job brushing your teeth.`, {force:true, calm:false, lang:'en'}); };
 $('optVoiceAr').onchange = e => { S.settings.voiceAr = e.target.value; save(); speak(`مرحبا يا ${nameOf('ar')}! شاطر، سنانك بتلمع.`, {force:true, calm:false, lang:'ar'}); };
