@@ -94,8 +94,8 @@ body[data-r=bedtime] .tile{box-shadow:0 12px 30px -8px #0008,inset 0 2px 0 rgba(
 .tile .say{position:absolute;left:8px;top:8px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;opacity:.35}
 .tile .say svg{width:24px;height:24px}
 
-#jarWrap{position:relative;flex:none;width:clamp(180px,22vw,260px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.jar{position:relative;width:100%;height:min(60vh,420px)}
+#jarWrap{position:relative;flex:none;width:clamp(180px,22vw,260px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.jar{position:relative;width:100%;height:min(50vh,380px)}
 .jar .lid{position:absolute;left:12%;right:12%;top:0;height:9%;border-radius:16px;z-index:2;background:var(--lid);box-shadow:inset 0 7px 0 var(--lidHi)}
 #glass{position:absolute;left:0;right:0;top:6%;bottom:0;border-radius:24% 24% 18% 18%/14% 14% 10% 10%;
   background:linear-gradient(90deg,#ffffff66 0 4%,transparent 9%),linear-gradient(var(--glass1),var(--glass2));
@@ -149,7 +149,7 @@ body[data-r=bedtime] #party{background:radial-gradient(circle,#3A4090f2,#171B45f
 @keyframes nextBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
 
 /* buddy */
-#buddy{position:absolute;left:-46px;bottom:34px;width:118px;height:128px;z-index:3;cursor:pointer;touch-action:manipulation}
+#buddy{position:relative;width:112px;height:122px;flex:none;z-index:3;cursor:pointer;touch-action:manipulation;margin-top:-6px}
 #buddy svg{width:100%;height:100%;overflow:visible}
 #buddy .body{fill:var(--bd);transition:fill .6s}
 #buddy .dark{fill:var(--bd2);transition:fill .6s}
@@ -167,12 +167,12 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 #buddy.dance .bob{animation:bDance .9s ease-in-out infinite}
 #buddy.dance .armL{transform:rotate(60deg)}#buddy.dance .armR{transform:rotate(-60deg)}
 #buddy.dance .open{opacity:1}
-#buddy .zz{animation:bZz 3s ease-in-out infinite}
+#buddy .zz path{animation:bZz 3s ease-in-out infinite}
 @keyframes bBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.01,.99)}}
 @keyframes bBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes bJump{0%{transform:translateY(0) scale(1.1,.9)}40%{transform:translateY(-34px) scale(.95,1.06)}75%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1)}}
 @keyframes bDance{0%,100%{transform:translateY(0) rotate(-8deg)}25%{transform:translateY(-18px) rotate(0)}50%{transform:translateY(0) rotate(8deg)}75%{transform:translateY(-18px) rotate(0)}}
-@keyframes bZz{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+@keyframes bZz{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #party .buddyParty{width:150px;height:160px;margin:0 auto -10px}
 
 /* sticker book + surprise */
@@ -207,7 +207,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
   .jar{width:120px;height:150px}
   #pips{max-width:60%;justify-content:flex-start}
   #lock .t{display:none}
-  #buddy{left:auto;right:-96px;bottom:10px;width:84px;height:92px}
+  #buddy{width:96px;height:104px;margin:0}
   #jarWrap{position:relative}
   #lock{padding:0 15px}
 }
@@ -324,6 +324,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
     <div id="grid"></div>
     <aside id="jarWrap">
       <div class="jar" id="jar"><div class="lid"></div><div id="glass"></div></div>
+      <div id="pips"></div>
       <div id="buddy" aria-label="Buddy"><svg viewBox="0 0 120 130">
         <ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".12"/>
         <g class="bob">
@@ -348,7 +349,6 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
         <g class="zz"><path d="M98 52 h9 l-9 10 h9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
       </svg></div>
 
-      <div id="pips"></div>
     </aside>
   </main>
 </div>
