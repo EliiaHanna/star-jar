@@ -501,6 +501,10 @@ body[data-r=bedtime] .buddyParty .pa-dance{opacity:0}body[data-r=bedtime] .buddy
 @media (prefers-reduced-motion:reduce){.pawArt,.pa{animation:none!important}}
 .wRestore{display:block;margin-top:14px;font:600 15px var(--ui);color:#E5734F;position:relative;cursor:pointer}
 .wRestore input{position:absolute;inset:0;opacity:0;width:100%}
+/* full screen: fill the whole screen and match the ground colour at the edges */
+html{transition:background-color .6s}
+html:fullscreen,html:-webkit-full-screen{width:100%!important;height:100%!important;overflow:hidden}
+html:fullscreen body,html:-webkit-full-screen body{height:100%}
 </style>
 </head>
 <body data-r="morning">
@@ -1238,7 +1242,12 @@ function nameHTML(t){
   if (sh === 'both' && t.name_ar) return `<span class="name">${esc(t.name)}<small dir="rtl">${esc(t.name_ar)}</small></span>`;
   return `<span class="name">${esc(t.name)}</span>`;
 }
-function renderHeader(){
+function paintRoot(){
+  const art = document.body.classList.contains('artSky');
+  const c = art ? ({morning:'#8CC56B', noon:'#93CF6E', bedtime:'#25485A'})[R] : getComputedStyle(document.body).getPropertyValue('--h1').trim();
+  if (c) document.documentElement.style.backgroundColor = c;
+}
+function renderHeader(){ setTimeout(paintRoot, 0);
   const h = $('hello'); h.textContent = TT().hello[R](nameOf()); h.dir = L() === 'ar' ? 'rtl' : 'ltr';
   $('avatar').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
   document.querySelectorAll('#routines button').forEach(b => b.classList.toggle('on', b.dataset.r === R));
@@ -1428,7 +1437,7 @@ function loadArt(){
   Promise.all(sk.map(k => load(ART_CDN + SKY_ART[k]))).then(oks => {
     if (!oks.every(Boolean)) return;
     sk.forEach(k => { const el = document.querySelector('.scn-' + k); if (el) el.style.backgroundImage = `url("${ART_CDN + SKY_ART[k]}")`; });
-    document.body.classList.add('artSky');
+    document.body.classList.add('artSky'); paintRoot();
   });
 }
 loadArt();
@@ -1880,6 +1889,7 @@ function goFull(){
   } catch(e){}
 }
 addEventListener('pointerup', () => goFull(), {passive:true});
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { paintRoot(); setTimeout(() => { sizeFx(); renderBoard(); }, 120); }));
 
 /* ================= backup and restore ================= */
 const blobToData = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
