@@ -771,18 +771,19 @@ const T = {
     surprise:'Surprise!', earned:(n, p) => `Surprise, ${n}! You filled your sticker book. You earned ${p}!`,
     nothing:'Nothing to do right now!', defaultPrize:'a special surprise',
     paw:{
-      intro:(n, b) => `Hi ${n}! I'm ${b}, your running horse! Neigh!`,
+      intro:(n, b) => `Hi! I'm ${b}, your running horse! Neigh!`,
       silly:[`I can run faster than the wind! Wheee!`, `Neigh! That's horse for hello!`, `I had carrots for breakfast. Crunch, crunch!`,
         `My tail is a little paintbrush. Swish, swish!`, `Let's gallop! Clip clop, clip clop!`, `Can you jump like me? Boing!`,
         `Did you know horses can sleep standing up? Not me, I love my bed!`, `Shake your head like a horse. Brrrr!`, `I'm a horse, but I can't ride a bike. Can you?`,
         `If I had a cape, I'd be Super Horse!`, `Let's race! Ready, steady, go!`],
-      warm:n => [`You're my best friend, ${n}.`, `I'm so proud of you, ${n}.`, `Big hug from me!`, `Your family will be so proud of you!`, `I love being your horse.`],
+      warm:n => [`You're my best friend!`, `I'm so proud of you!`, `Big hug from me!`, `Your family will be so proud of you!`, `I love being your horse.`],
       tickle:[`Hee hee, that tickles!`, `Stop, stop, I'm giggling!`, `Again? You're so funny!`, `My tummy is all wiggly!`],
       count:(c, item) => `You have ${c} ${item}${c === 1 ? '' : 's'} in your jar!`,
       morning:[`Good morning! The sun is up, let's go!`, `I'm ready to run all day!`],
       noon:[`Lunchtime! I love apples.`, `Phew! I ran all morning. Time for a rest.`],
-      bedtime:n => [`Shhh… the moon is listening.`, `I'm getting sleepy. Yaaawn.`, `Goodnight stars. Goodnight, ${n}.`, `Let's count sheep. One… two… three…`, `I'll dream about running in the clouds.`],
-      allDone:`We did it! Now let's run and play!`
+      bedtime:n => [`Shhh… the moon is listening.`, `I'm getting sleepy. Yaaawn.`, `Goodnight stars. Goodnight, my friend.`, `Let's count sheep. One… two… three…`, `I'll dream about running in the clouds.`],
+      allDone:`We did it! Now let's run and play!`,
+      jarGrow:`Wow! Look how full your jar is getting!`, nextGlow:`Let's do the next one! Look, it's glowing!`
     }
   },
   ar:{
@@ -1179,6 +1180,23 @@ function buddyIdle(){
 setTimeout(buddyIdle, 6000);
 const pawName = (lang = L()) => lang === 'ar' ? (S.settings.buddyName_ar || S.settings.buddyName || 'باو') : (S.settings.buddyName || 'Paw');
 let pawTaps = [];
+/* Paw's own recorded voice (English). Lines without a recording use the iPad voice. */
+const PAW_VOICE_URL = 'https://cdn.creativeclaw.co/u/0ce28643/audio/';
+const PAW_VOICE = {"Hi! I'm Paw, your running horse! Neigh!": '4a811fe1-8def-45d4-b353-50b150fb14e5', 'I can run faster than the wind! Wheee!': 'c19f822d-1295-4894-bac2-d85dcce714b5', "Neigh! That's horse for hello!": '991bf401-df8f-44b6-833c-d5f81069ff46', 'I had carrots for breakfast. Crunch, crunch!': 'dbacfafb-193c-49a1-82c3-e506d0e82349', 'My tail is a little paintbrush. Swish, swish!': 'e874eefa-5ff0-4c61-b06b-64b3c7c9efa7', "Let's gallop! Clip clop, clip clop!": 'd4a6be63-22ad-4415-86c4-8e36aafd3bbd', 'Can you jump like me? Boing!': 'a6c5deed-3111-4159-a0b9-fea2e1ae66f6', 'Did you know horses can sleep standing up? Not me, I love my bed!': '677e2697-40b7-442e-bb83-2e4855880d9e', 'Shake your head like a horse. Brrrr!': '84bd8ef4-2d89-455a-b701-801bbc507845', "I'm a horse, but I can't ride a bike. Can you?": '9c9c4ed4-98e4-4d15-89a5-e94315819592', "If I had a cape, I'd be Super Horse!": '8b35e2d0-f938-4092-b8d3-3986fd8111d9', "Let's race! Ready, steady, go!": 'f23c544a-80eb-4b2e-a759-0e789807dc18', "You're my best friend!": '7e3da650-7ff0-42c7-8d34-a8f4079dbd33', "I'm so proud of you!": '49274c75-767a-4b04-92d2-e25f2920c23d', 'Big hug from me!': '5a51b728-9aa1-42fa-8e3f-6f3bbe6117fb', 'Your family will be so proud of you!': '2434ff4f-3f68-4625-9a17-60ea4bc3265f', 'I love being your horse.': '0d25fab1-f626-46db-8ef5-ef26166db1d5', 'Hee hee, that tickles!': 'eedb4499-3fae-4e22-bd78-701cb2300151', "Stop, stop, I'm giggling!": '42a04e49-ba7e-48a7-94fc-7be43eb66bc1', "Again? You're so funny!": 'a10cbbbd-9f49-4594-9bba-6395120ab4d7', 'My tummy is all wiggly!': 'de5d0965-5a6b-43bc-adac-ec7b810e436a', "Good morning! The sun is up, let's go!": 'be4d11e2-93ff-4746-9da8-55390f113395', "I'm ready to run all day!": 'af698565-9c64-4202-808a-5d56433ff9de', 'Lunchtime! I love apples.': 'a905e758-7570-4041-b28d-103418d7ed57', 'Phew! I ran all morning. Time for a rest.': '85f2f723-6b99-435d-bac1-18bea4a644c9', 'Shhh… the moon is listening.': 'ec50d669-0dd6-446d-9642-e843492561a5', "I'm getting sleepy. Yaaawn.": 'd3444ed8-191b-4966-ac6d-77811f3be24c', 'Goodnight stars. Goodnight, my friend.': 'aed53469-3c48-4f41-b2b5-397eb28e60ab', "Let's count sheep. One… two… three…": '8a5d49cb-788f-4253-8b09-dfa763aa4d3f', "I'll dream about running in the clouds.": 'c4488f14-0d5a-4240-823d-764f0b776503', "We did it! Now let's run and play!": '479505bd-7735-471b-bb4e-4ed56c8614e4', 'Wow! Look how full your jar is getting!': '854d8ea5-b385-4048-ac1e-499a74884cb2', "Let's do the next one! Look, it's glowing!": '522f079c-037c-46dd-9e87-7e962423631a'};
+const pawVoiceOn = () => S.paw && L() === 'en' && S.settings.voice && pawName('en') === 'Paw';
+let pawAudio = null;
+function pawSay(line){
+  const id = pawVoiceOn() && PAW_VOICE[line];
+  if (!id){ speak(line, {mood:'paw'}); return; }
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){}
+  if (pawAudio){ try { pawAudio.pause(); } catch(e){} }
+  const a = pawAudio = new Audio(PAW_VOICE_URL + id + '.mp3');
+  let done = false; const fin = () => { if (!done){ done = true; talking(false); } };
+  a.onplaying = () => talking(true); a.onended = fin;
+  a.onerror = () => { fin(); if (pawAudio === a) speak(line, {mood:'paw'}); };
+  a.play().catch(() => { fin(); if (pawAudio === a) speak(line, {mood:'paw'}); });
+  setTimeout(fin, 8000);
+}
 function pawLine(){
   const tt = TT(), P = tt.paw, nm = nameOf(), now = Date.now();
   pawTaps = pawTaps.filter(x => now - x < 4000); pawTaps.push(now);
@@ -1187,8 +1205,8 @@ function pawLine(){
   if (R === 'bedtime') return {line:pickNew(P.bedtime(nm)), move:pick(['yawn', 'wiggle'])};
   const vis = visible(), n = nextTask(), c = doneCount(vis), r = Math.random();
   if (vis.length && !n) return {line:P.allDone, move:'run'};
-  if (n && r < .3) return {line:tt.nextBuddy(tName(n)), move:'cheer'};
-  if (c && r < .45) return {line:P.count(c, ROUTINES[R].item), move:'hop'};
+  if (n && r < .3) return {line:pawVoiceOn() ? P.nextGlow : tt.nextBuddy(tName(n)), move:'cheer'};
+  if (c && r < .45) return {line:pawVoiceOn() ? P.jarGrow : P.count(c, ROUTINES[R].item), move:'hop'};
   if (r < .58) return {line:pickNew(P[R] || P.morning), move:'wave'};
   if (r < .75) return {line:pickNew(P.warm(nm)), move:'cheer'};
   return {line:pickNew(P.silly), move:pick(['run', 'hop', 'wiggle'])};
@@ -1197,7 +1215,7 @@ buddy && buddy.addEventListener('click', () => {
   ac(); const {line, move, tickle} = pawLine();
   if (tickle) SFX.giggle(); else if (move === 'run') SFX.gallop(3); else SFX.giggle();
   buddyDo(move, move === 'run' ? 1800 : move === 'yawn' ? 2100 : 1400); hearts();
-  bubble(line); speak(line, {mood:'paw'});
+  bubble(line); pawSay(line);
 });
 
 /* ================= board ================= */
