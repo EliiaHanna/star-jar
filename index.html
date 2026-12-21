@@ -156,16 +156,16 @@ body[data-r=bedtime] #party{background:radial-gradient(circle,#3A4090f2,#171B45f
 #buddy .bob{animation:bBob 2.6s ease-in-out infinite;transform-origin:60px 120px}
 #buddy .eyes{animation:bBlink 4.6s infinite;transform-box:fill-box;transform-origin:center}
 #buddy .armL,#buddy .armR{transform-box:fill-box;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-#buddy .armL{transform-origin:85% 15%}#buddy .armR{transform-origin:15% 15%}
+#buddy .armL{transform-origin:70% 10%}#buddy .armR{transform-origin:30% 10%}
 #buddy .lids,#buddy .cap,#buddy .zz,#buddy .open{opacity:0;transition:opacity .4s}
 body[data-r=bedtime] #buddy .lids,body[data-r=bedtime] #buddy .cap,body[data-r=bedtime] #buddy .zz{opacity:1}
 body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 #buddy.cheer .bob{animation:bJump .7s cubic-bezier(.3,1.4,.5,1) 2}
-#buddy.cheer .armL{transform:rotate(55deg)}#buddy.cheer .armR{transform:rotate(-55deg)}
+#buddy.cheer .armL{transform:rotate(150deg)}#buddy.cheer .armR{transform:rotate(-150deg)}
 #buddy.cheer .open,#buddy.talk .open{opacity:1}
 #buddy.cheer .lids{opacity:0}
 #buddy.dance .bob{animation:bDance .9s ease-in-out infinite}
-#buddy.dance .armL{transform:rotate(60deg)}#buddy.dance .armR{transform:rotate(-60deg)}
+#buddy.dance .armL{transform:rotate(150deg)}#buddy.dance .armR{transform:rotate(-150deg)}
 #buddy.dance .open{opacity:1}
 #buddy .zz path{animation:bZz 3s ease-in-out infinite}
 @keyframes bBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.01,.99)}}
@@ -331,10 +331,11 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
           <ellipse class="dark" cx="44" cy="118" rx="12" ry="7"/><ellipse class="dark" cx="76" cy="118" rx="12" ry="7"/>
           <circle class="body" cx="26" cy="34" r="14"/><circle class="body" cx="94" cy="34" r="14"/>
           <circle cx="26" cy="34" r="7" fill="#FFB3C9" opacity=".8"/><circle cx="94" cy="34" r="7" fill="#FFB3C9" opacity=".8"/>
-          <ellipse class="body armL" cx="17" cy="82" rx="10" ry="17" transform="rotate(18 17 82)"/>
-          <ellipse class="body armR" cx="103" cy="82" rx="10" ry="17" transform="rotate(-18 103 82)"/>
+          
+          
           <circle class="body" cx="60" cy="72" r="45"/>
           <ellipse cx="60" cy="92" rx="27" ry="21" fill="#fff" opacity=".5"/>
+          <g class="armL"><ellipse class="dark" cx="22" cy="88" rx="9" ry="13"/></g><g class="armR"><ellipse class="dark" cx="98" cy="88" rx="9" ry="13"/></g>
           <ellipse cx="44" cy="40" rx="12" ry="7" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/>
           <g class="eyes"><ellipse cx="46" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/><ellipse cx="74" cy="64" rx="6.5" ry="8.5" fill="#2b2550"/>
             <circle cx="48.5" cy="60.5" r="2.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="2.4" fill="#fff"/></g>
