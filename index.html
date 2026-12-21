@@ -350,6 +350,10 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .srow.hid .item{opacity:.6}
 /* status bar: the scene runs under it, with a soft shade so the clock stays readable */
 #statusShade{position:fixed;left:0;right:0;top:0;height:calc(var(--sat) + 10px);z-index:90;pointer-events:none;background:linear-gradient(rgba(30,30,60,.22),rgba(30,30,60,0))}
+.dash{position:fixed;left:0;top:0;width:140px;height:150px;z-index:44;pointer-events:none}
+.dash .armL{animation:pawLegA .18s ease-in-out infinite alternate}.dash .armR{animation:pawLegA .18s ease-in-out infinite alternate-reverse}
+.dash .bob{animation:pawGallop .36s ease-in-out infinite}
+.dash .open{opacity:1}.dash .tail{transform-box:fill-box;transform-origin:0 30%;animation:tailSwish .36s ease-in-out infinite}
 /* ===== welcome ===== */
 #welcome{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#FFF6E6,#FFE1CC);overflow:auto}
 .wCard{background:#fff;border-radius:40px;padding:34px 32px 26px;width:min(520px,100%);text-align:center;box-shadow:0 30px 70px rgba(150,90,40,.22);font-family:var(--kid);color:#2d2a26;-webkit-user-select:text;user-select:text}
@@ -410,6 +414,8 @@ body[data-r=bedtime] .tile{box-shadow:0 14px 30px -8px #000a,inset 0 2px 0 rgba(
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;animation:wave 2.4s linear infinite}
 #glass .fill.empty{opacity:0}
+.jstar{transition:filter .3s}.jar.glow .jstar{animation:jarTw 2.4s ease-in-out infinite}
+@keyframes jarTw{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15) drop-shadow(0 0 6px #fff8)}}
 @keyframes wave{to{translate:40px 0}}
 #glass::before{content:"";position:absolute;right:9%;top:20%;width:4%;height:22%;border-radius:20px;background:#fff;opacity:.45;z-index:1}
 .jar{cursor:pointer}
@@ -924,7 +930,13 @@ function tone(f, t0, dur, type = 'sine', vol = .18, f2){
 }
 const soft = () => R === 'bedtime' ? .55 : 1;
 const SFX = {
-  pop(){ tone(520, 0, .14, 'triangle', .2 * soft(), 980); },
+  pop(){ tone(520, 0, .14, 'triangle', .16 * soft(), 980); tone(1560, .02, .08, 'sine', .05 * soft()); },
+  whoosh(){ const a = ac(); if (!a || !S.settings.sound) return;
+    try { const len = Math.floor(a.sampleRate * .5), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
+      src.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + .45); g.gain.value = .12 * soft();
+      src.connect(f).connect(g).connect(a.destination); src.start(); } catch(e){} },
   ding(){ tone(1046.5, 0, .45, 'sine', .15 * soft()); tone(1318.5, .09, .55, 'sine', .13 * soft()); tone(2093, .09, .3, 'sine', .04 * soft()); },
   land(){ tone(1568, 0, .25, 'sine', .09 * soft()); tone(2093, .07, .35, 'sine', .07 * soft()); tone(2637, .14, .4, 'sine', .045 * soft()); },
   boop(){ tone(330, 0, .18, 'sine', .13, 260); },
@@ -1164,6 +1176,7 @@ function renderHeader(){
   if (buddy) buddy.hidden = !S.settings.buddy;
   $('party').querySelector('.sub').textContent = TT().tapBack;
 }
+let enterTiles = true;
 function renderBoard(){
   const vis = visible(), c = cols(vis.length);
   grid.style.gridTemplateColumns = `repeat(${c},minmax(0,1fr))`;
@@ -1174,6 +1187,9 @@ function renderBoard(){
       <span class="say" data-say="1" aria-label="Hear it">${SPEAK}</span>
       <span class="sheen"></span><span class="pic">${picHTML(t)}</span>${nameHTML(t)}<span class="badge">${CHECK}</span></button>`; }).join('');
   renderJar(); markNext(); setTimeout(lookNext, 400);
+  if (enterTiles && !reduce){ grid.querySelectorAll('.tile').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(28px) scale(.88)'},{opacity:1, transform:'translateY(-4px) scale(1.02)', offset:.7},{opacity:1, transform:'none'}],
+    {duration:560, delay:80 + i * 70, easing:'cubic-bezier(.2,.9,.3,1)', fill:'backwards'})); }
+  enterTiles = false;
 }
 const nextTask = () => visible().find(t => !isDone(t.id));
 function markNext(){
@@ -1201,6 +1217,7 @@ function renderJar(){
   $('jar').classList.toggle('glow', vis.length > 0 && done === vis.length);
 }
 function setRoutine(r, manual){
+  if (r !== R){ enterTiles = true; SFX.whoosh(); }
   if (r === R || !ROUTINES[r]) return;
   R = r; if (manual) manualAt = Date.now();
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){}
@@ -1309,8 +1326,18 @@ function dropIntoJar(t){
     const g = glass.getBoundingClientRect(); burst(g.left + g.width / 2, g.top + 10, 18, .6, ['#FFC93C','#FFFFFF','#FFE9A8']);
     $('pips').innerHTML = vis.map((x, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
     const fl = glass.querySelector('.fill'); if (fl){ fl.classList.remove('empty'); fl.style.height = fillH(done, vis.length) + '%'; }
-    if (done === vis.length && vis.length){ awardSticker(); setTimeout(party, 700); }
+    if (done === vis.length && vis.length){ awardSticker(); setTimeout(() => pawDash(party), 450); }
   }, reduce ? 150 : 450);
+}
+
+function pawDash(then){
+  if (!S.settings.buddy || !buddy || reduce || R === 'bedtime'){ then(); return; }
+  const d = document.createElement('div'); d.className = 'buddyParty dash'; d.innerHTML = buddy.innerHTML; document.body.appendChild(d);
+  buddy.style.visibility = 'hidden'; SFX.gallop(5);
+  const W = innerWidth, y = innerHeight - 150;
+  anim(d, [{transform:`translate(${W + 40}px,${y}px)`},{transform:`translate(${W * .5}px,${y - 30}px)`, offset:.5},{transform:`translate(-200px,${y}px)`}],
+    {duration:1500, easing:'ease-in-out', fill:'forwards'}).finished.then(() => { d.remove(); buddy.style.visibility = ''; then(); });
+  let n = 0; const dust = setInterval(() => { if (!d.isConnected || ++n > 14){ clearInterval(dust); return; } const r = d.getBoundingClientRect(); trail(r.left + r.width * .7, r.bottom - 10); }, 90);
 }
 
 /* ================= stickers and weekly surprise ================= */
