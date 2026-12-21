@@ -290,6 +290,9 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .voicebox .vt{flex:1;min-width:150px}
 .voicebox .vt b{display:block;font-size:15px}
 .voicebox .vt small{color:#6e6e73}
+.vhint{margin:-6px 2px 10px;color:#6e6e73;font-size:14px}
+#eVoice button.on{background:#fff;color:#000}
+#voiceBoxes.off{opacity:.45}
 .rec{width:44px;height:44px;border-radius:50%;background:#FF3B30;display:grid;place-items:center;flex:none}
 .rec i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
 .rec.on i{border-radius:3px;animation:blink 1s infinite}
@@ -611,7 +614,9 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
       <div class="chips" id="eRoutine"></div>
       <div class="lbl">COLOUR</div>
       <div class="swatches" id="eColors"></div>
-      <div class="lbl">YOUR OWN VOICE (OPTIONAL)</div>
+      <div class="lbl">WHOSE VOICE FOR THIS TASK?</div>
+      <div class="seg" id="eVoice"><button data-v="mine">🎙️ My voice</button><button data-v="app">🔈 Star Jar voice</button></div>
+      <p class="vhint" id="eVoiceHint"></p>
       <div id="voiceBoxes"></div>
       <div class="row-btns" style="justify-content:space-between;margin-top:26px">
         <button class="btn danger" id="eDelete">Delete task</button>
@@ -900,10 +905,35 @@ function playBlob(b){ return new Promise(res => { try { const url = URL.createOb
 const momKeys = () => ['gen:1', 'gen:2', 'gen:3'].filter(k => clips.has(k));
 let lastMom = '';
 async function playMom(){ const ks = momKeys(); if (!ks.length) return false; let k = pick(ks); if (ks.length > 1 && k === lastMom) k = ks.find(x => x !== lastMom); lastMom = k;
-  const b = await VDB.get(k); if (!b) return false; playBlob(b); return true; }
+  return playKey(k); }
 let lastPick = '';
 const pickNew = a => { let x = pick(a); if (a.length > 1 && x === lastPick) x = pick(a.filter(y => y !== lastPick)); lastPick = x; return x; };
-async function playClip(key){ if (!clips.has(key)) return false; const b = await VDB.get(key); if (!b) return false; playBlob(b); return true; }
+const bufCache = new Map();
+async function decodeClip(key, blob){
+  const a = ac(); if (!a || !blob) return null;
+  try { const ab = await blob.arrayBuffer(); const buf = await new Promise((res, rej) => { const pr = a.decodeAudioData(ab, res, rej); if (pr && pr.then) pr.then(res, rej); });
+    if (key) bufCache.set(key, buf); return buf; } catch(e){ return null; }
+}
+let curSrc = null;
+function playBuf(buf){
+  const a = ac(); if (!a) return false;
+  try { if (curSrc) curSrc.stop(); } catch(e){}
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){}
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = 1.4;
+  src.connect(g).connect(a.destination); talking(true); curSrc = src;
+  src.onended = () => { talking(false); if (curSrc === src) curSrc = null; }; src.start(); return true;
+}
+async function playKey(key, blob){
+  let buf = key && bufCache.get(key);
+  if (!buf){ blob = blob || (key && await VDB.get(key)); if (!blob) return false; buf = await decodeClip(key, blob); }
+  if (buf) return playBuf(buf);
+  playBlob(blob); return true;
+}
+function forgetClip(key){ bufCache.delete(key); }
+async function warmClips(){ for (const k of clips){ if (!bufCache.has(k)){ const b = await VDB.get(k); if (b) await decodeClip(k, b); } } }
+async function playClip(key){ if (!clips.has(key)) return false; return playKey(key); }
+const mineOn = t => t.voice !== 'app';
+const hasMine = t => clips.has(t.id + ':name') || clips.has(t.id + ':cheer');
 let bubbleAnim = null;
 function bubble(text){
   const b = $('bubble'); $('bubbleText').textContent = text; b.dir = L() === 'ar' ? 'rtl' : 'ltr';
@@ -911,7 +941,7 @@ function bubble(text){
   bubbleAnim = anim(b, [{transform:'translate(-50%,-30px)', opacity:0},{transform:'translate(-50%,0)', opacity:1, offset:.1},{transform:'translate(-50%,0)', opacity:1, offset:.86},{transform:'translate(-50%,-30px)', opacity:0}],
     {duration:3200, easing:'cubic-bezier(.2,.9,.3,1.2)'});
 }
-async function sayName(t){ if (await playClip(t.id + ':name')) return; speak(tName(t), {force:true}); }
+async function sayName(t){ if (mineOn(t) && (await playClip(t.id + ':name') || await playClip(t.id + ':cheer'))) return; speak(tName(t), {force:true}); }
 
 /* ================= confetti ================= */
 const fx = $('fx'), ctx = fx.getContext('2d');
@@ -1104,12 +1134,15 @@ async function cheer(t){
   const opener = pickNew(R === 'bedtime' ? tt.calm(nm) : tt.openers(nm));
   const line = tSay(t) || tt.done(tName(t));
   bubble(`${opener} ${line}`);
-  if (await playClip(t.id + ':cheer')) return;
-  if (S.settings.voice && await playMom()) return;
+  if (mineOn(t)){
+    if (await playClip(t.id + ':cheer')) return;
+    if (await playMom()) return;
+    if (hasMine(t) && await playClip(t.id + ':name')) return;
+  }
   speak(opener, {mood:'up'});
   speak(line, {queue:true});
   const n = S.settings.guide ? nextTask() : null;
-  if (n) speak(tt.next(tName(n)), {queue:true});
+  if (n && !(mineOn(n) && hasMine(n))) speak(tt.next(tName(n)), {queue:true});
 }
 function tickTask(t, tile){
   if (busy.has(t.id)) return; busy.add(t.id);
@@ -1327,10 +1360,10 @@ function renderTasks(){
   const list = S.tasks.filter(t => t.routine === PR), n = list.length;
   $('pTabs').innerHTML = RKEYS.map(k => `<button data-r="${k}" class="${k === PR ? 'on' : ''}">${ROUTINES[k].icon} ${ROUTINES[k].label}</button>`).join('');
   $('taskList').innerHTML = list.map((t, i) => { const p = PALETTE[t.color % PALETTE.length];
-    const mine = clips.has(t.id + ':name') || clips.has(t.id + ':cheer');
+    const mine = hasMine(t) && mineOn(t);
     return `<div class="item" data-id="${esc(t.id)}">
       <span class="em" style="background:${p.bg}">${emHTML(t)}</span>
-      <span class="txt" data-act="edit"><b>${esc(t.name)}${t.name_ar ? ` · <span dir="rtl">${esc(t.name_ar)}</span>` : ''}</b><small>${esc(t.say || 'Tap to edit')}${mine ? ' · your voice' : ''}</small></span>
+      <span class="txt" data-act="edit"><b>${esc(t.name)}${t.name_ar ? ` · <span dir="rtl">${esc(t.name_ar)}</span>` : ''}</b><small>${esc(t.say || 'Tap to edit')}${mine ? ' · 🎙️ your voice' : ''}</small></span>
       ${isDone(t.id) ? `<button class="chip-done" data-act="untick" title="Untick for today">Done ✕</button>` : ''}
       <button class="mini" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up">▲</button>
       <button class="mini" data-act="down" ${i === n - 1 ? 'disabled' : ''} aria-label="Move down">▼</button>
@@ -1392,8 +1425,8 @@ function renderMom(){
 }
 $('momBox').onclick = async e => {
   const r = e.target.closest('[data-mrec]'), p = e.target.closest('[data-mplay]'), d = e.target.closest('[data-mdel]');
-  if (p){ const b = await VDB.get(p.dataset.mplay); if (b) playBlob(b); return; }
-  if (d){ await VDB.del(d.dataset.mdel); clips.delete(d.dataset.mdel); renderMom(); return; }
+  if (p){ ac(); playKey(p.dataset.mplay); return; }
+  if (d){ await VDB.del(d.dataset.mdel); clips.delete(d.dataset.mdel); forgetClip(d.dataset.mdel); renderMom(); return; }
   if (!r) return;
   if (momRec && momRec.state === 'recording'){ momRec.stop(); return; }
   const k = r.dataset.mrec;
@@ -1402,7 +1435,7 @@ $('momBox').onclick = async e => {
     momRec = new MediaRecorder(stream); momKind = k;
     momRec.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
     momRec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type:momRec.mimeType || 'audio/mp4'});
-      if (b.size){ await VDB.put(k, b); clips.add(k); } momKind = ''; renderMom(); };
+      if (b.size){ await VDB.put(k, b); clips.add(k); forgetClip(k); decodeClip(k, b); } momKind = ''; renderMom(); };
     momRec.start(); renderMom(); setTimeout(() => { if (momRec && momRec.state === 'recording') momRec.stop(); }, 6000);
   } catch(err){ toast('The microphone is not available. Allow it for Star Jar in the iPad settings.'); }
 };
@@ -1448,8 +1481,17 @@ function openEditor(t){
   $('emojiGrid').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e === D.emoji && !D.art && !D.photo ? 'on' : ''}">${e}</button>`).join('');
   $('eRoutine').innerHTML = RKEYS.map(k => `<button data-r="${k}" class="${k === D.routine ? 'on' : ''}">${ROUTINES[k].icon} ${ROUTINES[k].label}</button>`).join('');
   $('eColors').innerHTML = PALETTE.map((p, i) => `<button data-c="${i}" class="${i === D.color ? 'on' : ''}" style="--bg:${p.bg};--c:${p.c}" aria-label="Colour ${i + 1}"></button>`).join('');
+  D.voice = D.voice || ((t && hasMine(t)) || momKeys().length ? 'mine' : 'app'); voiceUI();
   recUI(); drawPrev(); $('sheet').hidden = false;
 }
+function voiceUI(){
+  $('eVoice').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === D.voice));
+  const any = hasClip('name') || hasClip('cheer');
+  $('eVoiceHint').textContent = D.voice === 'mine' ? (any ? 'Your recordings play. The iPad voice stays quiet for this task.' : momKeys().length ? 'Your recorded cheers play. Record the name below too.' : 'Record the name and the praise below.')
+    : 'The iPad voice reads the name and praise. Your recordings are kept but not played.';
+  $('voiceBoxes').classList.toggle('off', D.voice !== 'mine');
+}
+$('eVoice').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; D.voice = b.dataset.v; voiceUI(); };
 function drawPrev(){ const p = PALETTE[D.color % PALETTE.length], pv = $('ePrev'); pv.style.setProperty('--bg', p.bg); pv.style.setProperty('--c', p.c);
   $('ePrevPic').innerHTML = emHTML(D); $('ePrevName').textContent = D.name || 'Task name'; }
 function setPane(w){ ['art','pic','photo'].forEach(k => { $({art:'segArt', pic:'segPic', photo:'segPhoto'}[k]).classList.toggle('on', w === k); $({art:'paneArt', pic:'paneEmoji', photo:'panePhoto'}[k]).hidden = w !== k; }); }
@@ -1470,15 +1512,15 @@ $('eColors').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) re
 $('eCancel').onclick = () => { stopRec(); $('sheet').hidden = true; };
 $('eSave').onclick = async () => {
   D.name = D.name.trim(); if (!D.name){ $('eName').focus(); toast('Give the task a name first.'); return; }
-  D.say = (D.say || '').trim(); D.name_ar = (D.name_ar || '').trim(); D.say_ar = (D.say_ar || '').trim(); stopRec();
+  await stopRec(); D.say = (D.say || '').trim(); D.name_ar = (D.name_ar || '').trim(); D.say_ar = (D.say_ar || '').trim();
   if (editing){ if (editing.routine !== D.routine) S.ticks.done = S.ticks.done.filter(x => x !== D.id); Object.assign(editing, D); } else S.tasks.push(D);
   for (const kind of ['name','cheer']){ const k = D.id + ':' + kind;
-    if (rec[kind].blob){ await VDB.put(k, rec[kind].blob); clips.add(k); } else if (rec[kind].del){ await VDB.del(k); clips.delete(k); } }
+    if (rec[kind].blob){ await VDB.put(k, rec[kind].blob); clips.add(k); forgetClip(k); decodeClip(k, rec[kind].blob); } else if (rec[kind].del){ await VDB.del(k); clips.delete(k); forgetClip(k); } }
   save(); $('sheet').hidden = true; PR = D.routine; renderTasks();
 };
 $('eDelete').onclick = () => ask(`Delete \u201c${editing.name}\u201d?`, 'This removes the task from the board.', async () => {
   S.tasks = S.tasks.filter(t => t.id !== editing.id); S.ticks.done = S.ticks.done.filter(x => x !== editing.id);
-  for (const kind of ['name','cheer']){ await VDB.del(editing.id + ':' + kind); clips.delete(editing.id + ':' + kind); }
+  for (const kind of ['name','cheer']){ await VDB.del(editing.id + ':' + kind); clips.delete(editing.id + ':' + kind); forgetClip(editing.id + ':' + kind); }
   save(); $('sheet').hidden = true; renderTasks(); });
 
 const REC_TEXT = {name:['Say the task name','Like "Brush teeth"'], cheer:['Say the praise','Like "Yay, shiny teeth!"']};
@@ -1487,13 +1529,13 @@ function recUI(active){
   if (!canRec){ $('voiceBoxes').innerHTML = `<div class="voicebox"><span class="vt"><small>Recording works when Star Jar is opened from the iPad home screen.</small></span></div>`; return; }
   $('voiceBoxes').innerHTML = ['name','cheer'].map(kind => { const on = active === kind, has = hasClip(kind);
     return `<div class="voicebox"><button class="rec${on ? ' on' : ''}" data-rec="${kind}" aria-label="Record"><i></i></button>
-      <span class="vt"><b>${REC_TEXT[kind][0]}</b><small>${on ? 'Recording\u2026 tap to stop' : has ? 'Your voice is saved' : REC_TEXT[kind][1]}</small></span>
+      <span class="vt"><b>${REC_TEXT[kind][0]}</b><small>${on ? 'Recording\u2026 tap to stop' : rec[kind].blob ? 'Recorded. Tap Save to keep it' : has ? 'Your voice is saved' : REC_TEXT[kind][1]}</small></span>
       ${has && !on ? `<button class="btn" data-play="${kind}">Play</button><button class="btn danger" data-del="${kind}">Delete</button>` : ''}</div>`; }).join('');
 }
 $('voiceBoxes').onclick = async e => {
   const r = e.target.closest('[data-rec]'), p = e.target.closest('[data-play]'), d = e.target.closest('[data-del]');
-  if (p){ const kind = p.dataset.play, b = rec[kind].blob || await VDB.get(D.id + ':' + kind); if (b) playBlob(b); return; }
-  if (d){ rec[d.dataset.del] = {blob:null, del:true}; recUI(); return; }
+  if (p){ ac(); const kind = p.dataset.play, b = rec[kind].blob || await VDB.get(D.id + ':' + kind); if (b) playKey(null, b); return; }
+  if (d){ rec[d.dataset.del] = {blob:null, del:true}; recUI(); voiceUI(); return; }
   if (!r) return;
   if (mediaRec && mediaRec.state === 'recording'){ stopRec(); return; }
   const kind = r.dataset.rec;
@@ -1501,11 +1543,13 @@ $('voiceBoxes').onclick = async e => {
     const stream = await navigator.mediaDevices.getUserMedia({audio:true}); const chunks = [];
     mediaRec = new MediaRecorder(stream); recKind = kind;
     mediaRec.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
-    mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); rec[recKind] = {blob:new Blob(chunks, {type:mediaRec.mimeType || 'audio/mp4'}), del:false}; recUI(); };
+    mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type:mediaRec.mimeType || 'audio/mp4'});
+      if (b.size){ rec[recKind] = {blob:b, del:false}; D.voice = 'mine'; } recUI(); voiceUI(); if (recWait){ recWait(); recWait = null; } };
     mediaRec.start(); recUI(kind); setTimeout(stopRec, 7000);
   } catch(err){ toast('The microphone is not available. Allow it for Star Jar in the iPad settings.'); }
 };
-function stopRec(){ if (mediaRec && mediaRec.state === 'recording') mediaRec.stop(); }
+let recWait = null;
+function stopRec(){ if (mediaRec && mediaRec.state === 'recording'){ const w = new Promise(r => recWait = r); mediaRec.stop(); return Promise.race([w, new Promise(r => setTimeout(r, 1500))]); } return Promise.resolve(); }
 
 /* ================= welcome (new iPad) ================= */
 function welcome(){
@@ -1536,7 +1580,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) hear
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 boot();
-loadClips().then(() => { if (!$('parent').hidden) renderTasks(); });
+loadClips().then(() => { if (!$('parent').hidden) renderTasks(); setTimeout(warmClips, 1500); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderJar());
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)){
   const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
