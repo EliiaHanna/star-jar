@@ -2184,6 +2184,7 @@ function openWho(){
   save(); ac(); makeWhoSky(); const w = $('who');
   const t = WHO_T[L()]; $('whoTitle').innerHTML = [...t].map((ch, i) => ch === ' ' ? ' ' : `<span style="animation-delay:${(i * .06).toFixed(2)}s">${esc(ch)}</span>`).join('');
   $('whoTitle').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  $('whoTitle').setAttribute('aria-label', t); $('whoTitle').querySelectorAll('span').forEach(x => x.setAttribute('aria-hidden', 'true'));
   $('whoRow').innerHTML = PROF.list.map(peek).filter(Boolean).map((p, i) => `<button class="kid${p.id === PROF.active ? ' cur' : ''}" data-k="${p.id}" style="--c:${p.color};--d:-${(i * .7).toFixed(1)}s">
     <div class="orb"><div class="glow"></div><div class="halo"></div><div class="face">${faceHTML(p)}</div>${palHTML(p)}${p.id === PROF.active ? `<span class="now">${L() === 'ar' ? 'هلّق' : 'Playing now'}</span>` : ''}</div>
     <div class="nm">${esc(p.name)}</div><div class="prog">${[...Array(p.total)].map((_, j) => `<i class="${j < p.done ? 'f' : ''}"></i>`).join('')}</div></button>`).join('');
