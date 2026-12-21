@@ -463,7 +463,7 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
 
 /* ===== v5: painted Paw and painted skies ===== */
 #scene .scn{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:center bottom/cover no-repeat}
-body.artSky[data-r=morning] .scn-morning,body.artSky[data-r=noon] .scn-noon,body.artSky[data-r=bedtime] .scn-bedtime{opacity:1}
+body.artSky[data-r=morning] #scene .scn-morning,body.artSky[data-r=noon] #scene .scn-noon,body.artSky[data-r=bedtime] #scene .scn-bedtime{opacity:1}
 body.artSky #scene .deco,body.artSky #scene .hills,body.artSky #scene .blob{opacity:0!important}
 .pawArt{display:none;position:absolute;left:-30%;right:-30%;bottom:-6%;aspect-ratio:1;pointer-events:none;transform-origin:50% 92%}
 body.artPaw #buddy>svg,body.artPaw .buddyParty>svg{display:none}
