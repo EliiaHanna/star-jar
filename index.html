@@ -466,7 +466,7 @@ function ITEM(kind = ROUTINES[R].item){
     return `<svg viewBox="-55 -55 110 110"><g transform="translate(2,4)" opacity=".35">${petals('#C2416B')}</g>${petals('#FF8FB1')}<circle r="16" fill="#FFC93C"/><circle cx="-5" cy="-5" r="5" fill="#fff" opacity=".7"/></svg>`;
   }
   if (kind === 'moon'){
-    return `<svg viewBox="-55 -55 110 110"><circle r="44" fill="#FFE08A" opacity=".18"/><path d="M14,-40 A42,42 0 1 0 38,26 A34,34 0 1 1 14,-40Z" fill="#E8B84A" transform="translate(2,4)"/><path d="M14,-40 A42,42 0 1 0 38,26 A34,34 0 1 1 14,-40Z" fill="#FFE08A"/><circle cx="-18" cy="-8" r="5" fill="#fff" opacity=".6"/></svg>`;
+    return `<svg viewBox="-55 -55 110 110"><path d="M14,-40 A42,42 0 1 0 38,26 A34,34 0 1 1 14,-40Z" fill="#E8B84A" transform="translate(2,4)"/><path d="M14,-40 A42,42 0 1 0 38,26 A34,34 0 1 1 14,-40Z" fill="#FFE08A"/><circle cx="-18" cy="-8" r="5" fill="#fff" opacity=".6"/></svg>`;
   }
   return `<svg viewBox="-55 -55 110 110"><path d="${STAR_P}" fill="#E8A400" transform="translate(2,4)" stroke="#E8A400" stroke-width="8" stroke-linejoin="round"/><path d="${STAR_P}" fill="#FFC93C" stroke="#FFC93C" stroke-width="8" stroke-linejoin="round"/><circle cx="-10" cy="-12" r="6" fill="#fff" opacity=".7"/></svg>`;
 }
