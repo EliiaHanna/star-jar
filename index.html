@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>John's Star Jar</title>
+<title>Star Jar</title>
 <meta name="claude:search" content="A child's routine board for a tablet. A young child taps big picture tiles for morning, noon and bedtime jobs, and each tap sends a star, flower or moon into a jar with confetti and spoken praise. Each routine has its own look, and a grown-up area behind a press-and-hold lock lets a parent add, edit and order the tasks. Also known as a chore chart, routine chart or reward chart.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -299,6 +299,23 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .toast{position:fixed;left:50%;bottom:calc(var(--sab) + 26px);transform:translateX(-50%);background:#1c1c1e;color:#fff;border-radius:14px;padding:12px 18px;z-index:80;font:500 15px var(--ui);text-align:center;max-width:90vw}
 
 @media (prefers-reduced-motion:reduce){.twinkle{animation:none}}
+
+/* ===== welcome ===== */
+#welcome{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#FFF6E6,#FFE1CC);overflow:auto}
+.wCard{background:#fff;border-radius:40px;padding:34px 32px 26px;width:min(520px,100%);text-align:center;box-shadow:0 30px 70px rgba(150,90,40,.22);font-family:var(--kid);color:#2d2a26;-webkit-user-select:text;user-select:text}
+.wStar{width:96px;height:96px;margin:-82px auto 6px;animation:nextBob 2.4s ease-in-out infinite}
+.wStar svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px #F2A81D66)}
+.wCard h2{margin:0;font:700 clamp(30px,4.4vw,42px) var(--kid)}
+.wCard p{margin:4px 0 18px;font:600 22px var(--kid);opacity:.7}
+.wIn{display:block;width:100%;height:60px;border-radius:18px;border:0;background:#F6EFE4;font:600 24px var(--kid);text-align:center;margin-bottom:10px;color:#2d2a26}
+.wIn[dir=rtl]{font-family:"Baloo Bhaijaan 2",var(--kid);font-size:21px}
+.wLbl{font:600 16px var(--ui);color:#8e8e93;margin:14px 0 8px}
+.wSeg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#F6EFE4;border-radius:16px;padding:4px}
+.wSeg button{height:48px;border-radius:13px;font:600 18px var(--kid)}
+.wSeg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.wGo{margin:22px 0 12px;width:100%;height:66px;border-radius:33px;background:linear-gradient(180deg,#FFB35C,#FF8A3D);color:#fff;font:700 26px var(--kid);box-shadow:0 10px 22px -6px #FF8A3D99}
+.wCard small{display:block;font:500 14px var(--ui);color:#8e8e93}
+
 /* ===== v4: richer scenes ===== */
 body{--sky1:#FFF6E6;--sky2:#FFE7D4;--h1:#FFD9B8;--h2:#FFE6CC;--fill:#FFD54F}
 body[data-r=noon]{--sky1:#D6EEFF;--sky2:#F2FAFF;--h1:#A9DE95;--h2:#C9EDB8;--fill:#FF8FB8}
@@ -405,7 +422,7 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
 <div id="app">
   <header class="top">
     <div id="avatar">J</div>
-    <h1 id="hello">Good morning, John!</h1>
+    <h1 id="hello">Good morning!</h1>
     <div class="spacer"></div>
     <button id="bookBtn" aria-label="Sticker book">📖</button>
     <nav id="routines" aria-label="Routine">
@@ -463,12 +480,26 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
   </div>
 </div>
 
+<div id="welcome" hidden>
+  <div class="wCard">
+    <div class="wStar"><svg viewBox="-50 -50 100 100"><path d="M0,-48 L13.6,-17.4 46.6,-15.4 21,5.6 29.6,38.4 0,20.4 -29.6,38.4 -21,5.6 -46.6,-15.4 -13.6,-17.4Z" fill="#FFC93C" stroke="#F2A81D" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <h2>Welcome to Star Jar!</h2>
+    <p>Who is this jar for?</p>
+    <input class="wIn" id="wName" maxlength="20" placeholder="Child's name" autocomplete="off">
+    <input class="wIn" id="wNameAr" dir="rtl" maxlength="20" placeholder="الاسم بالعربي (اختياري)" autocomplete="off">
+    <div class="wLbl">Words on the tiles</div>
+    <div class="wSeg" id="wLang"><button data-l="en" class="on">English</button><button data-l="ar">العربية</button><button data-l="both">Both</button></div>
+    <button class="wGo" id="wGo">Let's start!</button>
+    <small>Everything stays on this iPad. You can change it later under Grown-ups.</small>
+  </div>
+</div>
+
 <div id="game" hidden><p id="gameTitle">Pop the balloons!</p><div id="gameField"></div></div>
 
 <div id="book" hidden>
   <div class="bookCard">
     <button class="bookClose" id="bookClose" aria-label="Close">✕</button>
-    <h2 id="bookTitle">John's stickers</h2>
+    <h2 id="bookTitle">Stickers</h2>
     <div class="week" id="week"></div>
     <div class="goal"><div class="goalbar"><i id="goalFill"></i></div><span class="gtext" id="goalText"></span><span class="gift" id="goalGift">🎁</span></div>
   </div>
@@ -502,13 +533,13 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
       <div class="field"><label for="tNoon">🌤️ Noon</label><select id="tNoon"></select></div>
       <div class="field"><label for="tBedtime">🌙 Bedtime</label><select id="tBedtime"></select></div>
     </div>
-    <p class="note">The board moves to each routine by itself. John can also tap the sun, cloud or moon at the top.</p>
+    <p class="note">The board moves to each routine by itself. Your child can also tap the sun, cloud or moon at the top.</p>
 
     <div class="sec">LANGUAGE</div>
     <div class="group">
       <div class="field"><label for="optShow">Words on the tiles</label><select id="optShow"><option value="en">English</option><option value="ar">العربية</option><option value="both">Both</option></select></div>
       <div class="field"><label for="optSpeak">Spoken language</label><select id="optSpeak"><option value="en">English</option><option value="ar">العربية</option></select></div>
-      <div class="field"><label for="kidNameAr">John's name in Arabic</label><input type="text" id="kidNameAr" dir="rtl" maxlength="20" autocomplete="off"></div>
+      <div class="field"><label for="kidNameAr">Name in Arabic</label><input type="text" id="kidNameAr" dir="rtl" maxlength="20" autocomplete="off"></div>
     </div>
     <p class="note">For a natural Arabic voice, download one in the iPad's Settings, under Accessibility, Spoken Content, Voices, Arabic, then pick it below.</p>
 
@@ -519,7 +550,7 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
       <div class="field"><label for="optPrizeAr">The surprise in Arabic</label><input type="text" id="optPrizeAr" dir="rtl" maxlength="40" placeholder="مشوار عالحديقة" autocomplete="off"></div>
       <div class="field"><label>Its picture</label><div class="chips" id="prizePics"></div></div>
     </div>
-    <p class="note">Each finished routine puts a sticker in John's book (the 📖 button). When he reaches the goal, the gift opens with your surprise. A new week starts every Sunday.</p>
+    <p class="note">Each finished routine puts a sticker in the book (the 📖 button). When he reaches the goal, the gift opens with your surprise. A new week starts every Sunday.</p>
 
     <div class="sec">CHILD</div>
     <div class="group">
@@ -546,7 +577,7 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
 
     <div class="sec">YOUR VOICE</div>
     <div class="group" id="momBox"></div>
-    <p class="note">Record up to three short cheers, like "Yaaay John, well done habibi!". Star Jar plays one of them each time he ticks a task, unless that task has its own recording. Nothing leaves this iPad.</p>
+    <p class="note">Record up to three short cheers, like "Yaaay, well done habibi!". Star Jar plays one of them each time he ticks a task, unless that task has its own recording. Nothing leaves this iPad.</p>
 
     <div class="sec">TODAY</div>
     <div class="group">
@@ -681,7 +712,7 @@ const starter = () => STARTER.map(([routine, art, emoji, name, say, name_ar, say
 const DEF_SETTINGS = () => ({sound:true, voice:true, voiceURI:'', voiceAr:'', starts:{morning:5, noon:11, bedtime:17},
   show:'en', speak:'en', guide:true, buddy:true, game:true, goal:15, prize:'', prize_ar:'', prizePic:'🎁'});
 
-function fresh(){ return {v:3, child:{name:'John', name_ar:'جون', photo:null}, settings:DEF_SETTINGS(), tasks:starter(), ticks:{day:'', done:[]}, history:{}, prizeWeek:''}; }
+function fresh(){ return {v:3, child:{name:'', name_ar:'', photo:null}, settings:DEF_SETTINGS(), tasks:starter(), ticks:{day:'', done:[]}, history:{}, prizeWeek:'', welcomed:false}; }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
 if (!S || typeof S !== 'object') S = fresh();
@@ -710,7 +741,8 @@ if (S.v === 2){
 }
 S.settings = Object.assign(DEF_SETTINGS(), S.settings || {});
 S.settings.starts = Object.assign({morning:5, noon:11, bedtime:17}, S.settings.starts || {});
-S.child = Object.assign({name:'John', name_ar:'جون', photo:null}, S.child || {});
+S.child = Object.assign({name:'', name_ar:'', photo:null}, S.child || {});
+if (S.welcomed === undefined) S.welcomed = true;
 if (!Array.isArray(S.tasks)) S.tasks = starter();
 if (!S.ticks || !Array.isArray(S.ticks.done)) S.ticks = {day:'', done:[]};
 if (!S.history || typeof S.history !== 'object') S.history = {};
@@ -953,7 +985,7 @@ function hearts(){
       {transform:`translate(${x + (Math.random() - .5) * 70}px,${y - 140}px) scale(.8)`, opacity:0}], {duration:1300 + i * 150, delay:i * 110, easing:'ease-out', fill:'both'}).finished.then(() => h.remove());
   }
 }
-function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('gate').hidden; }
+function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('gate').hidden || !$('welcome').hidden; }
 function buddyIdle(){
   setTimeout(buddyIdle, 7000 + Math.random() * 6000);
   if (!buddy || buddy.hidden || document.hidden || overlayOpen() || Date.now() < busyUntil || talkN || reduce) return;
@@ -1386,7 +1418,7 @@ $('testVoice').onclick = () => speak(`Yay, ${nameOf('en')}! Look at those shiny 
 $('testVoiceAr').onclick = () => { if (!VOICES.ar.length){ toast('Download an Arabic voice in the iPad settings first.'); return; } speak(`برافو يا ${nameOf('ar')}! سنانك بتلمع. أنا فخورة فيك كتير.`, {force:true, calm:false, lang:'ar'}); };
 $('clearToday').onclick = () => ask(`Untick the ${ROUTINES[PR].label.toLowerCase()} routine?`, 'Its jar goes back to empty for today.', () => {
   const ids = new Set(S.tasks.filter(t => t.routine === PR).map(t => t.id)); S.ticks.done = S.ticks.done.filter(x => !ids.has(x)); save(); renderTasks(); });
-$('resetAll').onclick = () => ask('Go back to the starter tasks?', 'All tasks, task photos and your recordings are replaced with the starter set. John\u2019s name, photo and stickers stay.', async () => {
+$('resetAll').onclick = () => ask('Go back to the starter tasks?', 'All tasks, task photos and your recordings are replaced with the starter set. Your child\u2019s name, photo and stickers stay.', async () => {
   for (const k of [...clips]) if (!k.startsWith('gen:')){ await VDB.del(k); clips.delete(k); }
   S.tasks = starter(); S.ticks = {day:dayKey(), done:[]}; save(); renderParent(); });
 function ask(title, text, yes){ $('cTitle').textContent = title; $('cText').textContent = text; $('confirmBox').hidden = false;
@@ -1449,7 +1481,7 @@ $('eDelete').onclick = () => ask(`Delete \u201c${editing.name}\u201d?`, 'This re
   for (const kind of ['name','cheer']){ await VDB.del(editing.id + ':' + kind); clips.delete(editing.id + ':' + kind); }
   save(); $('sheet').hidden = true; renderTasks(); });
 
-const REC_TEXT = {name:['Say the task name','Like "Brush teeth"'], cheer:['Say the praise','Like "Yay John, shiny teeth!"']};
+const REC_TEXT = {name:['Say the task name','Like "Brush teeth"'], cheer:['Say the praise','Like "Yay, shiny teeth!"']};
 function hasClip(kind){ return !rec[kind].del && !!(rec[kind].blob || (editing && clips.has(D.id + ':' + kind))); }
 function recUI(active){
   if (!canRec){ $('voiceBoxes').innerHTML = `<div class="voicebox"><span class="vt"><small>Recording works when Star Jar is opened from the iPad home screen.</small></span></div>`; return; }
@@ -1475,13 +1507,26 @@ $('voiceBoxes').onclick = async e => {
 };
 function stopRec(){ if (mediaRec && mediaRec.state === 'recording') mediaRec.stop(); }
 
+/* ================= welcome (new iPad) ================= */
+function welcome(){
+  const w = $('welcome'); let lang = 'en'; w.hidden = false;
+  $('wLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; $('wLang').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('wGo').onclick = () => {
+    ac(); S.child.name = $('wName').value.trim(); S.child.name_ar = $('wNameAr').value.trim();
+    S.settings.show = lang; S.settings.speak = lang === 'ar' ? 'ar' : 'en'; S.welcomed = true; save();
+    anim(w, [{opacity:1},{opacity:0}], {duration:350}).finished.then(() => { w.hidden = true; });
+    renderHeader(); renderBoard(); SFX.magic(); buddyDo('wave', 1900); speak(TT().hello[R](nameOf()), {force:true});
+    const h = $('hello').getBoundingClientRect(); burst(h.left + 120, h.top + 30, 60, 1);
+  };
+}
+
 /* ================= boot ================= */
 function makeNight(){ let h = ''; for (let i = 0; i < 26; i++) h += `<i class="twinkle" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 70).toFixed(1)}%;animation-delay:${(Math.random() * 3).toFixed(2)}s"></i>`; $('night').insertAdjacentHTML('beforeend', h); }
-function boot(){ rollDay(); sizeFx(); makeNight(); renderHeader(); renderBoard(); }
+function boot(){ rollDay(); sizeFx(); makeNight(); renderHeader(); renderBoard(); if (!S.welcomed) welcome(); }
 let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeFx(); renderBoard(); }, 120); });
 function heartbeat(){
-  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden) return;
+  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('welcome').hidden) return;
   const dayChanged = rollDay(), a = autoRoutine();
   if (a !== lastAuto){ lastAuto = a; if (Date.now() - manualAt > 20 * 60e3){ setRoutine(a); return; } }
   if (dayChanged) renderBoard();
