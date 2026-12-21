@@ -1278,15 +1278,16 @@ async function loadClips(){
 /* ================= time ================= */
 const pad = n => String(n).padStart(2, '0');
 const keyOf = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const logicalDate = () => new Date(Date.now() - 3 * 3600e3);
+// a new day starts at midnight
+const logicalDate = () => new Date();
 const dayKey = () => keyOf(logicalDate());
 function weekDays(){ const d = logicalDate(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return keyOf(x); }); }
 function autoRoutine(){
   const h = new Date().getHours(), s = S.settings.starts;
   if (h >= s.bedtime) return 'bedtime';
   if (h >= s.noon) return 'noon';
-  if (h >= s.morning) return 'morning';
-  return 'bedtime';
+  // after midnight it is already the new day, so the board starts on its morning routine
+  return 'morning';
 }
 let R = autoRoutine(), manualAt = 0, lastAuto = R;
 function logDay(){ if (!S.ticks.day) return; S.log = S.log || {}; S.log[S.ticks.day] = {d:[...S.ticks.done], s:S.tasks.filter(t => t.on).map(t => t.id)}; }
@@ -1636,7 +1637,7 @@ function loadSlices(kind){
       e => { diag('buf ' + kind + ' failed ' + e); delete sliceTry[kind]; try { narrAudio(kind + '@0-0').load(); } catch(x){} return null; });
 }
 function voiceState(){ const k = buddyKind(); if (k === 'paw' || !BUDDY_NARR[k]) return ''; return [k, k + 'T'].every(x => sliceBuf[x]) ? 'ready' : 'loading'; }
-function verNote(){ const n = $('verNote'); if (n){ const v = voiceState(); n.textContent = 'Star Jar version 38' + (v ? ` · ${BUDDIES[buddyKind()].name}'s voice: ${v}` : ''); } }
+function verNote(){ const n = $('verNote'); if (n){ const v = voiceState(); n.textContent = 'Star Jar version 39' + (v ? ` · ${BUDDIES[buddyKind()].name}'s voice: ${v}` : ''); } }
 function diag(t){ if (/diag/.test(location.search)){ const d = $('diagOut') || Object.assign(document.body.appendChild(document.createElement('pre')), {id:'diagOut'}); d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;background:#fff;font:12px monospace;padding:6px;max-width:60vw;white-space:pre-wrap'; d.textContent += t + '\n'; } }
 let sliceSrc = null;
 async function playSlice(id, seq){
