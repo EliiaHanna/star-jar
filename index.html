@@ -333,6 +333,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .srow:last-child{border-bottom:0}
 .srow .item{position:relative;z-index:1;background:#fff;border-bottom:0;touch-action:pan-y;will-change:transform}
 .srow .sact{position:absolute;right:0;top:0;bottom:0;display:flex}
+.srow .sact{visibility:hidden}.srow.sw .sact{visibility:visible}
 .sa{width:92px;color:#fff;font:600 16px var(--ui)}
 .sa.hide{background:#FF9500}.sa.show{background:#34C759}.sa.del{background:#FF3B30}
 .grip{width:44px;height:44px;display:grid;place-items:center;flex:none;touch-action:none;cursor:grab}
@@ -1511,7 +1512,7 @@ function renderParent(){
 function openParent(){ PR = R; loadVoices(); renderParent(); $('parent').hidden = false; $('parent').scrollTop = 0; }
 $('pDone').onclick = () => { $('parent').hidden = true; rollDay(); renderHeader(); renderBoard(); };
 $('pTabs').onclick = e => { const b = e.target.closest('[data-r]'); if (b){ PR = b.dataset.r; renderTasks(); } };
-function closeRow(r){ if (!r) return; const it = r.querySelector('.item'); it.style.transition = 'transform .28s cubic-bezier(.2,.9,.3,1)'; it.style.transform = ''; if (openRow === r) openRow = null; }
+function closeRow(r){ if (!r) return; const it = r.querySelector('.item'); it.style.transition = 'transform .28s cubic-bezier(.2,.9,.3,1)'; it.style.transform = ''; setTimeout(() => { if (openRow !== r) r.classList.remove('sw'); }, 300); if (openRow === r) openRow = null; }
 function collapse(r, then){ const h = r.offsetHeight; r.style.height = h + 'px'; r.style.overflow = 'hidden';
   anim(r, [{height:h + 'px', opacity:1},{height:'0px', opacity:0}], {duration:260, easing:'ease-in'}).finished.then(then); }
 $('taskList').addEventListener('click', e => {
@@ -1545,7 +1546,7 @@ addEventListener('pointermove', e => {
   if (!sw) return;
   const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw.dx = dx;
   if (!sw.on){ if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ clearTimeout(sw.row._lp); sw = null; return; }
-    if (Math.abs(dx) > 10){ sw.on = true; clearTimeout(sw.row._lp); if (openRow && openRow !== sw.row) closeRow(openRow); sw.it.style.transition = 'none'; } else return; }
+    if (Math.abs(dx) > 10){ sw.on = true; sw.row.classList.add('sw'); clearTimeout(sw.row._lp); if (openRow && openRow !== sw.row) closeRow(openRow); sw.it.style.transition = 'none'; } else return; }
   const w = sw.row.querySelector('.sact').offsetWidth, x = Math.min(0, Math.max(-w - 40, sw.base + dx));
   sw.it.style.transform = `translateX(${x}px)`;
 }, {passive:true});
@@ -1567,10 +1568,13 @@ function startDrag(row, e){
 }
 function moveDrag(e){
   const {row, list} = dr, want = dr.start + (e.clientY - dr.y0), mid = want + row.offsetHeight / 2;
-  const rows = [...list.children], i = rows.indexOf(row), prev = rows[i - 1], next = rows[i + 1];
   const flip = (el, before) => anim(el, [{transform:`translateY(${before - el.offsetTop}px)`},{transform:'translateY(0)'}], {duration:180, easing:'ease-out'});
-  if (next && mid > next.offsetTop + next.offsetHeight / 2){ const b = next.offsetTop; list.insertBefore(next, row); flip(next, b); }
-  else if (prev && mid < prev.offsetTop + prev.offsetHeight / 2){ const b = prev.offsetTop; list.insertBefore(row, prev); flip(prev, b); }
+  for (let guard = 0; guard < 30; guard++){
+    const next = row.nextElementSibling, prev = row.previousElementSibling;
+    if (next && mid > next.offsetTop + next.offsetHeight / 2){ const b = next.offsetTop; list.insertBefore(next, row); flip(next, b); }
+    else if (prev && mid < prev.offsetTop + prev.offsetHeight / 2){ const b = prev.offsetTop; list.insertBefore(row, prev); flip(prev, b); }
+    else break;
+  }
   row.style.setProperty('--dy', (want - row.offsetTop) + 'px');
 }
 function endDrag(){
