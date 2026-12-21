@@ -21,7 +21,7 @@
   --kid:"Fredoka","Baloo Bhaijaan 2",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
   --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --blue:#0A84FF;--green:#22B573;
-  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sat:max(env(safe-area-inset-top,0px),20px);--sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 }
 body{--page:#FFF7EC;--blob1:#FFE3D3;--blob2:#DFF3EA;--ink:#2d2a26;--tileInk:#2d2a26;--plate:#ffffffc4;
@@ -505,6 +505,12 @@ body[data-r=bedtime] .buddyParty .pa-dance{opacity:0}body[data-r=bedtime] .buddy
 html{transition:background-color .6s}
 html:fullscreen,html:-webkit-full-screen{width:100%!important;height:100%!important;overflow:hidden}
 html:fullscreen body,html:-webkit-full-screen body{height:100%}
+/* home-screen app on iPad: some versions report a viewport that stops short of the bottom edge.
+   --fullH is the real screen height, so the scene and the board reach the bottom. */
+html,body{min-height:var(--fullH,100%)}
+#scene{bottom:auto!important;height:max(100%,var(--fullH,100%))}
+#app{bottom:auto!important;height:max(100%,var(--fullH,100%))}
+body.artSky{background:transparent}
 </style>
 </head>
 <body data-r="morning">
@@ -1877,6 +1883,16 @@ function welcome(){
   };
 }
 
+/* real screen height (see --fullH in the styles) */
+function fitScreen(){
+  const land = innerWidth > innerHeight, sw = screen.width || 0, sh = screen.height || 0;
+  const H = land ? Math.min(sw, sh) : Math.max(sw, sh);
+  const vv = window.visualViewport ? visualViewport.height : 0;
+  const h = Math.max(innerHeight, vv, document.documentElement.clientHeight, H && Math.abs(H - innerHeight) < 120 ? H : 0);
+  document.documentElement.style.setProperty('--fullH', h + 'px');
+}
+fitScreen(); addEventListener('resize', fitScreen); addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
+
 /* ================= full screen ================= */
 function goFull(){
   if (!S.settings.full) return;
@@ -1889,7 +1905,7 @@ function goFull(){
   } catch(e){}
 }
 addEventListener('pointerup', () => goFull(), {passive:true});
-['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { paintRoot(); setTimeout(() => { sizeFx(); renderBoard(); }, 120); }));
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { fitScreen(); paintRoot(); setTimeout(() => { sizeFx(); renderBoard(); }, 120); }));
 
 /* ================= backup and restore ================= */
 const blobToData = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
