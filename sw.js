@@ -1,5 +1,5 @@
 // Star Jar offline cache. Bump VERSION when the app files change.
-const VERSION = 'starjar-v34';
+const VERSION = 'starjar-v35';
 const ART = ["https://cdn.creativeclaw.co/u/0ce28643/images/45ebbe6d-4f99-4bb5-b531-77f1cc68b267.jpg", "https://cdn.creativeclaw.co/u/0ce28643/images/a5d7527b-410e-491b-8b80-7d0f76470d8f.jpg", "https://cdn.creativeclaw.co/u/0ce28643/images/22246f37-04fb-4584-8efe-a6a2c1de48bf.jpg"];
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
