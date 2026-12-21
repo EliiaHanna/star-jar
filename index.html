@@ -329,7 +329,7 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 @keyframes pawDust{0%{opacity:.9;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-14px) scale(1.4)}}
 
 /* ===== grown-up list: swipe + drag ===== */
-.srow{position:relative;background:#fff;border-bottom:1px solid #e5e5ea;transform:translateY(var(--dy,0px));transition:box-shadow .2s,scale .2s}
+.srow{position:relative;background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-bottom:1px solid #e5e5ea;transform:translateY(var(--dy,0px));transition:box-shadow .2s,scale .2s}
 .srow:last-child{border-bottom:0}
 .srow .item{position:relative;z-index:1;background:#fff;border-bottom:0;touch-action:pan-y;will-change:transform}
 .srow .sact{position:absolute;right:0;top:0;bottom:0;display:flex}
@@ -1536,7 +1536,7 @@ $('taskList').addEventListener('click', e => {
 let sw = null, dr = null;
 $('taskList').addEventListener('pointerdown', e => {
   const row = e.target.closest('.srow'); if (!row || e.target.closest('.sact')) return;
-  if (e.target.closest('[data-grip]')) return startDrag(row, e);
+  if (e.target.closest('[data-grip]')){ e.preventDefault(); return startDrag(row, e); }
   const it = row.querySelector('.item');
   sw = {row, it, x:e.clientX, y:e.clientY, base:openRow === row ? -row.querySelector('.sact').offsetWidth : 0, dx:0, on:false, id:e.pointerId};
   row._lp = setTimeout(() => { if (sw && !sw.on && Math.abs(sw.dx) < 6 && !row.classList.contains('hid')){ const ev = {clientY:sw.y, pointerId:sw.id}; sw = null; startDrag(row, ev); } }, 450);
@@ -1563,7 +1563,7 @@ addEventListener('pointerup', endSwipe); addEventListener('pointercancel', endSw
 function startDrag(row, e){
   if (openRow) closeRow(openRow);
   dr = {row, list:$('onList'), y0:e.clientY, start:row.offsetTop};
-  row.classList.remove('settle'); row.classList.add('lifted');
+  row.classList.remove('settle'); row.classList.add('lifted'); try { getSelection().removeAllRanges(); } catch(err){}
   try { navigator.vibrate && navigator.vibrate(10); } catch(err){}
 }
 function moveDrag(e){
