@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Star Jar">
 <meta name="theme-color" content="#FFF7EC">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="https://cdn.creativeclaw.co/u/0ce28643/images/18a63a95-aefa-4d12-9cda-4e5b43d6203d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -461,12 +461,51 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
 .momrow .vt{flex:1;min-width:140px}.momrow .vt b{display:block;font-size:16px}.momrow .vt small{color:#6e6e73}
 @media (prefers-reduced-motion:reduce){.sun .rays,.cloud.drift,.shoot,#glass .fill::before{animation:none}}
 
+/* ===== v5: painted Paw and painted skies ===== */
+#scene .scn{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:center bottom/cover no-repeat}
+body.artSky[data-r=morning] .scn-morning,body.artSky[data-r=noon] .scn-noon,body.artSky[data-r=bedtime] .scn-bedtime{opacity:1}
+body.artSky #scene .deco,body.artSky #scene .hills,body.artSky #scene .blob{opacity:0!important}
+.pawArt{display:none;position:absolute;left:-30%;right:-30%;bottom:-6%;aspect-ratio:1;pointer-events:none;transform-origin:50% 92%}
+body.artPaw #buddy>svg,body.artPaw .buddyParty>svg{display:none}
+body.artPaw .pawArt{display:block}
+.pa{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 6px 6px rgba(40,30,60,.18))}
+#buddy .pa-idle{opacity:1}
+#buddy.cheer .pa-idle,#buddy.hop .pa-idle,#buddy.dance .pa-idle,#buddy.wave .pa-idle,#buddy.run .pa-idle,#buddy.squish .pa-idle{opacity:0}
+#buddy.cheer .pa-cheer,#buddy.squish .pa-cheer,#buddy.hop .pa-dance,#buddy.dance .pa-dance,#buddy.wave .pa-wave,#buddy.run .pa-run{opacity:1}
+body[data-r=bedtime] #buddy .pa{opacity:0!important}body[data-r=bedtime] #buddy .pa-sleep{opacity:1!important}
+#buddy .pawArt{animation:paBob 2.8s ease-in-out infinite}
+body[data-r=bedtime] #buddy .pawArt{animation:paBreathe 4.2s ease-in-out infinite}
+#buddy.cheer .pawArt,#buddy.hop .pawArt{animation:paJump .65s cubic-bezier(.3,1.4,.5,1) 2}
+#buddy.dance .pawArt{animation:paDance .9s ease-in-out infinite}
+#buddy.run .pawArt{animation:paGallop .36s ease-in-out infinite}
+#buddy.wave .pawArt{animation:paTilt .9s ease-in-out 2}
+#buddy.wiggle .pawArt{animation:paWiggle .4s ease-in-out 3}
+#buddy.squish .pawArt{animation:paSquish .5s cubic-bezier(.3,1.6,.5,1)}
+#buddy.yawn .pawArt{animation:paBreathe 1s ease-in-out 2}
+#buddy.talk:not(.run):not(.cheer):not(.hop):not(.dance) .pawArt{animation:paTalk .32s ease-in-out infinite}
+.buddyParty .pawArt{left:-10%;right:-10%;bottom:-4%}
+.buddyParty .pa-dance{opacity:1}
+body[data-r=bedtime] .buddyParty .pa-dance{opacity:0}body[data-r=bedtime] .buddyParty .pa-sleep{opacity:1}
+.dash .pa{opacity:0!important}.dash .pa-run{opacity:1!important}
+.dash .pawArt{transform:scaleX(-1);animation:none}
+.dash .pa-run{animation:paGallop .3s ease-in-out infinite}
+@keyframes paBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.01,.99)}}
+@keyframes paBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.985)}}
+@keyframes paJump{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-26px) scale(.96,1.05)}85%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes paDance{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes paGallop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes paTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
+@keyframes paWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes paSquish{0%{transform:scale(1)}35%{transform:scale(1.16,.82)}70%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
+@keyframes paTalk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.015,.99)}}
+@media (prefers-reduced-motion:reduce){.pawArt,.pa{animation:none!important}}
 </style>
 </head>
 <body data-r="morning">
 <div id="scene">
   <div class="sky sk-morning"></div><div class="sky sk-noon"></div><div class="sky sk-bedtime"></div>
   <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="scn scn-morning"></div><div class="scn scn-noon"></div><div class="scn scn-bedtime"></div>
   <div class="deco d-morning"><div class="sun"><i class="rays"></i></div><div class="cloud drift c3"></div></div>
   <div class="deco d-noon"><div class="sunSmall"></div><div class="cloud drift c1"></div><div class="cloud drift c2"></div><div class="cloud drift c4"></div></div>
   <div class="deco d-bedtime" id="night"><div class="moon"></div><i class="shoot"></i></div>
@@ -495,7 +534,7 @@ body[data-r=noon] #game{background:linear-gradient(180deg,#D6EEFFee,#F4FBFFee)}
     <aside id="jarWrap">
       <div class="jar" id="jar"><div class="lid"></div><div id="glass"></div></div>
       <div id="pips"></div>
-      <div id="buddy" aria-label="Buddy"><svg viewBox="0 0 120 130">
+      <div id="buddy" aria-label="Buddy"><div class="pawArt" aria-hidden="true"><img class="pa pa-idle" alt="" draggable="false"><img class="pa pa-cheer" alt="" draggable="false"><img class="pa pa-run" alt="" draggable="false"><img class="pa pa-wave" alt="" draggable="false"><img class="pa pa-dance" alt="" draggable="false"><img class="pa pa-sleep" alt="" draggable="false"></div><svg viewBox="0 0 120 130">
         <ellipse cx="60" cy="125" rx="36" ry="5" fill="#000" opacity=".12"/>
         <g class="bob">
           <path class="mane tail" d="M86 96 Q110 84 107 110 Q102 101 95 104 Q101 113 92 118 Q90 107 84 104Z"/>
@@ -1339,6 +1378,26 @@ function pawDash(then){
     {duration:1500, easing:'ease-in-out', fill:'forwards'}).finished.then(() => { d.remove(); buddy.style.visibility = ''; then(); });
   let n = 0; const dust = setInterval(() => { if (!d.isConnected || ++n > 14){ clearInterval(dust); return; } const r = d.getBoundingClientRect(); trail(r.left + r.width * .7, r.bottom - 10); }, 90);
 }
+
+/* ================= v5: painted art (falls back to the drawn Paw and skies if it can't load) ================= */
+const ART_CDN = 'https://cdn.creativeclaw.co/u/0ce28643/images/';
+const PAW_ART = {'idle': '5a314527-73d2-4053-be2c-cb05d069fb40.png', 'cheer': '46b4dff5-a93f-4ff1-9e2d-c1d4b9fcf6cb.png', 'run': '002c127d-9880-41c0-a4f4-e737f9a57278.png', 'wave': '8bad9a29-82e2-4e89-b379-0c6cb1ee6ab8.png', 'dance': 'e87846a0-aabc-4f4f-b089-47c75c401cea.png', 'sleep': 'ed064e51-b075-4fed-84e7-253cfd9abfc0.png'};
+const SKY_ART = {'morning': '45ebbe6d-4f99-4bb5-b531-77f1cc68b267.jpg', 'noon': 'a5d7527b-410e-491b-8b80-7d0f76470d8f.jpg', 'bedtime': '22246f37-04fb-4584-8efe-a6a2c1de48bf.jpg'};
+(function loadArt(){
+  const load = u => new Promise(ok => { const im = new Image(); im.onload = () => ok(im.naturalWidth > 0); im.onerror = () => ok(false); im.src = u; });
+  const pawKeys = Object.keys(PAW_ART);
+  Promise.all(pawKeys.map(k => load(ART_CDN + PAW_ART[k]))).then(oks => {
+    if (!oks.every(Boolean)) return;
+    document.querySelectorAll('#buddy .pa').forEach(img => { const k = [...img.classList].find(c => c.startsWith('pa-')).slice(3); img.src = ART_CDN + PAW_ART[k]; });
+    document.body.classList.add('artPaw');
+  });
+  const sk = Object.keys(SKY_ART);
+  Promise.all(sk.map(k => load(ART_CDN + SKY_ART[k]))).then(oks => {
+    if (!oks.every(Boolean)) return;
+    sk.forEach(k => { const el = document.querySelector('.scn-' + k); if (el) el.style.backgroundImage = `url("${ART_CDN + SKY_ART[k]}")`; });
+    document.body.classList.add('artSky');
+  });
+})();
 
 /* ================= stickers and weekly surprise ================= */
 function awardSticker(){
