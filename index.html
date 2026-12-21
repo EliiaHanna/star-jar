@@ -354,6 +354,69 @@ body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 .dash .armL{animation:pawLegA .18s ease-in-out infinite alternate}.dash .armR{animation:pawLegA .18s ease-in-out infinite alternate-reverse}
 .dash .bob{animation:pawGallop .36s ease-in-out infinite}
 .dash .open{opacity:1}.dash .tail{transform-box:fill-box;transform-origin:0 30%;animation:tailSwish .36s ease-in-out infinite}
+
+/* ===== profiles ===== */
+#avWrap{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.multi #avatar{box-shadow:0 0 0 4px var(--kidc,#FF8A3D),0 6px 16px rgba(0,0,0,.18)}
+#avSwap{position:absolute;right:-7px;bottom:-5px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:swapWig 5s ease-in-out infinite}
+#avSwap svg{width:18px;height:18px}
+@keyframes swapWig{0%,86%,100%{transform:rotate(0) scale(1)}90%{transform:rotate(-18deg) scale(1.15)}94%{transform:rotate(14deg) scale(1.1)}}
+#who{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;overflow:hidden;color:#fff;font-family:var(--kid);
+  background:radial-gradient(130% 100% at 50% 0%,#6C5CE7 0%,#3A2F8F 45%,#171339 100%)}
+.whoSky{position:absolute;inset:0;pointer-events:none}
+.whoSky i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:whoTw 3s ease-in-out infinite}
+.whoSky b{position:absolute;bottom:-90px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffffff70,#ffffff14 55%,#ffffff05);border:1.5px solid #ffffff35;animation:whoRise linear infinite}
+@keyframes whoTw{0%,100%{opacity:.12;transform:scale(.5)}50%{opacity:.95;transform:scale(1.1)}}
+@keyframes whoRise{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-60vh) translateX(26px)}to{transform:translateY(-125vh) translateX(-10px)}}
+#whoTitle{position:relative;margin:0;font:700 clamp(36px,5.4vw,60px)/1.1 var(--kid);text-shadow:0 6px 24px #0007;text-align:center;padding:0 20px}
+#whoTitle span{display:inline-block;animation:whoWave 2.6s ease-in-out infinite}
+@keyframes whoWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.whoX{position:absolute;top:calc(var(--sat) + 18px);right:calc(var(--sar) + 22px);width:56px;height:56px;border-radius:50%;background:#ffffff22;color:#fff;font:700 24px var(--ui);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.whoRow{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(26px,5vw,70px);padding:0 4vw;max-width:1180px}
+.kid{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;background:none;color:#fff;font-family:var(--kid);-webkit-tap-highlight-color:transparent;--c:#FF8A3D}
+.kid .orb{position:relative;width:clamp(132px,17vw,196px);aspect-ratio:1;animation:kidBob 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.kid .halo{position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,var(--c),#ffffffcc,var(--c),#ffffff66,var(--c));animation:spin 5s linear infinite;opacity:.95}
+.kid .glow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent) 0,transparent 68%);opacity:.75;animation:glowP 2.4s ease-in-out infinite}
+.kid .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid #fff;display:grid;place-items:center;font:700 clamp(60px,8vw,92px) var(--kid);color:#fff;text-shadow:0 4px 12px #0003;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 70%);box-shadow:0 20px 44px -12px #000c,inset 0 -12px 24px #0002}
+.kid .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kid .face::after{content:"";position:absolute;left:15%;top:7%;width:42%;height:24%;border-radius:50%;background:linear-gradient(#ffffffa0,#fff0);transform:rotate(-22deg);pointer-events:none}
+.kid .pal{position:absolute;right:-24%;bottom:-10%;width:58%;height:auto;overflow:visible;filter:drop-shadow(0 8px 10px #0006);transform-origin:50% 100%;animation:palPeek 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.kid img.pal{width:64%;right:-30%;bottom:-14%}
+.kid .nm{font:700 clamp(28px,3.2vw,40px)/1 var(--kid);text-shadow:0 3px 12px #0008;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kid .prog{display:flex;gap:6px;min-height:14px}
+.kid .prog i{width:14px;height:14px;border-radius:50%;background:#ffffff38}
+.kid .prog i.f{background:#FFD15C;box-shadow:0 0 10px #FFD15C}
+.kid .now{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#fff;color:#3A2F8F;font:700 15px var(--ui);padding:5px 12px;border-radius:20px;box-shadow:0 4px 12px #0004;white-space:nowrap;z-index:2}
+.kid .lids,.kid .cap,.kid .zz,.kid .open,.kid .dust{display:none}
+.kid .coat{fill:#fff;stroke:#D3D9E8;stroke-width:2}.kid .coatF{fill:#fff}.kid .coat2{fill:#E7EBF5}.kid .mane{fill:#FF8A3D}.kid .mane2{fill:#FFB35C}
+.kid:active .orb{transform:scale(.94)}
+@keyframes kidBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes palPeek{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+@keyframes glowP{0%,100%{transform:scale(.95);opacity:.55}50%{transform:scale(1.08);opacity:.9}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.whoSpark{position:absolute;width:14px;height:14px;pointer-events:none;z-index:3}
+.whoSpark svg{width:100%;height:100%}
+#iris{position:fixed;inset:0;z-index:82;display:grid;place-items:center;align-content:center;gap:20px;pointer-events:none;color:#fff;font-family:var(--kid);
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c,#FF8A3D) 55%,#fff),var(--c,#FF8A3D) 60%,color-mix(in srgb,var(--c,#FF8A3D) 70%,#000))}
+#iris .irisAv{width:clamp(170px,24vw,250px);aspect-ratio:1;border-radius:50%;border:8px solid #fff;overflow:hidden;display:grid;place-items:center;position:relative;
+  font:700 clamp(84px,11vw,120px) var(--kid);color:var(--c,#FF8A3D);background:#fff;box-shadow:0 26px 60px -14px #0008}
+#iris .irisAv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#iris .irisName{font:700 clamp(40px,6vw,66px) var(--kid);text-shadow:0 6px 20px #0005;text-align:center;padding:0 20px}
+#iris .ring{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:6px solid #fff;opacity:0}
+.kidRow .kAv{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;font:700 22px var(--kid);color:#fff;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.kidRow .kAv img{width:100%;height:100%;object-fit:cover}
+.kidRow label{flex:1}
+.kidRow .cur{font:600 14px var(--ui);color:#8e8e93;padding:0 6px}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols button{width:38px;height:38px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px #e5e5ea}
+.cols button.on{box-shadow:0 0 0 3px var(--c);transform:scale(1.08)}
+.wCols{justify-content:center}
+.wPal{justify-content:center;padding:4px 0 0}
+.wPal button{width:78px;background:#F6EFE4}
+.wPal button.on{background:#FFF3E8}
+.wBack{display:block;margin:0 auto 10px;font:600 17px var(--ui);color:#8e8e93;background:none}
+
 /* ===== welcome ===== */
 #welcome{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#FFF6E6,#FFE1CC);overflow:auto}
 .wCard{background:#fff;border-radius:40px;padding:34px 32px 26px;width:min(520px,100%);text-align:center;box-shadow:0 30px 70px rgba(150,90,40,.22);font-family:var(--kid);color:#2d2a26;-webkit-user-select:text;user-select:text}
@@ -588,7 +651,7 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
 </div>
 <div id="app">
   <header class="top">
-    <div id="avatar">J</div>
+    <div id="avWrap" role="button" aria-label="Switch child"><div id="avatar">J</div><span id="avSwap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#7B6CF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg></span></div>
     <h1 id="hello">Good morning!</h1>
     <div class="spacer"></div>
     <button id="bookBtn" aria-label="Sticker book">📖</button>
@@ -662,13 +725,26 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
     <p>Who is this jar for?</p>
     <input class="wIn" id="wName" maxlength="20" placeholder="Child's name" autocomplete="off">
     <input class="wIn" id="wNameAr" dir="rtl" maxlength="20" placeholder="الاسم بالعربي (اختياري)" autocomplete="off">
+    <div class="wLbl" id="wColLbl">Favourite colour</div>
+    <div class="cols wCols" id="wCols"></div>
+    <div class="wLbl">Pick a buddy</div>
+    <div class="pickRow wPal" id="wPal"></div>
     <div class="wLbl">Words on the tiles</div>
     <div class="wSeg" id="wLang"><button data-l="en" class="on">English</button><button data-l="ar">العربية</button><button data-l="both">Both</button></div>
     <button class="wGo" id="wGo">Let's start!</button>
+    <button class="wBack" id="wBack" hidden>Cancel</button>
     <small>Everything stays on this iPad. You can change it later under Grown-ups.</small>
     <label class="wRestore">Have a backup file? Restore it<input type="file" accept=".json,application/json" class="bkIn"></label>
   </div>
 </div>
+
+<div id="who" hidden>
+  <div class="whoSky" id="whoSky"></div>
+  <button class="whoX" id="whoX" aria-label="Close">✕</button>
+  <h2 id="whoTitle"></h2>
+  <div class="whoRow" id="whoRow"></div>
+</div>
+<div id="iris" hidden><div class="irisAv" id="irisAv"></div><div class="irisName" id="irisName"></div></div>
 
 <div id="game" hidden><p id="gameTitle">Pop the balloons!</p><div id="gameField"></div></div>
 
@@ -728,7 +804,15 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
     </div>
     <p class="note">Each finished routine puts a sticker in the book (the 📖 button). When he reaches the goal, the gift opens with your surprise. A new week starts every Sunday.</p>
 
-    <div class="sec">CHILD</div>
+    <div class="sec">CHILDREN</div>
+    <div class="group">
+      <div id="kidsList"></div>
+      <div class="field"><label>Add another child</label><button class="btn" id="kidAdd">+ Add a child</button></div>
+      <div class="field"><label for="optSwap">Children can switch by tapping their picture</label><span class="switch"><input type="checkbox" id="optSwap"><span></span></span></div>
+    </div>
+    <p class="note">Each child gets their own tasks, stickers, buddy, background and recordings. Tap the picture at the top left of the board to switch.</p>
+
+    <div class="sec">THIS CHILD</div>
     <div class="group">
       <div class="field"><label for="kidName">Name</label><input type="text" id="kidName" maxlength="20" autocomplete="off"></div>
       <div class="field"><label>Photo</label>
@@ -736,6 +820,7 @@ body.artPaw:not([data-buddy=paw]) #buddy>svg,body.artPaw:not([data-buddy=paw]) .
         <label class="btn" style="position:relative;cursor:pointer">Choose<input type="file" accept="image/*" id="kidPhoto" style="position:absolute;inset:0;opacity:0"></label>
         <button class="btn danger" id="kidPhotoDel">Remove</button>
       </div>
+      <div class="field"><label>Colour</label><div class="cols" id="kidCols"></div></div>
     </div>
 
     <div class="sec">LOOK</div>
@@ -830,7 +915,18 @@ const ART = {"toilet": "<ellipse cx=\"50\" cy=\"90\" rx=\"30\" ry=\"4.5\" fill=\
 const artSVG = k => ART[k] ? `<svg class="art" viewBox="0 0 100 100">${ART[k]}</svg>` : '';
 
 /* ================= data ================= */
-const KEY = 'starjar.v1';
+let KEY = 'starjar.v1';
+/* children on this iPad: the first child keeps 'starjar.v1', others 'starjar.p.<id>' */
+const PKEY = 'starjar.profiles';
+const keyFor = id => id === 'main' ? 'starjar.v1' : 'starjar.p.' + id;
+let PROF = null; try { PROF = JSON.parse(localStorage.getItem(PKEY)); } catch(e){}
+if (!PROF || !Array.isArray(PROF.list) || !PROF.list.length) PROF = {active:'main', list:['main'], swap:true};
+if (!PROF.list.includes(PROF.active)) PROF.active = PROF.list[0];
+if (PROF.swap === undefined) PROF.swap = true;
+KEY = keyFor(PROF.active);
+const saveProf = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch(e){} };
+const KCOLS = ['#FF8A3D','#4C9BEF','#7B6CF6','#2EC4A6','#FF5C8A','#F5B700'];
+const readProfile = key => { let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch(e){} return d && typeof d === 'object' ? d : null; };
 const PALETTE = [
   {bg:'#D3E9FF', c:'#4C9BEF'}, {bg:'#D4F4E2', c:'#2FB57A'}, {bg:'#FFE1EA', c:'#F0628E'},
   {bg:'#FFF0C4', c:'#F2A81D'}, {bg:'#E7E1FF', c:'#7B6CF6'}, {bg:'#D6F2F5', c:'#1FB0C2'},
@@ -972,51 +1068,57 @@ const DEF_SETTINGS = () => ({sound:true, voice:true, voiceURI:'', voiceAr:'', st
 
 function fresh(){ return {v:3, child:{name:'', name_ar:'', photo:null}, settings:DEF_SETTINGS(), tasks:starter(), ticks:{day:'', done:[]}, history:{}, prizeWeek:'', welcomed:false, paw:false}; }
 let S;
-try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
-if (!S || typeof S !== 'object') S = fresh();
-let migrated = false;
-if (S.v !== 2 && S.v !== 3){
-  // version 1 tasks had "when" (morning/afternoon/evening/all); keep anything the parent added
-  const old = Array.isArray(S.tasks) ? S.tasks : [];
-  const starterNames = new Set(['Pee','Wash hands','Brush teeth','Tidy up','Get dressed','Drink water']);
-  const keep = [];
-  for (const t of old){
-    if (starterNames.has(t.name) && (t.when === 'all' || !t.when) && !t.photo) continue;
-    const map = {morning:['morning'], afternoon:['noon'], evening:['bedtime'], all:['morning','noon','bedtime']}[t.when] || ['morning'];
-    map.forEach((r, i) => { const n = {...t, id:i ? uid() : t.id, routine:r}; delete n.when; keep.push(n); });
-  }
-  S = {v:2, child:Object.assign({name:'John', photo:null}, S.child || {}),
-    settings:{sound:S.settings?.sound !== false, voice:S.settings?.voice !== false}, tasks:[...starter(), ...keep], ticks:{day:'', done:[]}};
-  migrated = true;
-}
-if (S.v === 2){
-  // version 2 had no drawings or Arabic: add them to tasks that match
-  for (const t of S.tasks || []){
-    if (!t.art && !t.photo && EMOJI_ART[t.emoji]) t.art = EMOJI_ART[t.emoji];
-    if (!t.name_ar && AR_BY_NAME[t.name]){ t.name_ar = AR_BY_NAME[t.name][0]; if (!t.say_ar) t.say_ar = AR_BY_NAME[t.name][1]; }
-  }
-  S.v = 3; migrated = true;
-}
-S.settings = Object.assign(DEF_SETTINGS(), S.settings || {});
-S.settings.starts = Object.assign({morning:5, noon:11, bedtime:17}, S.settings.starts || {});
-S.child = Object.assign({name:'', name_ar:'', photo:null}, S.child || {});
-if (S.welcomed === undefined) S.welcomed = true;
-// Paw is John's own buddy: only John's iPad has him. Other children get no buddy.
 const isJohn = () => /\bjohn\b|جون/i.test(`${S.child.name || ''} ${S.child.name_ar || ''}`);
-if (S.paw === undefined){ S.paw = isJohn(); migrated = true; }
-// Paw is John's own: only this iPad's own data (or its backup file) has him. The welcome screen never gives Paw.
-if (!S.settings.buddyKind){
-  S.settings.buddyKind = S.paw ? 'paw' : 'dino';
-  if (!S.paw){ S.settings.buddyName = 'Rex'; S.settings.buddyName_ar = 'ركس'; }
-  migrated = true;
+function normalize(){
+  let migrated = false;
+  if (S.v !== 2 && S.v !== 3){
+    // version 1 tasks had "when" (morning/afternoon/evening/all); keep anything the parent added
+    const old = Array.isArray(S.tasks) ? S.tasks : [];
+    const starterNames = new Set(['Pee','Wash hands','Brush teeth','Tidy up','Get dressed','Drink water']);
+    const keep = [];
+    for (const t of old){
+      if (starterNames.has(t.name) && (t.when === 'all' || !t.when) && !t.photo) continue;
+      const map = {morning:['morning'], afternoon:['noon'], evening:['bedtime'], all:['morning','noon','bedtime']}[t.when] || ['morning'];
+      map.forEach((r, i) => { const n = {...t, id:i ? uid() : t.id, routine:r}; delete n.when; keep.push(n); });
+    }
+    S = {v:2, child:Object.assign({name:'John', photo:null}, S.child || {}),
+      settings:{sound:S.settings?.sound !== false, voice:S.settings?.voice !== false}, tasks:[...starter(), ...keep], ticks:{day:'', done:[]}};
+    migrated = true;
+  }
+  if (S.v === 2){
+    // version 2 had no drawings or Arabic: add them to tasks that match
+    for (const t of S.tasks || []){
+      if (!t.art && !t.photo && EMOJI_ART[t.emoji]) t.art = EMOJI_ART[t.emoji];
+      if (!t.name_ar && AR_BY_NAME[t.name]){ t.name_ar = AR_BY_NAME[t.name][0]; if (!t.say_ar) t.say_ar = AR_BY_NAME[t.name][1]; }
+    }
+    S.v = 3; migrated = true;
+  }
+  S.settings = Object.assign(DEF_SETTINGS(), S.settings || {});
+  S.settings.starts = Object.assign({morning:5, noon:11, bedtime:17}, S.settings.starts || {});
+  S.child = Object.assign({name:'', name_ar:'', photo:null}, S.child || {});
+  if (S.welcomed === undefined) S.welcomed = true;
+  // Paw is John's own buddy: only John's iPad has him. Other children get no buddy.
+  if (S.paw === undefined){ S.paw = isJohn(); migrated = true; }
+  // Paw is John's own: only this iPad's own data (or its backup file) has him. The welcome screen never gives Paw.
+  if (!S.settings.buddyKind){
+    S.settings.buddyKind = S.paw ? 'paw' : 'dino';
+    if (!S.paw){ S.settings.buddyName = 'Rex'; S.settings.buddyName_ar = 'ركس'; }
+    migrated = true;
+  }
+  if (!Array.isArray(S.tasks)) S.tasks = starter();
+  if (!S.ticks || !Array.isArray(S.ticks.done)) S.ticks = {day:'', done:[]};
+  if (!S.history || typeof S.history !== 'object') S.history = {};
+  if (!S.child.color){ S.child.color = KCOLS[Math.max(0, PROF.list.indexOf(PROF.active)) % KCOLS.length]; migrated = true; }
+  return migrated;
 }
-if (!Array.isArray(S.tasks)) S.tasks = starter();
-if (!S.ticks || !Array.isArray(S.ticks.done)) S.ticks = {day:'', done:[]};
-if (!S.history || typeof S.history !== 'object') S.history = {};
+S = readProfile(KEY) || fresh();
+const migrated = normalize();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('This iPad is out of space for photos. Try a smaller one.'); } }
 if (migrated) save();
 
 /* voice clips in IndexedDB, keys "<taskId>:name" and "<taskId>:cheer" */
+let NS = PROF.active === 'main' ? '' : PROF.active + '|';
+const nsOf = id => id === 'main' ? '' : id + '|';
 const VDB = (() => {
   let dbp = null;
   const open = () => dbp || (dbp = new Promise((res, rej) => {
@@ -1028,10 +1130,14 @@ const VDB = (() => {
   const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => {
     const t = db.transaction('voices', mode), st = t.objectStore('voices'); const q = fn(st);
     t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
-  return { get: k => tx('readonly', s => s.get(k)).catch(() => null),
-           put: (k, b) => tx('readwrite', s => s.put(b, k)).catch(() => null),
-           del: k => tx('readwrite', s => s.delete(k)).catch(() => null),
-           keys: () => tx('readonly', s => s.getAllKeys()).catch(() => []) };
+  const rawKeys = () => tx('readonly', s => s.getAllKeys()).then(ks => (ks || []).filter(k => typeof k === 'string')).catch(() => []);
+  return { get: k => tx('readonly', s => s.get(NS + k)).catch(() => null),
+           put: (k, b) => tx('readwrite', s => s.put(b, NS + k)).catch(() => null),
+           del: k => tx('readwrite', s => s.delete(NS + k)).catch(() => null),
+           keys: () => rawKeys().then(ks => ks.filter(k => NS ? k.startsWith(NS) : !k.includes('|')).map(k => k.slice(NS.length))),
+           rawKeys, rawGet: k => tx('readonly', s => s.get(k)).catch(() => null),
+           rawPut: (k, b) => tx('readwrite', s => s.put(b, k)).catch(() => null),
+           rawDel: k => tx('readwrite', s => s.delete(k)).catch(() => null) };
 })();
 const clips = new Set();
 async function loadClips(){
@@ -1296,7 +1402,7 @@ function hearts(){
       {transform:`translate(${x + (Math.random() - .5) * 70}px,${y - 140}px) scale(.8)`, opacity:0}], {duration:1300 + i * 150, delay:i * 110, easing:'ease-out', fill:'both'}).finished.then(() => h.remove());
   }
 }
-function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('gate').hidden || !$('welcome').hidden; }
+function overlayOpen(){ return !$('parent').hidden || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('gate').hidden || !$('welcome').hidden || !$('who').hidden || !$('iris').hidden; }
 function buddyIdle(){
   setTimeout(buddyIdle, 7000 + Math.random() * 6000);
   if (!buddy || buddy.hidden || document.hidden || overlayOpen() || Date.now() < busyUntil || talkN || reduce) return;
@@ -1392,6 +1498,8 @@ function paintRoot(){
 function renderHeader(){ setTimeout(paintRoot, 0);
   const h = $('hello'); h.textContent = TT().hello[R](nameOf()); h.dir = L() === 'ar' ? 'rtl' : 'ltr';
   $('avatar').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
+  const multi = PROF.list.length > 1; document.body.classList.toggle('multi', multi); $('avSwap').hidden = !(multi && PROF.swap);
+  document.body.style.setProperty('--kidc', S.child.color || KCOLS[0]);
   document.querySelectorAll('#routines button').forEach(b => b.classList.toggle('on', b.dataset.r === R));
   document.body.dataset.r = R; document.body.dataset.theme = themeOf(); document.body.dataset.buddy = buddyKind(); setBuddySVG();
   document.querySelector('meta[name=theme-color]').setAttribute('content', {morning:'#FFF7EC', noon:'#E3F3FF', bedtime:'#1F2453'}[R]);
@@ -1772,6 +1880,7 @@ function renderParent(){
   $('kidName').value = S.child.name; $('kidNameAr').value = S.child.name_ar || '';
   $('kidPhotoPrev').innerHTML = S.child.photo ? `<img alt="" src="${esc(S.child.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc(((S.child.name || '')[0] || '★').toUpperCase());
   $('kidPhotoDel').hidden = !S.child.photo;
+  renderKids();
   $('optSound').checked = st.sound; $('optVoice').checked = st.voice; $('optNext').checked = st.guide; $('optBuddy').checked = st.buddy; $('optGame').checked = st.game; $('optFull').checked = st.full; $('optPaw').value = st.buddyName; $('optPawAr').value = st.buddyName_ar; renderPickers();
   renderMom();
   $('optShow').value = st.show; $('optSpeak').value = st.speak;
@@ -2009,18 +2118,177 @@ $('voiceBoxes').onclick = async e => {
 let recWait = null;
 function stopRec(){ if (mediaRec && mediaRec.state === 'recording'){ const w = new Promise(r => recWait = r); mediaRec.stop(); return Promise.race([w, new Promise(r => setTimeout(r, 1500))]); } return Promise.resolve(); }
 
-/* ================= welcome (new iPad) ================= */
-function welcome(){
-  const w = $('welcome'); let lang = 'en'; w.hidden = false;
+/* ================= welcome (new iPad or a new child) ================= */
+function welcome(opts = {}){
+  const w = $('welcome'); let lang = S.settings.show || 'en'; w.hidden = false;
+  $('wName').value = ''; $('wNameAr').value = '';
+  w.querySelector('.wRestore').hidden = !!opts.adding; $('wBack').hidden = !opts.adding;
+  w.querySelector('.wCard h2').textContent = opts.adding ? 'A new star!' : 'Welcome to Star Jar!';
+  $('wLang').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.l === lang));
+  const paintCols = () => { $('wCols').innerHTML = KCOLS.map(c => `<button data-c="${c}" style="--c:${c}" class="${c === S.child.color ? 'on' : ''}" aria-label="Colour"></button>`).join(''); };
+  const paintPal = () => { const bk = buddyKind(); $('wPal').innerHTML = Object.keys(BUDDIES).filter(k => k !== 'paw' || S.paw).map(k => `<button data-b="${k}" class="${k === bk ? 'on' : ''}"><svg viewBox="0 0 120 130">${k === 'paw' ? (PAW_SVG || '') : BUDDY_SVG[k]}</svg>${BUDDIES[k].name}</button>`).join(''); };
+  paintCols(); paintPal();
+  $('wCols').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; S.child.color = b.dataset.c; paintCols(); SFX.chime(KCOLS.indexOf(b.dataset.c)); };
+  $('wPal').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; const k = b.dataset.b; if (k === 'paw' && !S.paw) return;
+    S.settings.buddyKind = k; S.settings.buddyName = BUDDIES[k].name; S.settings.buddyName_ar = BUDDIES[k].ar; paintPal(); SFX.pop(); };
   $('wLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; $('wLang').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('wBack').onclick = () => { w.hidden = true; if (opts.onCancel) opts.onCancel(); };
   $('wGo').onclick = () => {
-    ac(); S.child.name = $('wName').value.trim(); S.child.name_ar = $('wNameAr').value.trim();
-    S.settings.show = lang; S.settings.speak = lang === 'ar' ? 'ar' : 'en'; S.welcomed = true; save(); if (S.paw) loadArt();
-    anim(w, [{opacity:1},{opacity:0}], {duration:350}).finished.then(() => { w.hidden = true; });
-    renderHeader(); renderBoard(); SFX.magic(); buddyDo('wave', 1900); speak(TT().hello[R](nameOf()), {force:true});
+    const nm = $('wName').value.trim(), nmAr = $('wNameAr').value.trim();
+    if (opts.adding && !nm && !nmAr){ anim($('wName'), [{transform:'translateX(0)'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(0)'}], {duration:300}); $('wName').focus(); return; }
+    ac(); S.child.name = nm; S.child.name_ar = nmAr;
+    S.settings.show = lang; S.settings.speak = lang === 'ar' ? 'ar' : 'en'; S.welcomed = true; S.pawHi = ''; save(); if (S.paw) loadArt();
+    anim(w, [{opacity:1},{opacity:0}], {duration:350}).finished.then(() => { w.hidden = true; w.style.opacity = ''; });
+    enterTiles = true; renderHeader(); renderBoard(); SFX.magic(); buddyDo('wave', 1900); speak(TT().hello[R](nameOf()), {force:true});
     const h = $('hello').getBoundingClientRect(); burst(h.left + 120, h.top + 30, 60, 1);
   };
 }
+
+/* ================= children (profiles) ================= */
+const WHO_T = {en:"Who's ticking today?", ar:'مين بدّو يعبّي النجوم اليوم؟'};
+function peek(id){
+  const d = id === PROF.active ? S : readProfile(keyFor(id)); if (!d) return null;
+  const st = d.settings || {}, c = d.child || {};
+  let k = st.buddyKind || (d.paw ? 'paw' : 'dino'); if (k === 'paw' && !d.paw) k = 'dino'; if (!BUDDIES[k]) k = 'dino';
+  const tasks = (d.tasks || []).filter(t => t.on && t.routine === R);
+  const done = d.ticks && d.ticks.day === dayKey() ? (d.ticks.done || []) : [];
+  const nm = st.speak === 'ar' ? (c.name_ar || c.name) : (c.name || c.name_ar);
+  return {id, name:nm || '★', photo:c.photo, color:c.color || KCOLS[PROF.list.indexOf(id) % KCOLS.length], buddy:k, paw:!!d.paw,
+    total:Math.min(tasks.length, 8), done:Math.min(tasks.filter(t => done.includes(t.id)).length, 8)};
+}
+const faceHTML = p => p.photo ? `<img alt="" src="${esc(p.photo)}">` : esc((p.name[0] || '★').toUpperCase());
+function palHTML(p){
+  if (p.buddy === 'paw' && pawArtOn && document.body.classList.contains('artPaw')) return `<img class="pal" alt="" src="${ART_CDN + PAW_ART.wave}">`;
+  return `<svg class="pal" viewBox="0 0 120 130">${p.buddy === 'paw' ? (PAW_SVG || '') : BUDDY_SVG[p.buddy]}</svg>`;
+}
+function makeWhoSky(){
+  const sky = $('whoSky'); if (sky.childElementCount) return; let h = '';
+  for (let i = 0; i < 40; i++) h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 3).toFixed(2)}s"></i>`;
+  for (let i = 0; i < 14; i++){ const z = 18 + Math.random() * 60; h += `<b style="left:${(Math.random() * 100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s"></b>`; }
+  sky.innerHTML = h;
+}
+const STAR_SVG = c => `<svg viewBox="-50 -50 100 100"><path d="M0,-48 L13.6,-17.4 46.6,-15.4 21,5.6 29.6,38.4 0,20.4 -29.6,38.4 -21,5.6 -46.6,-15.4 -13.6,-17.4Z" fill="${c}"/></svg>`;
+function sparkle(host, x, y, n, colors){
+  if (reduce) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++){
+    const e = document.createElement('div'); e.className = 'whoSpark'; e.innerHTML = STAR_SVG(pick(colors));
+    const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 170, z = .6 + Math.random() * 1.4;
+    e.style.left = x - 7 + 'px'; e.style.top = y - 7 + 'px'; host.appendChild(e);
+    anim(e, [{transform:'translate(0,0) scale(0) rotate(0)', opacity:1},{transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(${z}) rotate(${Math.random() * 360}deg)`, opacity:1, offset:.7},{transform:`translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d * 1.15 + 30}px) scale(0) rotate(${Math.random() * 360}deg)`, opacity:0}],
+      {duration:900 + Math.random() * 500, easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(() => e.remove());
+  }
+}
+let whoBusy = false;
+function openWho(){
+  if (whoBusy || PROF.list.length < 2) return;
+  save(); ac(); makeWhoSky(); const w = $('who');
+  const t = WHO_T[L()]; $('whoTitle').innerHTML = [...t].map((ch, i) => ch === ' ' ? ' ' : `<span style="animation-delay:${(i * .06).toFixed(2)}s">${esc(ch)}</span>`).join('');
+  $('whoTitle').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  $('whoRow').innerHTML = PROF.list.map(peek).filter(Boolean).map((p, i) => `<button class="kid${p.id === PROF.active ? ' cur' : ''}" data-k="${p.id}" style="--c:${p.color};--d:-${(i * .7).toFixed(1)}s">
+    <div class="orb"><div class="glow"></div><div class="halo"></div><div class="face">${faceHTML(p)}</div>${palHTML(p)}${p.id === PROF.active ? `<span class="now">${L() === 'ar' ? 'هلّق' : 'Playing now'}</span>` : ''}</div>
+    <div class="nm">${esc(p.name)}</div><div class="prog">${[...Array(p.total)].map((_, j) => `<i class="${j < p.done ? 'f' : ''}"></i>`).join('')}</div></button>`).join('');
+  w.hidden = false; SFX.whoosh();
+  anim(w, [{opacity:0},{opacity:1}], {duration:320, easing:'ease-out'});
+  anim($('whoTitle'), [{transform:'translateY(-40px) scale(.8)', opacity:0},{transform:'translateY(0) scale(1)', opacity:1}], {duration:600, delay:120, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'});
+  [...$('whoRow').children].forEach((k, i) => {
+    anim(k, [{transform:'translateY(120px) scale(.2) rotate(-25deg)', opacity:0},{transform:'translateY(-14px) scale(1.08) rotate(4deg)', opacity:1, offset:.65},{transform:'translateY(0) scale(1) rotate(0)', opacity:1}],
+      {duration:780, delay:220 + i * 110, easing:'cubic-bezier(.2,.9,.3,1)', fill:'backwards'});
+    setTimeout(() => SFX.chime(i + 1), 300 + i * 110);
+  });
+}
+function closeWho(){
+  const w = $('who'); if (w.hidden) return;
+  anim(w, [{opacity:1},{opacity:0}], {duration:260}).finished.then(() => { w.hidden = true; });
+}
+async function switchTo(id){
+  if (!PROF.list.includes(id)) return;
+  save(); try { speechSynthesis.cancel(); if (curSrc) curSrc.stop(); } catch(e){}
+  PROF.active = id; saveProf(); KEY = keyFor(id); NS = nsOf(id);
+  S = readProfile(KEY) || fresh(); if (normalize()) save();
+  clips.clear(); bufCache.clear(); lastMom = ''; manualAt = 0; R = autoRoutine(); lastAuto = R;
+  rollDay(); if (S.paw) loadArt();
+  enterTiles = true; renderHeader(); renderBoard();
+  await loadClips(); setTimeout(warmClips, 800);
+}
+async function pickKid(id, el){
+  if (whoBusy) return;
+  if (id === PROF.active){ SFX.pop(); closeWho(); buddyDo('wave', 1500); return; }
+  whoBusy = true; ac(); SFX.magic();
+  const p = peek(id), orb = el.querySelector('.orb'), r = orb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  orb.style.animation = 'none';
+  [...$('whoRow').children].forEach(k => { if (k !== el) anim(k, [{transform:'scale(1)', opacity:1},{transform:'scale(.5) translateY(60px)', opacity:0}], {duration:380, easing:'ease-in', fill:'forwards'}); });
+  anim($('whoTitle'), [{opacity:1},{opacity:0, transform:'translateY(-30px)'}], {duration:300, fill:'forwards'});
+  sparkle($('who'), x, y, 34, ['#FFD15C','#fff', p.color, '#FF8FB1']);
+  await anim(orb, [{transform:'scale(1)'},{transform:'scale(1.22) rotate(-6deg)', offset:.5},{transform:'scale(1.12) rotate(4deg)'}], {duration:520, easing:'cubic-bezier(.3,1.5,.5,1)', fill:'forwards'}).finished;
+  const iris = $('iris'); iris.style.setProperty('--c', p.color);
+  $('irisAv').innerHTML = faceHTML(p); $('irisName').textContent = ''; iris.hidden = false;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+  $('irisAv').style.opacity = 0;
+  await anim(iris, [{clipPath:`circle(${r.width / 2}px at ${x}px ${y}px)`},{clipPath:`circle(${far}px at ${x}px ${y}px)`}], {duration:620, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).finished;
+  $('who').hidden = true; [...$('whoRow').children].forEach(k => k.getAnimations().forEach(a => a.cancel()));
+  await switchTo(id);
+  $('irisName').textContent = TT().hello[R](nameOf()); $('irisName').dir = L() === 'ar' ? 'rtl' : 'ltr';
+  $('irisAv').style.opacity = '';
+  anim($('irisAv'), [{transform:'scale(.3) rotate(-30deg)', opacity:0},{transform:'scale(1.12) rotate(6deg)', opacity:1, offset:.6},{transform:'scale(1) rotate(0)', opacity:1}], {duration:700, easing:'cubic-bezier(.2,.9,.3,1)'});
+  anim($('irisName'), [{transform:'translateY(40px)', opacity:0},{transform:'translateY(0)', opacity:1}], {duration:600, delay:220, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'});
+  for (let i = 0; i < 3; i++){ const ring = document.createElement('div'); ring.className = 'ring'; iris.appendChild(ring);
+    anim(ring, [{transform:'scale(1)', opacity:.9},{transform:'scale(60)', opacity:0}], {duration:1100, delay:150 + i * 220, easing:'ease-out', fill:'backwards'}).finished.then(() => ring.remove()); }
+  sparkle(iris, innerWidth / 2, innerHeight / 2 - 30, 40, ['#FFD15C','#fff','#FF8FB1','#7EE0C3']);
+  SFX.fanfare ? SFX.fanfare() : SFX.ding();
+  speak(TT().hello[R](nameOf()), {force:true});
+  await new Promise(ok => setTimeout(ok, 1350));
+  const av = $('avatar').getBoundingClientRect(), ax = av.left + av.width / 2, ay = av.top + av.height / 2;
+  const far2 = Math.hypot(Math.max(ax, innerWidth - ax), Math.max(ay, innerHeight - ay)) + 40;
+  anim($('irisAv'), [{transform:'scale(1)', opacity:1},{transform:'scale(.2)', opacity:0}], {duration:420, easing:'ease-in', fill:'forwards'});
+  anim($('irisName'), [{opacity:1},{opacity:0}], {duration:300, fill:'forwards'});
+  enterTiles = true; renderBoard(); SFX.whoosh();
+  await anim(iris, [{clipPath:`circle(${far2}px at ${ax}px ${ay}px)`},{clipPath:`circle(${av.width / 2}px at ${ax}px ${ay}px)`}], {duration:700, easing:'cubic-bezier(.7,0,.3,1)', fill:'forwards'}).finished;
+  iris.hidden = true; iris.getAnimations().forEach(a => a.cancel()); $('irisAv').getAnimations().forEach(a => a.cancel()); $('irisName').getAnimations().forEach(a => a.cancel());
+  anim($('avatar'), [{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(.92)'},{transform:'scale(1)'}], {duration:600, easing:'ease-out'});
+  burst(ax, ay, 50, .9); buddyDo('wave', 1900);
+  whoBusy = false;
+}
+$('avWrap').onclick = () => {
+  if (overlayOpen() || whoBusy) return;
+  if (PROF.list.length > 1 && PROF.swap) return openWho();
+  anim($('avatar'), [{transform:'scale(1)'},{transform:'scale(1.12) rotate(-6deg)'},{transform:'scale(1)'}], {duration:400, easing:'ease-out'});
+};
+$('whoX').onclick = () => { SFX.pop(); closeWho(); };
+$('whoRow').onclick = e => { const k = e.target.closest('[data-k]'); if (k) pickKid(k.dataset.k, k); };
+
+function renderKids(){
+  $('kidsList').innerHTML = PROF.list.map(peek).filter(Boolean).map(p => `<div class="field kidRow"><span class="kAv" style="--c:${p.color}">${faceHTML(p)}</span><label>${esc(p.name)}</label>
+    ${p.id === PROF.active ? `<span class="cur">Showing now</span>` : `<button class="btn" data-ks="${p.id}">Show</button>`}
+    ${PROF.list.length > 1 ? `<button class="btn danger" data-kd="${p.id}">Remove</button>` : ''}</div>`).join('');
+  $('optSwap').checked = PROF.swap;
+  $('kidCols').innerHTML = KCOLS.map(c => `<button data-c="${c}" style="--c:${c}" class="${c === S.child.color ? 'on' : ''}" aria-label="Colour"></button>`).join('');
+}
+$('kidCols').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; S.child.color = b.dataset.c; save(); renderKids(); renderHeader(); };
+$('optSwap').onchange = e => { PROF.swap = e.target.checked; saveProf(); renderHeader(); };
+$('kidsList').onclick = async e => {
+  const sb = e.target.closest('[data-ks]'), db = e.target.closest('[data-kd]');
+  if (sb){ await switchTo(sb.dataset.ks); PR = R; renderParent(); return; }
+  if (db){
+    const id = db.dataset.kd, p = peek(id); if (!p || PROF.list.length < 2) return;
+    if (!confirm(`Remove ${p.name} and all of their tasks, stickers and recordings from this iPad?`)) return;
+    if (id === PROF.active) await switchTo(PROF.list.find(x => x !== id));
+    PROF.list = PROF.list.filter(x => x !== id); saveProf();
+    try { localStorage.removeItem(keyFor(id)); } catch(err){}
+    const ns = nsOf(id); for (const k of await VDB.rawKeys()) if (ns ? k.startsWith(ns) : !k.includes('|')) await VDB.rawDel(k);
+    PR = R; renderParent(); renderHeader();
+  }
+};
+$('kidAdd').onclick = async () => {
+  const back = PROF.active, id = uid(), d = fresh();
+  d.child.color = KCOLS.find(c => !PROF.list.some(x => (peek(x) || {}).color === c)) || KCOLS[PROF.list.length % KCOLS.length];
+  try { localStorage.setItem(keyFor(id), JSON.stringify(d)); } catch(err){ toast('This iPad is out of space.'); return; }
+  PROF.list.push(id); saveProf();
+  $('parent').hidden = true; await switchTo(id);
+  welcome({adding:true, onCancel: async () => {
+    PROF.list = PROF.list.filter(x => x !== id); saveProf(); try { localStorage.removeItem(keyFor(id)); } catch(err){}
+    await switchTo(back); openParent();
+  }});
+};
 
 /* real screen height (see --fullH in the styles) */
 function fitScreen(){
@@ -2049,8 +2317,10 @@ addEventListener('pointerup', () => goFull(), {passive:true});
 /* ================= backup and restore ================= */
 const blobToData = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
 async function saveBackup(){
-  const out = {app:'star-jar', v:1, at:new Date().toISOString(), data:S, clips:{}};
-  for (const k of (await VDB.keys()) || []){ const b = await VDB.get(k); if (b instanceof Blob){ const d = await blobToData(b); if (d) out.clips[k] = d; } }
+  save(); const all = {};
+  for (const id of PROF.list){ const d = id === PROF.active ? S : readProfile(keyFor(id)); if (d) all[id] = d; }
+  const out = {app:'star-jar', v:2, at:new Date().toISOString(), data:all.main || S, profiles:{active:PROF.active, list:Object.keys(all), swap:PROF.swap, data:all}, clips:{}};
+  for (const k of await VDB.rawKeys()){ const b = await VDB.rawGet(k); if (b instanceof Blob){ const d = await blobToData(b); if (d) out.clips[k] = d; } }
   const name = `star-jar-backup-${dayKey()}.json`;
   const file = new File([JSON.stringify(out)], name, {type:'application/json'});
   try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Star Jar backup'}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
@@ -2061,10 +2331,15 @@ async function restoreBackup(f){
   if (!f) return;
   let b; try { b = JSON.parse(await f.text()); } catch(e){ toast('That file is not a Star Jar backup.'); return; }
   if (!b || b.app !== 'star-jar' || !b.data || !Array.isArray(b.data.tasks)){ toast('That file is not a Star Jar backup.'); return; }
+  let P = b.profiles;
+  if (!P || !P.data || !Array.isArray(P.list) || !P.list.length || !P.list.every(id => P.data[id] && Array.isArray(P.data[id].tasks))) P = {active:'main', list:['main'], swap:true, data:{main:b.data}};
   if (!confirm('Replace everything on this iPad with this backup?')) return;
-  for (const [k, d] of Object.entries(b.clips || {})){ try { const blob = await (await fetch(d)).blob(); await VDB.put(k, blob); } catch(e){} }
-  b.data.welcomed = true;
-  try { localStorage.setItem(KEY, JSON.stringify(b.data)); } catch(e){ toast('This iPad is out of space.'); return; }
+  const keep = new Set(Object.keys(b.clips || {}));
+  for (const [k, d] of Object.entries(b.clips || {})){ try { const blob = await (await fetch(d)).blob(); await VDB.rawPut(k, blob); } catch(e){} }
+  for (const k of await VDB.rawKeys()) if (!keep.has(k)) await VDB.rawDel(k);
+  for (const id of PROF.list) if (!P.list.includes(id)) { try { localStorage.removeItem(keyFor(id)); } catch(e){} }
+  try { for (const id of P.list){ P.data[id].welcomed = true; localStorage.setItem(keyFor(id), JSON.stringify(P.data[id])); } } catch(e){ toast('This iPad is out of space.'); return; }
+  PROF = {active:P.list.includes(P.active) ? P.active : P.list[0], list:P.list, swap:P.swap !== false}; saveProf();
   location.reload();
 }
 $('bkSave').onclick = () => saveBackup();
@@ -2078,7 +2353,7 @@ function boot(){ rollDay(); sizeFx(); makeNight(); makeSpaceStars(); renderHeade
 let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeFx(); renderBoard(); }, 120); });
 function heartbeat(){
-  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('welcome').hidden) return;
+  if (!$('parent').hidden || !$('sheet').hidden || busy.size || !$('party').hidden || !$('book').hidden || !$('surprise').hidden || !$('game').hidden || !$('welcome').hidden || !$('who').hidden || !$('iris').hidden) return;
   const dayChanged = rollDay(), a = autoRoutine();
   if (a !== lastAuto){ lastAuto = a; if (Date.now() - manualAt > 20 * 60e3){ setRoutine(a); return; } }
   if (dayChanged) renderBoard();
