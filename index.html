@@ -904,8 +904,8 @@ function playBlob(b){ return new Promise(res => { try { const url = URL.createOb
   a.onended = () => { URL.revokeObjectURL(url); fin(true); }; a.onerror = () => fin(false); a.play().then(() => {}, () => fin(false)); setTimeout(() => fin(true), 9000); } catch(e){ res(false); } }); }
 const momKeys = () => ['gen:1', 'gen:2', 'gen:3'].filter(k => clips.has(k));
 let lastMom = '';
-async function playMom(){ const ks = momKeys(); if (!ks.length) return false; let k = pick(ks); if (ks.length > 1 && k === lastMom) k = ks.find(x => x !== lastMom); lastMom = k;
-  return playKey(k); }
+async function pickMom(){ const ks = momKeys(); if (!ks.length) return false; let k = pick(ks); if (ks.length > 1 && k === lastMom) k = ks.find(x => x !== lastMom); lastMom = k;
+  return k; }
 let lastPick = '';
 const pickNew = a => { let x = pick(a); if (a.length > 1 && x === lastPick) x = pick(a.filter(y => y !== lastPick)); lastPick = x; return x; };
 const bufCache = new Map();
@@ -921,12 +921,23 @@ function playBuf(buf){
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){}
   const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = 1.4;
   src.connect(g).connect(a.destination); talking(true); curSrc = src;
-  src.onended = () => { talking(false); if (curSrc === src) curSrc = null; }; src.start(); return true;
+  return new Promise(res => { src.onended = () => { talking(false); if (curSrc === src) curSrc = null; res(true); }; src.start(); });
 }
-async function playKey(key, blob){
+let seqId = 0;
+async function playSeq(keys){
+  const id = ++seqId; let any = false;
+  for (const k of keys){ if (id !== seqId) break; if (!clips.has(k)) continue;
+    const buf = bufCache.get(k) || await decodeClip(k, await VDB.get(k));
+    if (id !== seqId) break;
+    if (buf){ any = true; await playBuf(buf); await new Promise(r => setTimeout(r, 180)); }
+    else { const b = await VDB.get(k); if (b){ any = true; await playBlob(b); } }
+  }
+  return any;
+}
+async function playKey(key, blob){ seqId++;
   let buf = key && bufCache.get(key);
   if (!buf){ blob = blob || (key && await VDB.get(key)); if (!blob) return false; buf = await decodeClip(key, blob); }
-  if (buf) return playBuf(buf);
+  if (buf){ playBuf(buf); return true; }
   playBlob(blob); return true;
 }
 function forgetClip(key){ bufCache.delete(key); }
@@ -1135,9 +1146,8 @@ async function cheer(t){
   const line = tSay(t) || tt.done(tName(t));
   bubble(`${opener} ${line}`);
   if (mineOn(t)){
-    if (await playClip(t.id + ':cheer')) return;
-    if (await playMom()) return;
-    if (hasMine(t) && await playClip(t.id + ':name')) return;
+    const mom = await pickMom(), keys = [mom, t.id + ':name', t.id + ':cheer'].filter(k => k && clips.has(k));
+    if (keys.length){ try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} playSeq(keys); return; }
   }
   speak(opener, {mood:'up'});
   speak(line, {queue:true});
