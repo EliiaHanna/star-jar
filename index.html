@@ -151,13 +151,16 @@ body[data-r=bedtime] #party{background:radial-gradient(circle,#3A4090f2,#171B45f
 /* buddy */
 #buddy{position:relative;width:112px;height:122px;flex:none;z-index:3;cursor:pointer;touch-action:manipulation;margin-top:-6px}
 #buddy svg{width:100%;height:100%;overflow:visible}
-#buddy .body{fill:var(--bd);transition:fill .6s}
-#buddy .dark{fill:var(--bd2);transition:fill .6s}
+#buddy .body,.buddyParty .body{fill:var(--bd);transition:fill .6s}
+#buddy .dark,.buddyParty .dark{fill:var(--bd2);transition:fill .6s}
 #buddy .bob{animation:bBob 2.6s ease-in-out infinite;transform-origin:60px 120px}
 #buddy .eyes{animation:bBlink 4.6s infinite;transform-box:fill-box;transform-origin:center}
 #buddy .armL,#buddy .armR{transform-box:fill-box;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 #buddy .armL{transform-origin:70% 10%}#buddy .armR{transform-origin:30% 10%}
-#buddy .lids,#buddy .cap,#buddy .zz,#buddy .open{opacity:0;transition:opacity .4s}
+#buddy .lids,#buddy .cap,#buddy .zz,#buddy .open,.buddyParty .lids,.buddyParty .zz{opacity:0;transition:opacity .4s}
+.buddyParty .cap{opacity:0}body[data-r=bedtime] .buddyParty .cap{opacity:1}
+.buddyParty svg{width:100%;height:100%;overflow:visible}
+.buddyParty .armL{transform-box:fill-box;transform-origin:70% 10%;transform:rotate(150deg)}.buddyParty .armR{transform-box:fill-box;transform-origin:30% 10%;transform:rotate(-150deg)}
 body[data-r=bedtime] #buddy .lids,body[data-r=bedtime] #buddy .cap,body[data-r=bedtime] #buddy .zz{opacity:1}
 body[data-r=bedtime] #buddy .bob{animation-duration:4s}
 #buddy.cheer .bob{animation:bJump .7s cubic-bezier(.3,1.4,.5,1) 2}
@@ -336,9 +339,11 @@ body[data-r=bedtime] .tile{box-shadow:0 14px 30px -8px #000a,inset 0 2px 0 rgba(
 /* ===== v4: jar glow ===== */
 #glass .fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);
   background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 25%,transparent),color-mix(in srgb,var(--fill) 55%,transparent))}
-#glass .fill::before{content:"";position:absolute;left:-50%;right:-50%;top:-10px;height:20px;
-  background:radial-gradient(circle at 10px 10px,color-mix(in srgb,var(--fill) 25%,transparent) 9px,transparent 10px) 0 0/28px 20px repeat-x;animation:wave 3s linear infinite}
-@keyframes wave{to{translate:28px 0}}
+#glass .fill::before{content:"";position:absolute;left:-40px;right:0;top:-9px;height:10px;background:color-mix(in srgb,var(--fill) 25%,transparent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;animation:wave 2.4s linear infinite}
+#glass .fill.empty{opacity:0}
+@keyframes wave{to{translate:40px 0}}
 #glass::before{content:"";position:absolute;right:9%;top:20%;width:4%;height:22%;border-radius:20px;background:#fff;opacity:.45;z-index:1}
 .jar{cursor:pointer}
 
@@ -362,7 +367,8 @@ body[data-r=bedtime] .tile{box-shadow:0 14px 30px -8px #000a,inset 0 2px 0 rgba(
 .heart svg{width:100%;height:100%}
 
 /* ===== v4: party champ ===== */
-.champWrap{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:-10px auto -6px}
+.champWrap{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:40px auto 6px}
+#party .bigstar{width:clamp(120px,18vw,200px);height:clamp(120px,18vw,200px);margin:0 auto}
 .champ{position:relative;width:clamp(96px,13vw,140px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:#FFD8C2;
   box-shadow:0 10px 26px rgba(0,0,0,.2);display:grid;place-items:center;font:700 clamp(44px,6vw,64px) var(--kid);color:#E5734F}
 .champ img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -1014,7 +1020,7 @@ const doneCount = vis => vis.filter(t => isDone(t.id)).length;
 const fillH = (d, n) => n ? Math.round(d / n * 92) : 0;
 function renderJar(){
   const vis = visible(), done = doneCount(vis), sl = slots(Math.max(vis.length, 1));
-  glass.innerHTML = `<div class="fill" style="height:${fillH(done, vis.length)}%"></div>` + sl.slice(0, done).map(s => `<div class="jstar" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px;transform:rotate(${s.rot}deg)">${ITEM()}</div>`).join('');
+  glass.innerHTML = `<div class="fill${done ? '' : ' empty'}" style="height:${fillH(done, vis.length)}%"></div>` + sl.slice(0, done).map(s => `<div class="jstar" style="left:${s.x}px;top:${s.y}px;width:${s.s}px;height:${s.s}px;transform:rotate(${s.rot}deg)">${ITEM()}</div>`).join('');
   $('pips').innerHTML = vis.map((t, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
   $('jar').classList.toggle('glow', vis.length > 0 && done === vis.length);
 }
@@ -1124,7 +1130,7 @@ function dropIntoJar(t){
     anim($('jar'), [{transform:'rotate(0)'},{transform:'rotate(-3deg)'},{transform:'rotate(2.5deg)'},{transform:'rotate(-1deg)'},{transform:'rotate(0)'}], {duration:500});
     const g = glass.getBoundingClientRect(); burst(g.left + g.width / 2, g.top + 10, 18, .6, ['#FFC93C','#FFFFFF','#FFE9A8']);
     $('pips').innerHTML = vis.map((x, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
-    const fl = glass.querySelector('.fill'); if (fl) fl.style.height = fillH(done, vis.length) + '%';
+    const fl = glass.querySelector('.fill'); if (fl){ fl.classList.remove('empty'); fl.style.height = fillH(done, vis.length) + '%'; }
     if (done === vis.length && vis.length){ awardSticker(); setTimeout(party, 700); }
   }, reduce ? 150 : 450);
 }
@@ -1227,9 +1233,9 @@ function balloonGame(done){
     if (ended) return;
     const b = document.createElement('button'); b.className = 'balloon'; b.setAttribute('aria-label', 'Balloon');
     const c = cols[i % cols.length]; b.innerHTML = balloonSVG(c); f.appendChild(b);
-    const bw = Math.min(140, Math.max(96, W * .11)), x = 20 + Math.random() * (W - bw - 40), sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 40);
+    const bw = Math.min(140, Math.max(96, W * .11)), lane = [4, 1, 7, 2, 8, 0, 5, 9, 3, 6][i], x = 20 + (lane + Math.random() * .6) / 9.6 * (W - bw - 40), sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 40);
     const a = anim(b, [{transform:`translate(${x}px,${H + 20}px) rotate(-4deg)`},{transform:`translate(${x + sway}px,${H * .5}px) rotate(4deg)`},{transform:`translate(${x - sway * .5}px,${-bw * 2}px) rotate(-4deg)`}],
-      {duration:6500 + Math.random() * 2500, easing:'linear', fill:'forwards'});
+      {duration:9000 + Math.random() * 3000, easing:'linear', fill:'forwards'});
     const gone = () => { if (--left <= 0) finish(); };
     a.finished.then(() => { if (b.isConnected && !b._p){ b.remove(); gone(); } });
     b.addEventListener('pointerdown', e => { e.preventDefault(); if (b._p) return; b._p = true; popped++; ac(); SFX.balloon();
@@ -1237,8 +1243,8 @@ function balloonGame(done){
       a.pause(); anim(b, [{opacity:1, scale:'1'},{opacity:0, scale:'1.5'}], {duration:160, fill:'forwards'}).finished.then(() => { b.remove(); gone(); });
       if (popped % 3 === 0) buddyDo('cheer', 900);
     });
-  }, i * 600);
-  setTimeout(finish, 16000);
+  }, i * 700);
+  setTimeout(finish, 20000);
 }
 
 /* ================= grown-up gate ================= */
